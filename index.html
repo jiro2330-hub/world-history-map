@@ -627,6 +627,10 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
 <script src="data/events_kr.js"></script>
 <script src="data/events_world2.js"></script>
 <script src="data/events_region.js"></script>
+<script src="data/events_add_01.js"></script>
+<script src="data/events_add_02.js"></script>
+<script src="data/events_add_03.js"></script>
+<script src="data/events_add_04.js"></script>
 <script src="data/details.js"></script>
 <script src="data/details_more.js"></script>
 <script src="data/details_kr.js"></script>
@@ -685,6 +689,8 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
 <script src="data/details_recent_53.js"></script>
 <script src="data/details_recent_54.js"></script>
 <script src="data/details_recent_55.js"></script>
+<script src="data/details_recent_56.js"></script>
+<script src="data/details_recent_57.js"></script>
 <script src="data/tours.js"></script>
 <script src="data/tours_more.js"></script>
 <script src="data/tours_extra.js"></script>
@@ -708,6 +714,11 @@ const ERAS = [
   {name:"근세", a:1500, b:1775, go:1600, win:25},
   {name:"근현대", a:1776, b:2026, go:1919, win:5}];
 const eraOf = y => ERAS.findIndex(e => y >= e.a && y <= e.b);
+// 원본 국경 데이터의 이름 오류 바로잡기
+function fixName(i, q){
+  // 근세 몽골 고원이 'Golden Horde'(킵차크 칸국, 1502년 멸망)로 잘못 붙어 있음 → 북원(~1634), 할하 몽골(1635~)
+  if (i === 3 && q.n === "Golden Horde" && q.a >= 1547){ q.n = q.w = q.a < 1635 ? "Northern Yuan" : "Khalkha Mongols"; q.g = ""; }
+}
 const fy = y => y < 0 ? `기원전 ${-y}년` : `${y}년`;
 const fyShort = y => y < 0 ? `BC ${-y}` : `${y}`;
 const fdate = e => fy(e.y) + (e.m ? ` ${e.m}월` : "");
@@ -770,14 +781,15 @@ function featsFor(y){
         const q = f.properties;
         // 1950년 이후의 중화민국(타이완)은 중국과 별도 국가로 표시
         if (q.n === "Republic of China" && q.a >= 1950){ q.n = "Taiwan"; q.w = "Taiwan"; q.g = ""; }
+        fixName(i, q);
       });
       delete window.BORDERS_CHUNKS[i];
       const done = () => { d3.select("#loading").style("display","none"); renderPolities(); };
-      if (i === 4){
-        // 원본 데이터에 빠진 국경 공백(1916~28 중국 북부 등) 보정분을 붙임
-        const fs = document.createElement("script"); fs.src = "data/borders_fill_e4.js";
+      if (i === 3 || i === 4){
+        // 원본 데이터에 빠진 국경 공백(근세 인도·이란·시베리아, 1916~28 중국 북부 등) 보정분을 붙임
+        const fs = document.createElement("script"); fs.src = `data/borders_fill_e${i}.js`;
         fs.onload = () => {
-          ((window.BORDERS_FILL || {})[4] || []).forEach((f,k) => { f.idx = "f4:"+k; chunkFeats[i].push(f); });
+          ((window.BORDERS_FILL || {})[i] || []).forEach((f,k) => { f.idx = `f${i}:`+k; fixName(i, f.properties); chunkFeats[i].push(f); });
           done();
         };
         fs.onerror = done;

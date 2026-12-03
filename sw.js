@@ -1,6 +1,6 @@
 // 세계사 지도 — 오프라인 실행을 위한 서비스 워커
 // 내용(데이터)을 고친 뒤에는 VERSION 숫자를 올리면 휴대폰에 새 버전이 퍼집니다.
-const VERSION = "whm-2026-12-03-20";
+const VERSION = "whm-2026-12-03-27";
 const CORE = [
   "./",
   "index.html",
@@ -17,6 +17,10 @@ const CORE = [
   "data/events_kr.js",
   "data/events_world2.js",
   "data/events_region.js",
+  "data/events_add_01.js",
+  "data/events_add_02.js",
+  "data/events_add_03.js",
+  "data/events_add_04.js",
   "data/details.js",
   "data/details_more.js",
   "data/details_kr.js",
@@ -40,7 +44,7 @@ const CORE = [
   "data/details_recent_18.js",
   "data/details_recent_19.js",
   "data/details_recent_20.js",
-  "data/details_recent_21.js", "data/details_recent_22.js", "data/details_recent_23.js", "data/details_recent_24.js", "data/details_recent_25.js", "data/details_recent_26.js", "data/details_recent_27.js", "data/details_recent_28.js", "data/details_recent_29.js","data/details_recent_30.js","data/details_recent_31.js","data/details_recent_32.js","data/details_recent_33.js","data/details_recent_34.js","data/details_recent_35.js","data/details_recent_36.js","data/details_recent_37.js","data/details_recent_38.js","data/details_recent_39.js","data/details_recent_40.js","data/details_recent_41.js","data/details_recent_42.js","data/details_recent_43.js","data/details_recent_44.js","data/details_recent_45.js","data/details_recent_46.js","data/details_recent_47.js","data/details_recent_48.js","data/details_recent_49.js","data/details_recent_50.js","data/details_recent_51.js","data/details_recent_52.js","data/details_recent_53.js","data/details_recent_54.js","data/details_recent_55.js",
+  "data/details_recent_21.js", "data/details_recent_22.js", "data/details_recent_23.js", "data/details_recent_24.js", "data/details_recent_25.js", "data/details_recent_26.js", "data/details_recent_27.js", "data/details_recent_28.js", "data/details_recent_29.js","data/details_recent_30.js","data/details_recent_31.js","data/details_recent_32.js","data/details_recent_33.js","data/details_recent_34.js","data/details_recent_35.js","data/details_recent_36.js","data/details_recent_37.js","data/details_recent_38.js","data/details_recent_39.js","data/details_recent_40.js","data/details_recent_41.js","data/details_recent_42.js","data/details_recent_43.js","data/details_recent_44.js","data/details_recent_45.js","data/details_recent_46.js","data/details_recent_47.js","data/details_recent_48.js","data/details_recent_49.js","data/details_recent_50.js","data/details_recent_51.js","data/details_recent_52.js","data/details_recent_53.js","data/details_recent_54.js","data/details_recent_55.js","data/details_recent_56.js","data/details_recent_57.js",
   "data/tours.js",
   "data/tours_more.js",
   "data/tours_extra.js",
