@@ -284,7 +284,9 @@ body.edit .polity,body.edit .evg,body.edit .pp,body.edit .step{pointer-events:no
 .gsel{height:36px;border-radius:10px;border:1px solid var(--glass-rule);background:rgba(255,255,255,.06);color:var(--glass-ink);padding:0 8px;font-size:0.54rem}
 .gsel option{color:#111}
 .ctrl-label{font-size:0.5rem;color:var(--glass-ink-2);margin-left:6px}
-#tl{width:100%;height:58px;display:block;cursor:pointer}
+#tl{width:100%;height:58px;display:block;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+#tlBubble{position:fixed;z-index:40;transform:translate(-50%,-100%);padding:6px 12px;border-radius:10px;background:#fff;color:#15212B;font-size:0.7rem;font-weight:800;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#tlBubble.on{opacity:1}
 .tl-axis text{font-size:10px;fill:var(--glass-ink-2);font-family:"Pretendard",sans-serif}
 .tl-axis .domain,.tl-axis line{stroke:var(--glass-rule)}
 .tl-era{stroke:var(--glass-rule);stroke-dasharray:2 3}
@@ -389,6 +391,9 @@ body.story #year{opacity:.9}
 #story h4{font-size:0.95rem;font-weight:800;letter-spacing:-.03em;line-height:1.3;margin:2px 0 8px}
 #story p{font-size:0.6rem;line-height:1.8;margin:0;color:#26323C;min-height:4.5em}
 .snav{display:flex;gap:8px;margin-top:16px;align-items:center}
+.shandle{display:none;align-items:center;justify-content:center;gap:8px;width:calc(100% + 16px);margin:-8px -8px 8px;padding:6px 0 8px;border:0;background:none;cursor:pointer;font:inherit;font-size:0.5rem;font-weight:700;color:var(--ink-3);touch-action:none}
+.shandle i{width:36px;height:4px;border-radius:2px;background:var(--rule)}
+.smore{display:none;border:0;background:none;padding:2px 0 0;font:inherit;font-size:0.52rem;font-weight:700;color:var(--now);cursor:pointer}
 .snav button{border:1px solid var(--rule);background:#fff;border-radius:12px;padding:10px 16px;font-size:0.56rem;font-weight:700;cursor:pointer}
 .snav button.primary{background:var(--ink);border-color:var(--ink);color:#fff;flex:1}
 .snav button:disabled{opacity:.35;cursor:default}
@@ -499,6 +504,17 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
   #story{left:8px;right:8px;width:auto;max-width:none;bottom:calc(8px + env(safe-area-inset-bottom));max-height:46vh;padding-bottom:12px}
   body.story #dock,body.story #year{opacity:0;pointer-events:none}
   #story .snav{position:sticky;bottom:-12px;background:inherit;padding-top:8px}
+  /* 이야기 카드: 손잡이로 접기, 본문은 4줄까지만(더 읽기) */
+  #story .shandle{display:flex}
+  #story .stext{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
+  #story.open .stext{display:block}
+  #story .smore{display:inline-block}
+  #story.open .smore{display:none}
+  body.story-min #story{max-height:none}
+  body.story-min #story :is(.stext,.smore,.simg,.ssrc,.bridge,.evlink,.ttsl,.pintro,.plist,.stampline,.d){display:none}
+  body.story-min #story h4{margin-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.story-min #story .snav{margin-top:10px}
+
   /* 인과 관계·여행 만들기 */
   #graph{left:8px;right:8px;top:calc(var(--topH, 104px) + 8px);bottom:calc(var(--dockH, 130px) + 8px)}
   body.graph #sheet{display:none}
@@ -508,6 +524,8 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
 /* 휴대폰 가로: 설명 서랍을 화면 오른쪽 끝에서 끝까지, 위 메뉴는 서랍 왼쪽으로 비켜 줌 */
 @media (orientation: landscape) and (max-height: 560px){
   :root{--sheetW:min(360px, 44vw)}
+  #story{left:calc(8px + env(safe-area-inset-left));right:auto;width:min(380px, 42vw);top:8px;bottom:8px;max-height:none}
+  body.story-min #story{top:auto;bottom:8px}
   #sheet{top:calc(8px + env(safe-area-inset-top));bottom:calc(8px + env(safe-area-inset-bottom));z-index:9}
   body:not(.sheet-min):not(.story) #top{right:calc(var(--sheetW) + 16px)}
   body:not(.sheet-min) #dock{right:calc(var(--sheetW) + 16px)}
@@ -760,6 +778,20 @@ function featsFor(y){
         const fs = document.createElement("script"); fs.src = "data/borders_fill_e4.js";
         fs.onload = () => {
           ((window.BORDERS_FILL || {})[4] || []).forEach((f,k) => { f.idx = "f4:"+k; chunkFeats[i].push(f); });
+          done();
+        };
+        fs.onerror = done;
+        document.head.appendChild(fs);
+      } else if (i === 2){
+        // 중세 보정: 고려 서북부(강동 6주), 원 간섭기 고려
+        const fs = document.createElement("script"); fs.src = "data/borders_fix_e2.js";
+        fs.onload = () => {
+          const X = (window.BORDERS_FIX || {})[2];
+          if (X){
+            const rm = new Set(X.remove.map(r => r.n + "|" + r.a + "|" + r.b));
+            chunkFeats[i] = chunkFeats[i].filter(f => !rm.has(f.properties.n + "|" + f.properties.a + "|" + f.properties.b));
+            X.add.forEach((f,k) => { f.idx = "x2:"+k; chunkFeats[i].push(f); });
+          }
           done();
         };
         fs.onerror = done;
@@ -1245,6 +1277,20 @@ function endStory(){
 function stepNext(){ const n = storyData().steps.length; if (state.story.i < n-1){ state.story.i++; showStep(); } else finishStory(); }
 function finishStory(){ if (state.story.kind === "tour") showQuiz(); else endStory(); }
 function bindCommon(){
+  // 휴대폰: 맨 위 손잡이 (눌러서 또는 아래로 밀어서 카드를 접고, 위로 밀어 펴기)
+  storyEl.insert("button", ":first-child").attr("class","shandle").attr("type","button")
+    .html(`<i></i><span>${document.body.classList.contains("story-min") ? "카드 펴기 ▲" : "지도 크게 보기 ▼"}</span>`);
+  const h = storyEl.select(".shandle").node(); let y0 = null;
+  h.addEventListener("pointerdown", ev => { y0 = ev.clientY; });
+  h.addEventListener("pointerup", ev => {
+    if (y0 == null) return; const dy = ev.clientY - y0; y0 = null;
+    const min = document.body.classList.contains("story-min");
+    if (Math.abs(dy) < 12 || (dy > 0 && !min) || (dy < 0 && min)) setStoryMin(!min);
+  });
+  storyEl.select(".smore").on("click", () => { storyEl.classed("open", true); });
+  // 본문이 4줄 안에 들어가면 '더 읽기'를 감춤
+  const p = storyEl.select(".stext").node();
+  if (p && p.scrollHeight <= p.clientHeight + 2) storyEl.select(".smore").style("display","none");
   storyEl.select("#sClose").on("click", endStory);
   storyEl.selectAll("[data-ev]").on("click", function(){ const id = this.dataset.ev; endStory(); selectEvent(id, true); });
   storyEl.selectAll("[data-tour]").on("click", function(){ startStory("tour", this.dataset.tour, -1); });
@@ -1288,6 +1334,12 @@ function drawStepMarks(S, cur){
 // 화면에 보이는 영역 (이야기 카드를 피해서)
 function viewBox(){
   if (!isMobile()) return {x0:500, x1:W()-40, y0:90, y1:H()-140};
+  const st0 = document.getElementById("story").getBoundingClientRect();
+  if (state.story && st0.height && W() > H()){
+    // 가로 휴대폰: 카드는 왼쪽, 지도는 오른쪽 공간에
+    if (st0.height > H() * 0.6) return {x0:st0.right + 16, x1:W()-16, y0:16, y1:H()-16};
+    return {x0:24, x1:W()-24, y0:16, y1:Math.max(136, st0.top - 12)};
+  }
   // 좁은 화면: 머리 아래부터 이야기 카드 위까지
   const top = document.getElementById("top").getBoundingClientRect().bottom + 16;
   const st = document.getElementById("story").getBoundingClientRect();
@@ -1342,6 +1394,26 @@ function causeBridge(S, i){
   const last = whyOf(p[p.length-2], p[p.length-1]);
   return `<div class="bridge"><div class="bh">앞 단계에서 이어지는 인과</div><div class="bp">${p.map(id => `<a href="#" data-ev="${id}">${esc(byId[id].title)}</a>`).join(" <span>→</span> ")}</div>${last ? `<div class="bw">${esc(last)}</div>` : ""}</div>`;
 }
+function setStoryMin(on){
+  document.body.classList.toggle("story-min", on);
+  try { localStorage.setItem("whm_story_min", on ? "1" : "0"); } catch(e){}
+  storyEl.select(".shandle span").text(on ? "카드 펴기 ▲" : "지도 크게 보기 ▼");
+  // 카드 크기가 바뀐 뒤 지도를 다시 맞춤
+  setTimeout(() => { if (state.story && state.story.i >= 0) storyCamera(); }, 60);
+}
+try { if (localStorage.getItem("whm_story_min") === "1") document.body.classList.add("story-min"); } catch(e){}
+function storyCamera(){
+  const {i} = state.story, S = storyData(), s = S.steps[i];
+  const k = Math.min(48, Math.pow(2, (s.zoom || 6) - 2));
+  const [px, py] = projection([s.lon, s.lat]);
+  const V = viewBox();
+  if (legsOf(S.steps, i).find(l => l.k === i)){
+    // 이전 장소와 이번 장소가 함께 보이도록 (단계의 확대 수준을 넘지 않게)
+    const a = projection([S.steps[i-1].lon, S.steps[i-1].lat]);
+    fitTo([a, [px, py]], k);
+  } else
+  svg.transition().duration(900).ease(d3.easeCubicInOut).call(zoom.transform, d3.zoomIdentity.translate((V.x0 + V.x1)/2 - k*px, (V.y0 + V.y1)/2 - k*py).scale(k));
+}
 function showStep(){
   stopAuto();
   if (state.story.i < 0) return showPreview();
@@ -1355,7 +1427,7 @@ function showStep(){
     <div class="d">${esc(s.d || fy(s.y))}${s.pov ? ` <span class="pov" style="background:${POV_COLOR[s.pov] || "#4A5864"}">${esc(s.pov)}의 눈</span>` : ""}</div>
     <h4>${esc(s.title || "(제목 없음)")}</h4>
     ${s.img ? `<img class="simg" src="${esc(s.img)}" alt="${esc(s.title)}" onerror="this.remove()">` : ""}
-    <p>${esc(s.text || "")}</p>
+    <p class="stext">${esc(s.text || "")}</p><button class="smore" type="button">더 읽기 ▾</button>
     ${s.src ? `<blockquote class="ssrc">${esc(s.src)}</blockquote>` : ""}
     ${S.chain ? causeBridge(S, i) : ""}
     ${s.ev && byId[s.ev] ? `<button class="evlink" data-ev="${s.ev}"><i style="background:${catColor(byId[s.ev].cat)}"></i>관련 사건 보기: ${esc(byId[s.ev].title)}${DET[s.ev] ? ` <span class="badge-d">상세</span>` : ""}</button>` : ""}
@@ -1392,15 +1464,7 @@ function showStep(){
       .attrTween("transform", () => t => { const p = node.getPointAtLength(t * L); return `translate(${p.x},${p.y})`; })
       .transition().duration(500).style("opacity", 0).remove();
   }
-  const k = Math.min(48, Math.pow(2, (s.zoom || 6) - 2));
-  const [px, py] = projection([s.lon, s.lat]);
-  const V = viewBox();
-  if (curLeg){
-    // 이전 장소와 이번 장소가 함께 보이도록 (단계의 확대 수준을 넘지 않게)
-    const a = projection([S.steps[i-1].lon, S.steps[i-1].lat]);
-    fitTo([a, [px, py]], k);
-  } else
-  svg.transition().duration(900).ease(d3.easeCubicInOut).call(zoom.transform, d3.zoomIdentity.translate((V.x0 + V.x1)/2 - k*px, (V.y0 + V.y1)/2 - k*py).scale(k));
+  storyCamera();
   scaleMarks();
   scheduleAuto(`${s.title}. ${s.text || ""}`);
 }
@@ -1589,7 +1653,7 @@ function renderTimeline(){
     .attr("r", d => d.src === "wikidata" ? 1.8 : DET[d.id] ? 3.6 : 2.7).attr("fill", d => catColor(d.cat))
     .on("mousemove", (ev,d) => showTip(ev, `<b>${esc(d.title)}</b><br><small>${fdate(d)}</small>`))
     .on("mouseleave", hideTip)
-    .on("click", (ev,d) => { ev.stopPropagation(); selectEvent(d.id, true); });
+    .on("click", (ev,d) => { ev.stopPropagation(); if (tlJustScrubbed) return; selectEvent(d.id, true); });
   tl.append("line").attr("class","tl-cur").attr("y1",2).attr("y2",h-18);
   tl.append("path").attr("class","tl-head").attr("d","M-5,0L5,0L0,6z");
   updateTimeline();
@@ -1603,8 +1667,35 @@ function updateTimeline(){
   tl.select(".tl-head").attr("transform",`translate(${x},0)`);
   tl.selectAll(".tl-dot").style("opacity", d => state.cats.has(d.cat) && (state.wd || d.src !== "wikidata") ? 1 : .15);
 }
-const tlPick = ev => { if (state.story) endStory(); const [x] = d3.pointer(ev, tl.node()); setYear(Math.floor(tx.invert(x))); };
-tl.on("click", tlPick).call(d3.drag().on("drag", tlPick));
+// 연표: 누른 채 좌우로 끌면 연도가 따라 바뀜 (마우스·손가락 공통). 살짝 누르기만 하면 그 자리로 이동하거나 점(사건)을 고름
+const tlYearAt = clientX => { const r = tl.node().getBoundingClientRect(); return Math.floor(tx.invert(Math.max(6, Math.min(r.width - 6, clientX - r.left)))); };
+const tlBubble = d3.select(document.body).append("div").attr("id","tlBubble").attr("aria-hidden","true");
+let tlScrub = null, tlRaf = 0, tlJustScrubbed = false;
+tl.node().addEventListener("pointerdown", ev => {
+  if (ev.button > 0 || !tx) return;
+  tlScrub = {id: ev.pointerId, x0: ev.clientX, moved: false, y: null};
+});
+tl.node().addEventListener("pointermove", ev => {
+  const sc = tlScrub; if (!sc || ev.pointerId !== sc.id) return;
+  if (!sc.moved){
+    if (Math.abs(ev.clientX - sc.x0) < 6) return;   // 손 떨림은 무시
+    sc.moved = true; hideTip();
+    try { tl.node().setPointerCapture(ev.pointerId); } catch(e){}
+    if (state.story) endStory();
+  }
+  sc.y = tlYearAt(ev.clientX);
+  const r = tl.node().getBoundingClientRect();
+  tlBubble.text(fy(sc.y)).style("left", Math.max(50, Math.min(innerWidth - 50, ev.clientX)) + "px").style("top", (r.top - 10) + "px").classed("on", true);
+  if (!tlRaf) tlRaf = requestAnimationFrame(() => { tlRaf = 0; if (tlScrub && tlScrub.y != null) setYear(tlScrub.y); });
+});
+const tlEnd = ev => {
+  const sc = tlScrub; if (!sc || ev.pointerId !== sc.id) return;
+  tlScrub = null; tlBubble.classed("on", false);
+  if (sc.moved){ if (sc.y != null) setYear(sc.y); tlJustScrubbed = true; setTimeout(() => tlJustScrubbed = false, 60); }
+};
+tl.node().addEventListener("pointerup", tlEnd);
+tl.node().addEventListener("pointercancel", tlEnd);
+tl.on("click", ev => { if (tlJustScrubbed) return; if (state.story) endStory(); setYear(tlYearAt(ev.clientX)); });
 const STEP = y => y < -500 ? 25 : y < 500 ? 10 : y < 1500 ? 5 : y < 1776 ? 2 : 1;
 
 // ───── 제어 ─────

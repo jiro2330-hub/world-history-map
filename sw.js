@@ -1,6 +1,6 @@
 // 세계사 지도 — 오프라인 실행을 위한 서비스 워커
 // 내용(데이터)을 고친 뒤에는 VERSION 숫자를 올리면 휴대폰에 새 버전이 퍼집니다.
-const VERSION = "whm-2026-12-03-17";
+const VERSION = "whm-2026-12-03-20";
 const CORE = [
   "./",
   "index.html",
