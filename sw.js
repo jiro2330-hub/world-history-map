@@ -1,0 +1,81 @@
+// 세계사 지도 — 오프라인 실행을 위한 서비스 워커
+// 내용(데이터)을 고친 뒤에는 VERSION 숫자를 올리면 휴대폰에 새 버전이 퍼집니다.
+const VERSION = "whm-2026-12-03-17";
+const CORE = [
+  "./",
+  "index.html",
+  "manifest.webmanifest",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "lib/d3.min.js",
+  "lib/topojson-client.min.js",
+  "data/land.js",
+  "data/names_ko.js",
+  "data/names_ko_pre.js",
+  "data/events.js",
+  "data/events_pre.js",
+  "data/events_kr.js",
+  "data/events_world2.js",
+  "data/events_region.js",
+  "data/details.js",
+  "data/details_more.js",
+  "data/details_kr.js",
+  "data/details_recent_01.js",
+  "data/details_recent_02.js",
+  "data/details_recent_03.js",
+  "data/details_recent_04.js",
+  "data/details_recent_05.js",
+  "data/details_recent_06.js",
+  "data/details_recent_07.js",
+  "data/details_recent_08.js",
+  "data/details_recent_09.js",
+  "data/details_recent_10.js",
+  "data/details_recent_11.js",
+  "data/details_recent_12.js",
+  "data/details_recent_13.js",
+  "data/details_recent_14.js",
+  "data/details_recent_15.js",
+  "data/details_recent_16.js",
+  "data/details_recent_17.js",
+  "data/details_recent_18.js",
+  "data/details_recent_19.js",
+  "data/details_recent_20.js",
+  "data/details_recent_21.js", "data/details_recent_22.js", "data/details_recent_23.js", "data/details_recent_24.js", "data/details_recent_25.js", "data/details_recent_26.js", "data/details_recent_27.js", "data/details_recent_28.js", "data/details_recent_29.js","data/details_recent_30.js","data/details_recent_31.js","data/details_recent_32.js","data/details_recent_33.js","data/details_recent_34.js","data/details_recent_35.js","data/details_recent_36.js","data/details_recent_37.js","data/details_recent_38.js","data/details_recent_39.js","data/details_recent_40.js","data/details_recent_41.js","data/details_recent_42.js","data/details_recent_43.js","data/details_recent_44.js","data/details_recent_45.js","data/details_recent_46.js","data/details_recent_47.js","data/details_recent_48.js","data/details_recent_49.js","data/details_recent_50.js","data/details_recent_51.js","data/details_recent_52.js","data/details_recent_53.js","data/details_recent_54.js","data/details_recent_55.js",
+  "data/tours.js",
+  "data/tours_more.js",
+  "data/tours_extra.js",
+  "data/tours_kr.js",
+  "data/tours_world.js",
+  "data/people.js",
+  "data/people_kr.js",
+  "data/links_extra.js",
+  "data/links_kr.js",
+  "fonts/BodoniModa.woff2",
+  "fonts/PretendardVariable.woff2"
+];
+
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+// 인터넷이 되면 항상 새 파일을 먼저 받고(수정이 바로 보임), 안 되면 저장된 것을 씁니다.
+// 크고 바뀌지 않는 원본 국경 파일(borders_e0~e4.js)만 저장된 것을 먼저 씁니다.
+self.addEventListener("fetch", e => {
+  const req = e.request;
+  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  const bigStatic = /\/data\/borders_e\d\.js$/.test(new URL(req.url).pathname);
+  e.respondWith(caches.open(VERSION).then(async cache => {
+    const hit = await cache.match(req, {ignoreSearch: true});
+    if (bigStatic && hit) return hit;
+    try {
+      const res = await fetch(req, {cache: "no-cache"});
+      if (res.ok) cache.put(req, res.clone());
+      return res;
+    } catch (err) {
+      if (hit) return hit;
+      throw err;
+    }
+  }));
+});

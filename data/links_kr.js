@@ -1,0 +1,28 @@
+// 추가 인과 연결 (한국 근현대사·세계 현대사): 기존 사건의 원인 목록에 합쳐집니다.
+window.LINKS_EXTRA.push(
+{from:"general_sherman", to:"sinmi", why:"미국은 제너럴셔먼호 사건의 책임을 묻고 통상을 요구한다며 강화도를 침공했다."},
+{from:"imo", to:"gapsin", why:"임오군란 뒤 청의 내정 간섭이 심해지자 급진 개화파가 정변을 서둘렀다."},
+{from:"gapsin", to:"sino_jp", why:"갑신정변 뒤 맺은 톈진조약의 공동 파병 조항이 청일전쟁의 계기가 되었다."},
+{from:"bangok", to:"donghak", why:"곡물 유출로 쌀값이 오르자 농민의 불만이 쌓였다."},
+{from:"donghak_found", to:"donghak", why:"동학의 조직과 '사람이 곧 하늘'이라는 사상이 농민 봉기의 바탕이 되었다."},
+{from:"imsul", to:"donghak", why:"삼정 문란에 맞선 농민 항쟁이 30여 년 뒤 더 큰 봉기로 이어졌다."},
+{from:"sasaoip", to:"apr19", why:"장기 집권을 위한 무리한 개헌과 부정이 쌓여 혁명으로 터졌다."},
+{from:"yushin", to:"oct26", why:"유신 체제에 대한 저항과 권력 내부의 갈등이 10·26으로 이어졌다."},
+{from:"bu_ma", to:"oct26", why:"부마항쟁 진압 방식을 둘러싼 권력 내부의 갈등이 대통령 피살로 이어졌다."},
+{from:"gj_student", to:"gwangju", why:"광주는 일제강점기 학생 항일운동의 기억을 지닌 도시였다."},
+{from:"cairo", to:"liberation", why:"카이로·포츠담 선언이 한국 독립을 국제적으로 약속했다."},
+{from:"un_korea", to:"kr_china", why:"남북 유엔 동시 가입으로 중국이 한국과 수교할 부담이 줄었다."},
+{from:"apollo", to:"nuri", why:"우주 개발 경쟁이 세계 여러 나라의 발사체 개발로 이어졌다."},
+{from:"atlantic_slave", to:"haiti_rev", why:"생도맹그 사탕수수 농장에 끌려온 아프리카인 노예들이 혁명의 주역이 되었다."},
+{from:"atlantic_slave", to:"uk_abolition", why:"노예 무역의 참상이 알려지며 폐지 운동이 일어났다."},
+{from:"atlantic_slave", to:"us_civil", why:"노예 노동에 기댄 남부 농장 경제가 남북 갈등의 뿌리였다."},
+{from:"plassey", to:"sepoy", why:"100년 동안 이어진 동인도회사의 지배와 수탈에 대한 반발이 터졌다."},
+{from:"amritsar", to:"india", why:"학살 이후 인도인들은 자치가 아닌 완전한 독립을 요구했다."},
+{from:"salt_march", to:"india", why:"비폭력 대중 운동이 영국 지배의 정당성을 무너뜨렸다."},
+{from:"persia_oil", to:"oil_shock", why:"중동 석유가 세계 경제의 핵심 자원이 되면서 석유가 정치 무기가 될 수 있었다."},
+{from:"iran_coup53", to:"iran_rev", why:"외세가 세운 국왕 독재에 대한 반감이 혁명의 뿌리가 되었다."},
+{from:"iran_iraq", to:"gulf_war", why:"전쟁으로 빚더미에 앉은 이라크가 쿠웨이트의 석유를 노렸다."},
+{from:"malacca_fall", to:"voc", why:"향신료 무역로를 둘러싼 유럽 세력의 경쟁이 네덜란드의 진출로 이어졌다."},
+{from:"tanzimat", to:"turkey", why:"오스만 근대화 개혁의 경험과 실패가 튀르키예 공화국 수립의 배경이 되었다."},
+{from:"suleiman", to:"vienna1683", why:"150년 전 첫 포위 이후 이어진 오스만과 합스부르크의 대결이었다."}
+);
