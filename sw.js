@@ -1,6 +1,6 @@
 // 세계사 지도 — 오프라인 실행을 위한 서비스 워커
 // 내용(데이터)을 고친 뒤에는 VERSION 숫자를 올리면 휴대폰에 새 버전이 퍼집니다.
-const VERSION = "whm-2026-12-04-45";
+const VERSION = "whm-2026-12-07-53";
 const CORE = [
   "./",
   "index.html",
@@ -25,6 +25,14 @@ const CORE = [
   "data/events_add_06.js",
   "data/events_add_07.js",
   "data/events_add_08.js",
+  "data/events_add_09.js",
+  "data/events_add_10.js",
+  "data/events_add_11.js",
+  "data/events_add_12.js",
+  "data/events_add_13.js",
+  "data/events_add_14.js",
+  "data/events_add_15.js",
+  "data/events_add_16.js",
   "data/details.js",
   "data/details_more.js",
   "data/details_kr.js",
@@ -48,7 +56,7 @@ const CORE = [
   "data/details_recent_18.js",
   "data/details_recent_19.js",
   "data/details_recent_20.js",
-  "data/details_recent_21.js", "data/details_recent_22.js", "data/details_recent_23.js", "data/details_recent_24.js", "data/details_recent_25.js", "data/details_recent_26.js", "data/details_recent_27.js", "data/details_recent_28.js", "data/details_recent_29.js","data/details_recent_30.js","data/details_recent_31.js","data/details_recent_32.js","data/details_recent_33.js","data/details_recent_34.js","data/details_recent_35.js","data/details_recent_36.js","data/details_recent_37.js","data/details_recent_38.js","data/details_recent_39.js","data/details_recent_40.js","data/details_recent_41.js","data/details_recent_42.js","data/details_recent_43.js","data/details_recent_44.js","data/details_recent_45.js","data/details_recent_46.js","data/details_recent_47.js","data/details_recent_48.js","data/details_recent_49.js","data/details_recent_50.js","data/details_recent_51.js","data/details_recent_52.js","data/details_recent_53.js","data/details_recent_54.js","data/details_recent_55.js","data/details_recent_56.js","data/details_recent_57.js","data/details_recent_58.js","data/details_recent_59.js","data/details_recent_60.js","data/details_recent_61.js","data/details_recent_62.js","data/details_recent_63.js","data/details_recent_64.js","data/details_recent_65.js","data/details_recent_66.js","data/details_recent_67.js","data/details_recent_68.js","data/details_recent_69.js","data/details_recent_70.js","data/details_recent_71.js","data/details_recent_72.js","data/details_recent_73.js","data/details_recent_74.js",
+  "data/details_recent_21.js", "data/details_recent_22.js", "data/details_recent_23.js", "data/details_recent_24.js", "data/details_recent_25.js", "data/details_recent_26.js", "data/details_recent_27.js", "data/details_recent_28.js", "data/details_recent_29.js","data/details_recent_30.js","data/details_recent_31.js","data/details_recent_32.js","data/details_recent_33.js","data/details_recent_34.js","data/details_recent_35.js","data/details_recent_36.js","data/details_recent_37.js","data/details_recent_38.js","data/details_recent_39.js","data/details_recent_40.js","data/details_recent_41.js","data/details_recent_42.js","data/details_recent_43.js","data/details_recent_44.js","data/details_recent_45.js","data/details_recent_46.js","data/details_recent_47.js","data/details_recent_48.js","data/details_recent_49.js","data/details_recent_50.js","data/details_recent_51.js","data/details_recent_52.js","data/details_recent_53.js","data/details_recent_54.js","data/details_recent_55.js","data/details_recent_56.js","data/details_recent_57.js","data/details_recent_58.js","data/details_recent_59.js","data/details_recent_60.js","data/details_recent_61.js","data/details_recent_62.js","data/details_recent_63.js","data/details_recent_64.js","data/details_recent_65.js","data/details_recent_66.js","data/details_recent_67.js","data/details_recent_68.js","data/details_recent_69.js","data/details_recent_70.js","data/details_recent_71.js","data/details_recent_72.js","data/details_recent_73.js","data/details_recent_74.js","data/details_recent_75.js","data/details_recent_76.js","data/details_recent_77.js","data/details_recent_78.js","data/details_recent_79.js","data/details_recent_80.js","data/details_recent_81.js","data/details_recent_82.js",
   "data/tours.js",
   "data/tours_more.js",
   "data/tours_extra.js",
