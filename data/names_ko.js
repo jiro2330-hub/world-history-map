@@ -62,3 +62,8 @@ window.FAMILY = {
 "Dutch Republic":"네덜란드","Batavian Republic":"네덜란드","Netherlands":"네덜란드",
 "Spanish Empire":"스페인","Portuguese Empire":"포르투갈","Habsburg Monarchy":"합스부르크","Holy Roman Empire":"신성로마제국","Russian Federation":"러시아"
 };
+// 지도 검토(2026-12-17)에서 추가: 한글 이름이 없던 한반도 정치체, 보정 2차에서 새로 그린 정치체
+Object.assign(window.NAMES_KO, {
+"Byeonhan":"변한(가야 연맹)","Dong-okjeo":"동옥저","Dongye":"동예","Liaodong":"요동국","Hubaekje":"후백제",
+"Manchukuo":"만주국(일본의 괴뢰국)","Kingdom of Hawaii":"하와이 왕국","Republic of Hawaii":"하와이 공화국"
+});

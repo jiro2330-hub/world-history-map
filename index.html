@@ -521,6 +521,25 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
   .gpanel{max-width:none;right:14px}
   #editor{left:8px;right:8px;width:auto;top:calc(var(--topH, 104px) + 8px);bottom:8px}
 }
+/* 휴대폰·태블릿 세로: 설명은 아래에서 올라오는 판(낮게·반·전체 세 단계), 지도는 그 위에 */
+@media (max-width: 860px) and (orientation: portrait){
+  #sheet{left:0;right:0;width:auto;top:auto;bottom:0;height:var(--sheetH, 36vh);border-radius:20px 20px 0 0;
+    box-shadow:0 -10px 40px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .3s, height .3s cubic-bezier(.2,.8,.2,1);z-index:6}
+  #sheet.dragging{transition:none}
+  body.sheet-min #sheet,body.story #sheet,body.edit #sheet{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
+  #sheet .handle{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;border:0;background:none;padding:8px 0 2px;cursor:grab;touch-action:none;color:var(--ink-3);font:inherit;font-size:0.46rem;font-weight:600}
+  #sheet .handle span{display:block;width:44px;height:5px;border-radius:3px;background:rgba(0,0,0,.22)}
+  #sheet .handle em{font-style:normal;display:none}
+  body.snap-peek #sheet .handle em{display:block}
+  #sheet .tabs{padding-top:2px;touch-action:none}
+  #sheet .pane{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+  /* 판이 열리면 그 밑에 깔리는 연표·손잡이는 숨김 */
+  body:not(.sheet-min):not(.story) :is(#dock,#dockTab,#moreTag){opacity:0;pointer-events:none}
+  /* 설명 손잡이: 화면 오른쪽 아래, 가로 글자 */
+  #sheetTab{top:auto;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));transform:none;writing-mode:horizontal-tb;flex-direction:row;padding:8px 14px;border-radius:12px}
+  body:not(.sheet-min) #sheetTab{right:12px;opacity:0;pointer-events:none}
+  #moreTag{right:auto;left:50%;transform:translateX(-50%)}
+}
 /* 휴대폰 가로: 설명 서랍을 화면 오른쪽 끝에서 끝까지, 위 메뉴는 서랍 왼쪽으로 비켜 줌 */
 @media (orientation: landscape) and (max-height: 560px){
   :root{--sheetW:min(360px, 44vw)}
@@ -579,7 +598,7 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
 </section>
 
 <aside id="sheet" aria-label="사건 정보">
-  <button class="handle" id="handle" aria-label="시트 접기·펴기"><span></span></button>
+  <button class="handle" id="handle" aria-label="설명 판 높이 바꾸기"><span></span><em>끌어 올리면 더 보입니다</em></button>
   <div class="tabs" role="tablist">
     <button class="on" data-p="list" role="tab">같은 시기</button>
     <button data-p="det" role="tab">자세히</button>
@@ -701,6 +720,11 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
 <script src="data/events_add_72.js"></script>
 <script src="data/events_add_73.js"></script>
 <script src="data/events_add_74.js"></script>
+<script src="data/events_add_75.js"></script>
+<script src="data/events_add_76.js"></script>
+<script src="data/events_add_77.js"></script>
+<script src="data/events_add_78.js"></script>
+<script src="data/events_add_79.js"></script>
 <script src="data/details.js"></script>
 <script src="data/details_more.js"></script>
 <script src="data/details_kr.js"></script>
@@ -844,6 +868,11 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
 <script src="data/details_recent_138.js"></script>
 <script src="data/details_recent_139.js"></script>
 <script src="data/details_recent_140.js"></script>
+<script src="data/details_recent_141.js"></script>
+<script src="data/details_recent_142.js"></script>
+<script src="data/details_recent_143.js"></script>
+<script src="data/details_recent_144.js"></script>
+<script src="data/details_recent_145.js"></script>
 <script src="data/tours.js"></script>
 <script src="data/tours_more.js"></script>
 <script src="data/tours_extra.js"></script>
@@ -858,6 +887,8 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
 <script>
 (() => {
 const MOBILE_MQ = window.matchMedia("(max-width: 860px), (orientation: landscape) and (max-height: 560px)");
+const PORTRAIT_MQ = window.matchMedia("(max-width: 860px) and (orientation: portrait)");
+const isPortrait = () => PORTRAIT_MQ.matches;
 const isMobile = () => MOBILE_MQ.matches;
 const Y0 = -3400, Y1 = 2026, BORDER_MAX = 2024; // 국경 데이터는 2024년까지
 const ERAS = [
@@ -937,7 +968,7 @@ function featsFor(y){
         fixName(i, q);
       });
       delete window.BORDERS_CHUNKS[i];
-      const done = () => { d3.select("#loading").style("display","none"); renderPolities(); };
+      const done = () => applyFix2(i, () => { d3.select("#loading").style("display","none"); renderPolities(); });
       if (i === 3 || i === 4){
         // 원본 데이터에 빠진 국경 공백(근세 인도·이란·시베리아, 1916~28 중국 북부 등) 보정분을 붙임
         const fs = document.createElement("script"); fs.src = `data/borders_fill_e${i}.js`;
@@ -966,6 +997,29 @@ function featsFor(y){
     document.head.appendChild(sc);
   }
   return [];
+}
+
+// 국경 보정 2차(지도 검토 2026-12-17): 덧그리기(add)·위로 올리기(raise)·이름 바로잡기(rename)
+let fix2Wait = null;
+function applyFix2(i, cb){
+  if (!fix2Wait) fix2Wait = new Promise(res => {
+    const sc = document.createElement("script"); sc.src = "data/borders_fix2.js";
+    sc.onload = res; sc.onerror = res; document.head.appendChild(sc);
+  });
+  fix2Wait.then(() => {
+    const X = (window.BORDERS_FIX2 || {})[i];
+    if (X && chunkFeats[i]){
+      const hit = (r, q) => q.n === r.n && q.a >= r.a && q.b <= r.b;
+      X.rename.forEach(r => chunkFeats[i].forEach(f => { const q = f.properties; if (q.n === r.n && q.a === r.a && q.b === r.b){ q.n = q.w = r.to; q.g = ""; } }));
+      (X.retime || []).forEach(r => chunkFeats[i].forEach(f => { const q = f.properties; if (q.n === r.n && q.a === r.a && q.b === r.b){ q.a = r.na; q.b = r.nb; } }));
+      const rm = new Set((X.remove || []).map(r => r.n + "|" + r.a + "|" + r.b));
+      if (rm.size) chunkFeats[i] = chunkFeats[i].filter(f => !rm.has(f.properties.n + "|" + f.properties.a + "|" + f.properties.b));
+      X.add.forEach((f,k) => { f.idx = `y${i}:`+k; chunkFeats[i].push(f); });
+      const up = chunkFeats[i].filter(f => X.raise.some(r => hit(r, f.properties)));
+      chunkFeats[i] = chunkFeats[i].filter(f => !up.includes(f)).concat(up);
+    }
+    cb();
+  });
 }
 
 const LABEL_FIX = {"Golden Horde": [[1502, "킵차크 칸국 계승 세력"]], "Later Zhou": [[-750, "주(동주)"], [951, "후주"]]};
@@ -1071,7 +1125,7 @@ function renderPolities(){
       .on("mousemove", (ev,d) => showTip(ev, `<b>${esc(ko(d.properties.n))}</b><br><small>${esc(d.properties.n)}</small>`))
       .on("mouseleave", hideTip)
       .on("click", (ev,d) => { ev.stopPropagation(); selectPolity(d); })
-  ).attr("fill", d => colorOf(d.properties)).classed("sel", d => state.selPolity && d.properties.n === state.selPolity);
+  ).order().attr("fill", d => colorOf(d.properties)).classed("sel", d => state.selPolity && d.properties.n === state.selPolity);
   const labs = vis.map(f => ({f, ...labelInfo(f)})).filter(l => (l.a > 60 || (l.f.properties.n === "Taiwan" && l.a > 2)) && isFinite(l.c[0])).sort((a,b) => b.a - a.a)
     .filter((l, k, arr) => arr.findIndex(m => m.f.properties.n === l.f.properties.n) === k);   // 같은 이름은 가장 큰 조각에만
   gLab.selectAll("text").data(labs, d => d.f.idx).join("text").attr("class","plabel")
@@ -1508,7 +1562,7 @@ function viewBox(){
   // 좁은 화면: 머리 아래부터 이야기 카드 위까지
   const top = document.getElementById("top").getBoundingClientRect().bottom + 16;
   const st = document.getElementById("story").getBoundingClientRect();
-  const bottom = state.story && st.height ? st.top - 16 : H() * 0.5;
+  const bottom = state.story && st.height ? st.top - 16 : (isPortrait() && !document.body.classList.contains("sheet-min") ? H() - snapPx() - 16 : H() * 0.5);
   return {x0:24, x1:W()-24, y0:top, y1:Math.max(top + 120, bottom)};
 }
 function fitTo(points, maxK){
@@ -1891,6 +1945,10 @@ function mapBox(){
   // 서랍이 미끄러져 들어오는 중일 수 있으니 위치 대신 최종 너비로 계산
   const sw = parseFloat(getComputedStyle(document.getElementById("sheet")).width) || 0;
   const sheetOpen = !document.body.classList.contains("sheet-min") && sw && sw < W() * .6;
+  if (isPortrait()){
+    const open = !document.body.classList.contains("sheet-min") && !state.story;
+    return {x0:24, x1:W() - 24, y0:top, y1:open ? Math.max(top + 120, H() - snapPx() - 16) : H() - 70};
+  }
   return {x0:24, x1:sheetOpen ? W() - sw - 40 : W() - 24, y0:top, y1:H() - 70};
 }
 function focusLinks(e){
@@ -2258,12 +2316,71 @@ function layoutVars(){
   root.setProperty("--topH", Math.round(document.getElementById("top").getBoundingClientRect().bottom) + "px");
   const dock = document.getElementById("dock");
   root.setProperty("--dockH", isMobile() ? "44px" : Math.round(window.innerHeight - dock.getBoundingClientRect().top) + "px");
-  d3.select("#sheetTab").attr("aria-expanded", !B.contains("sheet-min")).select(".ar").text(B.contains("sheet-min") ? "◀" : "▶");
+  if (isPortrait()) root.setProperty("--sheetH", snapPx() + "px");
+  d3.select("#sheetTab").attr("aria-expanded", !B.contains("sheet-min")).select(".ar").text(isPortrait() ? "▲" : B.contains("sheet-min") ? "◀" : "▶");
   d3.select("#dockTab").attr("aria-expanded", !B.contains("dock-min")).select(".ar").text(B.contains("dock-min") ? "▲" : "▼");
 }
-function openSheet(){ document.body.classList.remove("sheet-min"); layoutVars(); }
-d3.select("#handle").on("click", () => { document.body.classList.toggle("sheet-min"); layoutVars(); });
-d3.select("#sheetTab").on("click", () => { document.body.classList.toggle("sheet-min"); layoutVars(); });
+// 세로 화면의 설명 판: 낮게(peek)·반(half)·전체(full)
+const SNAPS = ["peek", "half", "full"];
+let snap = "peek";
+function snapPx(sn){
+  const h = window.innerHeight, top = document.getElementById("top").getBoundingClientRect().bottom;
+  sn = sn || snap;
+  if (sn === "full") return Math.round(h - top - 8);
+  if (sn === "half") return Math.round(h * .58);
+  return Math.round(Math.min(340, Math.max(250, h * .36)));
+}
+function setSnap(sn, refocus){
+  snap = sn;
+  const B = document.body.classList;
+  SNAPS.forEach(x => B.toggle("snap-" + x, x === sn));
+  layoutVars();
+  if (refocus !== false && sn !== "full" && state.sel && !state.story && state.view !== "graph") setTimeout(() => focusLinks(byId[state.sel]), 40);
+}
+function openSheet(sn){
+  const wasMin = document.body.classList.contains("sheet-min");
+  document.body.classList.remove("sheet-min");
+  if (isPortrait() && (wasMin || sn)) setSnap(sn || "peek", false); else layoutVars();
+}
+function closeSheet(){ document.body.classList.add("sheet-min"); layoutVars(); }
+d3.select("#handle").on("click", () => {
+  if (isPortrait()){ if (handleDragged) return; setSnap(SNAPS[(SNAPS.indexOf(snap) + 1) % 3]); return; }
+  document.body.classList.toggle("sheet-min"); layoutVars();
+});
+d3.select("#sheetTab").on("click", () => {
+  if (isPortrait()){ openSheet(state.sel ? "peek" : "half"); return; }
+  document.body.classList.toggle("sheet-min"); layoutVars();
+});
+// 손잡이·탭 줄을 위아래로 끌어 높이를 바꿈. 아래로 많이 끌면 닫힘
+let handleDragged = false;
+(function(){
+  const sh = document.getElementById("sheet");
+  let y0 = null, h0 = 0, moved = false;
+  sh.addEventListener("pointerdown", ev => {
+    if (!isPortrait() || !ev.target.closest(".handle,.tabs")) return;
+    y0 = ev.clientY; h0 = sh.getBoundingClientRect().height; moved = false; handleDragged = false;
+  });
+  window.addEventListener("pointermove", ev => {
+    if (y0 === null) return;
+    const dy = ev.clientY - y0;
+    if (!moved && Math.abs(dy) < 8) return;
+    moved = true; sh.classList.add("dragging");
+    sh.style.height = Math.max(120, Math.min(snapPx("full"), h0 - dy)) + "px";
+  }, {passive:true});
+  const end = ev => {
+    if (y0 === null) return;
+    y0 = null; sh.classList.remove("dragging");
+    if (!moved) return;
+    handleDragged = true; setTimeout(() => handleDragged = false, 50);
+    const h = parseFloat(sh.style.height); sh.style.height = "";
+    if (h < snapPx("peek") - 70){ closeSheet(); return; }
+    let best = "peek", bd = 1e9;
+    SNAPS.forEach(x => { const d = Math.abs(snapPx(x) - h); if (d < bd){ bd = d; best = x; } });
+    setSnap(best);
+  };
+  window.addEventListener("pointerup", end); window.addEventListener("pointercancel", end);
+  sh.addEventListener("click", ev => { if (handleDragged){ ev.stopPropagation(); ev.preventDefault(); } }, true);
+})();
 // 휴대폰: 연표는 평소 숨어 있다가 손잡이를 누르면 올라오고, 4초 동안 손대지 않으면 다시 내려감
 let dockTimer = null;
 function hideDockSoon(ms){
@@ -2280,10 +2397,12 @@ d3.select("#dockTab").on("click", showDock);
 document.getElementById("map").addEventListener("pointerdown", () => { if (isMobile() && !document.body.classList.contains("dock-min")){ clearTimeout(dockTimer); document.body.classList.add("dock-min"); layoutVars(); } }, {passive:true});
 function applyMobileDefaults(){
   if (isMobile()){ document.body.classList.add("sheet-min", "dock-min"); }
+  if (isPortrait()){ snap = "peek"; SNAPS.forEach(x => document.body.classList.toggle("snap-" + x, x === "peek")); }
   else document.body.classList.remove("dock-min");
   layoutVars();
 }
 MOBILE_MQ.addEventListener("change", applyMobileDefaults);
+PORTRAIT_MQ.addEventListener("change", applyMobileDefaults);
 applyMobileDefaults();
 window.addEventListener("resize", layoutVars);
 d3.select("#mfBtn").on("click.layout", () => setTimeout(layoutVars, 0));

@@ -4,3 +4,10 @@ desktop.ini
 .DS_Store
 *.tmp
 ~$*
+
+# 작업용(올리지 않음)
+work/
+tools/out/
+tools/map/cache/
+__pycache__/
+_agents_설치/
