@@ -148,6 +148,7 @@ sp_am: {
 },
 
 korean_empire: {
+  doc: {"kind": "유물", "img": "img/docs/imperial_seal_1897.jpg", "w": 1100, "h": 734, "title": "국새 칙명지보", "alt": "용 모양 손잡이가 달린 금빛 도장", "note": "대한제국을 선포한 뒤 황제국에 맞게 새로 만든 국새. 거북이던 손잡이를 황제를 뜻하는 용으로 바꾸었다.", "credit": "국립중앙박물관 소장 · 공공누리 제1유형(출처표시)", "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=1921"},
   background:"1895년 을미사변으로 명성황후가 시해되자 고종은 이듬해 러시아 공사관으로 몸을 피했다(아관파천). 1년 가까이 지나자 왕이 남의 나라 공사관에 머무는 것을 비판하는 여론이 커졌고, 자주독립 국가의 위상을 세워야 한다는 목소리가 높아졌다.",
   steps:[
     {y:1897,m:2,d:"1897년 2월",title:"경운궁으로",lat:37.566,lon:126.975,zoom:8,

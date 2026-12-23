@@ -241,6 +241,7 @@ sahwa: {
 },
 
 jeongjo: {
+  doc: {"kind": "유물", "img": "img/docs/jeongjo_writing.jpg", "w": 664, "h": 1200, "title": "정조가 쓴 「제문상정사」", "alt": "먹으로 쓴 큰 글씨의 시", "note": "정조가 문상정사의 풍경을 두고 직접 시를 짓고 쓴 글씨.", "credit": "국립중앙박물관 소장 · 공공누리 제1유형(출처표시)", "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=4412"},
   background:"17세기 후반부터 조선은 붕당끼리 서로 죽이는 환국을 겪었다. 영조는 탕평책으로 붕당을 고루 쓰며 왕권을 세웠지만, 1762년 아들 사도세자를 뒤주에 가두어 죽게 하는 비극이 일어났다. 세자의 죽음을 지지한 세력은 그의 아들 세손(정조)이 왕이 되는 것을 두려워했다.",
   steps:[
     {y:1762,m:7,d:"1762년 음력 윤5월",title:"임오화변",lat:37.58,lon:126.99,zoom:8,

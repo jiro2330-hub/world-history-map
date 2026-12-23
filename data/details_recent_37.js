@@ -108,6 +108,7 @@ newton: {
 },
 
 vienna1683: {
+  doc: {"kind": "유물", "img": "img/docs/vienna_relief_1683.jpg", "w": 1100, "h": 730, "title": "포위된 빈을 구하러 온 군대", "alt": "언덕 아래 벌판에서 기병들이 뒤엉켜 싸우는 판화", "note": "얀 소비에스키의 군대가 빈을 구하러 온 장면. 유스튀스 판 덴 네이포르트가 11년 뒤인 1694년에 만들었다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Beleg_van_Wenen_in_1683_Wienn_(titel_op_object),_RP-P-OB-24.259.jpg"},
   background:"1529년 쉴레이만 대제가 빈을 포위했다가 물러난 뒤에도, 오스만 제국과 합스부르크 오스트리아는 헝가리를 두고 150년 넘게 다퉜다. 17세기 후반 쾨프륄뤼 가문의 재상들 아래 오스만은 다시 힘을 모았고, 헝가리 귀족들의 반합스부르크 봉기가 일어나자 대재상 카라 무스타파는 빈을 정복할 기회로 보았다.",
   steps:[
     {y:1683,m:3,d:"1683년 봄",title:"대군의 출발",lat:41.01,lon:28.98,zoom:5,
@@ -179,6 +180,7 @@ qing: {
 },
 
 taj_mahal: {
+  doc: {"kind": "유물", "img": "img/docs/shah_jahan.jpg", "w": 765, "h": 1200, "title": "샤자한의 초상", "alt": "머리에 후광이 있는 황제가 단 위에 선 그림. 흑백 사진", "note": "타지마할을 지은 샤자한의 초상. 화가 치타르만이 1627~1628년에 그렸다. 원래는 색이 있는 그림인데, 공개된 사진이 흑백이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%22Shah_Jahan_on_a_Terrace,_Holding_a_Pendant_Set_With_His_Portrait%22,_Folio_from_the_Shah_Jahan_Album_MET_55.121.10.24_Gallery_14.jpg"},
   background:"무굴 제국 5대 황제 샤자한은 페르시아계 귀족 가문 출신 아르주만드 바누 베굼과 1612년 결혼했다. '궁전의 선택받은 이'라는 뜻의 '뭄타즈 마할'로 불린 그녀는 정치에도 조언하며 전쟁터까지 남편을 따라다녔다.",
   steps:[
     {y:1631,m:6,d:"1631년 6월 17일",title:"부르한푸르의 죽음",lat:21.31,lon:76.23,zoom:7,
@@ -215,6 +217,7 @@ taj_mahal: {
 },
 
 thirty_years: {
+  doc: {"kind": "유물", "img": "img/docs/munster_banquet.jpg", "w": 1100, "h": 769, "title": "뮌스터 조약을 축하하는 잔치", "alt": "옷을 차려입은 민병대원들이 둘러앉은 판화", "note": "1648년 6월 18일 암스테르담 민병대가 뮌스터 조약을 축하하며 연 잔치. 당시의 그림을 뒤에 판화로 옮긴 것이다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:De_schuttersmaaltijd_in_de_Voetboog-_of_St._Jorisdoelen_te_Amsterdam_ter_viering_van_het_sluiten_van_de_vrede_van_Munster,_18_juni_1648,_RP-P-OB-81.629.jpg"},
   background:"1555년 아우크스부르크 화의는 신성로마제국의 각 제후가 가톨릭과 루터파 중 영지의 종교를 고르도록 했지만, 칼뱅파는 빠졌고 갈등은 계속되었다. 1617년 열렬한 가톨릭 신자 페르디난트가 개신교 귀족이 많은 보헤미아의 왕이 되면서 종교의 자유를 약속한 '칙서'를 지키지 않자 불만이 터졌다.",
   steps:[
     {y:1618,m:5,d:"1618년 5월 23일",title:"프라하 창문 투척 사건",lat:50.09,lon:14.4,zoom:8,

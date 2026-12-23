@@ -99,6 +99,7 @@ vasa1523: {
 },
 
 dutch_revolt1568: {
+  doc: {"kind": "유물", "img": "img/docs/beeldenstorm_1566.jpg", "w": 1100, "h": 927, "title": "1566년의 성상 파괴", "alt": "교회 안에서 사람들이 조각상을 끌어내리는 판화", "note": "사람들이 교회의 성상을 끌어내리고 유리창을 부수는 모습. 1613~1615년에 프란스 호헨베르흐의 판화를 본떠 만들었다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Beeldenstorm,_1566,_RP-P-OB-78.930.jpg"},
   background:"저지대 17주는 상업과 직물업으로 유럽에서 가장 부유한 지역 가운데 하나였다. 1555년 스페인에서 자란 펠리페 2세가 이곳을 물려받아 무거운 세금과 개신교 탄압을 밀어붙이자 반발이 커졌다.",
   steps:[
     {y:1566,m:8,d:"1566년 8월",title:"성상 파괴 운동",lat:50.95,lon:2.73,zoom:8,

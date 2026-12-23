@@ -134,6 +134,7 @@ justinian: {
 },
 
 silla_buddhism: {
+  doc: {"kind": "유물", "img": "img/docs/pensive_bodhisattva.jpg", "w": 941, "h": 1200, "title": "금동 반가사유상", "alt": "한쪽 다리를 올리고 앉아 뺨에 손가락을 댄 금동 불상", "note": "불교가 퍼진 삼국시대에 만든 불상. 이 사건과 직접 이어진 유물은 아니다. 두께가 2~4밀리미터로 아주 얇다.", "credit": "국립중앙박물관 소장 · 공공누리 제1유형(출처표시)", "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=4358"},
   background:"불교는 372년 고구려, 384년 백제에 공식으로 들어왔지만, 신라는 가장 늦었다. 신라는 여러 귀족 집단의 힘이 강했고, 이들은 각자 조상신과 토착 신앙을 섬겼다. 왕실은 하나의 종교로 왕의 권위를 높이고 싶어 했지만 귀족들의 반대가 거셌다.",
   steps:[
     {y:430,m:1,d:"5세기(눌지왕 때)",title:"묵호자의 전도",lat:36.24,lon:128.3,zoom:8,
@@ -270,6 +271,7 @@ wrome_fall: {
 },
 
 teotihuacan: {
+  doc: {"kind": "유물", "img": "img/docs/teotihuacan_tripod.jpg", "w": 1100, "h": 1004, "title": "테오티우아칸의 세 발 그릇", "alt": "붉은 무늬가 새겨진 원통 모양의 세 발 그릇", "note": "4~5세기, 도시가 가장 번성하던 무렵에 만든 그릇. 높이 약 24센티미터.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Tripod_Vessel_MET_DP302454.jpg"},
   background:"멕시코 고원의 분지에서는 기원전부터 옥수수 농사를 짓는 마을들이 자랐다. 기원전 1세기 무렵 남쪽의 큰 도시가 화산 폭발로 기울자, 많은 사람이 북동쪽의 테오티우아칸으로 모여들었다. 근처에서는 칼과 도구를 만드는 흑요석이 풍부하게 났다.",
   steps:[
     {y:1,m:1,d:"기원전 1세기 ~ 1세기",title:"종교 중심지의 시작",lat:19.69,lon:-98.84,zoom:9,

@@ -99,6 +99,7 @@ eng_civil1642: {
 },
 
 bubble1720: {
+  doc: {"kind": "유물", "img": "img/docs/bubble_monkeys.jpg", "w": 875, "h": 740, "title": "주식 투기를 비웃은 원숭이 그림", "alt": "사람 옷을 입은 원숭이들이 방 안에서 북적이는 판화", "note": "주식 투기에 빠진 사람들을 원숭이로 그려 비웃은 판화. 1720년 암스테르담에서 마테이스 폴이 만들었다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Apen_bezig_met_de_windhandel,_ca._1720_Apenspel_(serietitel),_RP-P-OB-9428.jpg"},
   background:"명예혁명 뒤 영국은 프랑스와 거듭 전쟁을 치르며 국채가 크게 불어났다. 1711년 세운 남해회사는 남아메리카 무역 독점권을 받는 대신 국채를 떠안았지만, 스페인과의 관계 때문에 무역은 거의 하지 못했다. 한편 프랑스에서는 스코틀랜드 출신 금융가 존 로가 지폐를 발행하는 은행과 미시시피 회사를 세워 국가 부채를 주식으로 바꾸는 실험을 하고 있었다.",
   steps:[
     {y:1716,m:5,d:"1716~1719년",title:"존 로의 실험",lat:48.866,lon:2.338,zoom:10,

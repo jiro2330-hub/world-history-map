@@ -418,7 +418,7 @@ body.v2 .figs .nt{font-size:0.52rem}
 .docfig{margin:22px 0 6px}
 .docfig h3{margin:0 0 10px}
 .doc-img{display:block;border-radius:12px;overflow:hidden;background:#E9E4D8;border:1px solid var(--rule)}
-.doc-img img{display:block;width:100%;height:auto}
+.doc-img img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain}
 .docfig figcaption{padding:10px 2px 0}
 .docfig figcaption>b{font-size:0.58rem;font-weight:800}
 .doc-row{display:grid;grid-template-columns:4.6em 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--rule);margin-top:6px}
@@ -1573,7 +1573,7 @@ function sumBody(e){ const t = e.sum || "", m = t.match(/^([^.]{2,45})\. (.{15,}
 function firstSent(t){ if (!t) return ""; const m = String(t).match(/^.+?(다\.|\.)(?=\s|$)/); const f = m ? m[0] : String(t); return f.length > 110 ? f.slice(0, 108) + "…" : f; }
 // 실제 사료 이미지 + 아래에 원문·한글 풀이·출처 (저작권이 끝났거나 자유 이용 표시가 있는 것만)
 function docHTML(d){
-  return `<figure class="docfig"><h3>사료로 보기</h3>
+  return `<figure class="docfig"><h3>${d.kind === "유물" ? "유물로 보기" : "사료로 보기"}</h3>
     <a class="doc-img" href="${esc(d.img)}" target="_blank" rel="noopener" aria-label="${esc(d.title)} 크게 보기"><img src="${esc(d.img)}" alt="${esc(d.alt)}" loading="lazy" width="${d.w||""}" height="${d.h||""}"></a>
     <figcaption><b>${esc(d.title)}</b>
       ${d.orig ? `<div class="doc-row"><span>원문</span><p class="doc-orig">${esc(d.orig)}</p></div>` : ""}
@@ -1614,7 +1614,7 @@ function renderDetail(){
     h += fold("s-out", "결과와 의의", D.outcome.map(o => o.who).join(", "),
       `<dl class="outs">${D.outcome.map(o => `<div><dt>${esc(o.who)}</dt><dd>${esc(o.text)}</dd></div>`).join("")}</dl>`);
     if (D.doc) h += docHTML(D.doc);
-    else if (D.quote) h += `<blockquote>${esc(D.quote.text)}<cite>${esc(D.quote.source)}</cite></blockquote>`;
+    if (D.quote && !(D.doc && D.doc.orig)) h += `<blockquote>${esc(D.quote.text)}<cite>${esc(D.quote.source)}</cite></blockquote>`;
   } else if (e.detail){
     h += `<p>${esc(e.detail)}</p>`;
   }

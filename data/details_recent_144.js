@@ -22,6 +22,7 @@ D.chavin = {
 };
 
 D.nazca = {
+  doc: {"kind": "유물", "img": "img/docs/nazca_bowl.jpg", "w": 1100, "h": 729, "title": "나스카의 그릇", "alt": "붉은 바탕에 작은 무늬가 둘러진 둥근 그릇", "note": "기원전 1세기~기원후 4세기에 만든 나스카의 도자기. 지상화를 남긴 문화의 그릇이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Bowl_MET_DP302450.jpg"},
  background:"비가 거의 오지 않는 사막에서 물은 곧 생명이었다. 사람들은 땅 위의 돌을 걷어 내 하늘을 향한 그림을 그렸다.",
  steps:[
   {y:-400,m:1,title:"파라카스의 선",lat:-13.8333,lon:-76.2500,zoom:8,text:"앞선 파라카스 사람들이 사막에 선과 그림을 새기기 시작했다."},
@@ -41,6 +42,7 @@ D.nazca = {
 };
 
 D.moche = {
+  doc: {"kind": "유물", "img": "img/docs/moche_portrait_bottle.jpg", "w": 800, "h": 1200, "title": "사람 얼굴 모양의 모체 도자기 병", "alt": "귀 장식을 한 사람의 얼굴로 만든 손잡이 병", "note": "5~6세기에 모체 사람들이 만든 병. 사람 얼굴을 그대로 본떠 만들었다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Portrait_Head_Bottle_MET_64.228.21.jpeg"},
  background:"페루 북부 해안의 사막을 가로지르는 강들은 운하만 있으면 옥토를 만들 수 있었다. 모체 사람들은 그 물로 문명을 세웠다.",
  steps:[
   {y:100,m:1,title:"사막의 운하",lat:-8.1300,lon:-78.9800,zoom:8,text:"모체 사람들이 강물을 끌어 사막을 농토로 바꾸었다."},
@@ -136,6 +138,7 @@ D.cahokia = {
 };
 
 D.chimu = {
+  doc: {"kind": "유물", "img": "img/docs/chimu_feather_shirt.jpg", "w": 900, "h": 1200, "title": "치무의 깃털 옷", "alt": "노랑, 파랑, 빨강 깃털과 네모난 은 조각이 달린 옷", "note": "13~15세기 치무 사람들이 면직물에 깃털과 은 조각을 달아 만든 옷.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Feathered_Shirt_MET_RS2006.567.1B.jpg"},
  background:"모체 문명이 쇠퇴한 페루 북부 해안에서 새 왕국이 일어나 운하와 흙벽돌 도시로 해안 전체를 다스렸다.",
  steps:[
   {y:850,m:1,title:"찬찬의 시작",lat:-8.1058,lon:-79.0744,zoom:12,text:"모체강 어귀에 흙벽돌 도시가 세워지기 시작했다."},

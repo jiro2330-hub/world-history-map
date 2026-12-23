@@ -151,6 +151,7 @@ malacca_fall: {
 },
 
 kongo: {
+  doc: {"kind": "유물", "img": "img/docs/kongo_crucifix.jpg", "w": 900, "h": 1200, "title": "콩고 왕국의 십자가상", "alt": "나무 십자가에 달린 금속 예수상", "note": "콩고의 장인이 유럽의 십자가상을 본떠 만들었다. 16~17세기의 것이고, 일부는 나중에 덧붙였다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Crucifix_MET_DP326211.jpg"},
   background:"콩고 왕국은 지금의 앙골라 북부와 콩고 서부에 걸친 중앙아프리카의 큰 왕국이었다. 1483년 포르투갈 항해가 디오구 캉이 콩고강 하구에 닿으면서 두 나라의 교류가 시작되었다. 1491년 콩고 왕 은징가 아 은쿠우는 세례를 받고 주앙 1세라는 이름을 얻었다.",
   steps:[
     {y:1483,m:1,d:"1483년",title:"콩고강 하구",lat:-6.0,lon:12.4,zoom:6,

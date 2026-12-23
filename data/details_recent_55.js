@@ -359,6 +359,7 @@ egypt_unif: {
 },
 
 writing: {
+  doc: {"kind": "유물", "img": "img/docs/cuneiform_tablet.jpg", "w": 1100, "h": 1195, "title": "학생이 글씨를 연습한 점토판", "alt": "둥근 점토판에 새긴 쐐기 모양 글자", "note": "기원전 20~16세기 바빌로니아의 점토판. 문자가 처음 생긴 때보다 천 년 넘게 뒤의 것이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Cuneiform_tablet-_student_exercise_tablet_MET_DP360672.jpg"},
   background:"티그리스·유프라테스강 하류의 남부 메소포타미아에서는 관개 농업으로 곡식이 넘쳐나며 기원전 4천년기에 우루크 같은 큰 도시가 생겼다. 신전은 곡식과 가축, 옷감을 모으고 나눠 주는 거대한 창고이자 관청이었다. 누가 얼마를 내고 받았는지 기억만으로는 감당할 수 없게 되었다.",
   steps:[
     {y:-3400,m:1,d:"기원전 8천년기부터",title:"점토 토큰",lat:35.55,lon:44.95,zoom:6,

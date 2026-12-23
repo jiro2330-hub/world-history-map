@@ -47,6 +47,7 @@ augustus: {
 },
 
 three_kingdoms_kr: {
+  doc: {"kind": "유물", "img": "img/docs/silla_gold_crown.jpg", "w": 932, "h": 1200, "title": "금령총 금관", "alt": "나뭇가지와 사슴뿔 모양 장식이 달린 금관", "note": "경주 금령총에서 나온 신라의 금관. 보통 세 단인 앞 장식이 네 단이고, 굽은옥이 달려 있지 않다.", "credit": "국립중앙박물관 소장 · 공공누리 제1유형(출처표시)", "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=638"},
   background:"기원전 108년 고조선이 무너지고 한의 군현이 들어선 뒤, 만주와 한반도에는 부여·옥저·동예와 남쪽의 마한·진한·변한 등 여러 세력이 자랐다. 이들 가운데 고구려·백제·신라가 주변 작은 나라들을 하나씩 아우르며 고대 국가로 커 갔다. 건국 이야기는 고려 때 김부식이 엮은 『삼국사기』에 전한다.",
   steps:[
     {y:-57,m:4,d:"기원전 57년",title:"박혁거세",lat:35.83,lon:129.22,zoom:9,

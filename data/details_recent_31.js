@@ -42,6 +42,7 @@ ganghwa: {
 },
 
 gojong_rule: {
+  doc: {"kind": "유물", "img": "img/docs/choe_ikhyeon_1905.jpg", "w": 974, "h": 1200, "title": "최익현 초상", "alt": "털모자를 쓴 노인의 상반신 초상화", "note": "채용신이 1905년에 그린 일흔네 살의 최익현. 이 사건이 일어나고 30여 년 뒤의 모습이다.", "credit": "국립중앙박물관 소장 · 공공누리 제1유형(출처표시)", "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=1974"},
   background:"1863년 열두 살에 왕위에 오른 고종을 대신해 아버지 흥선대원군이 10년 동안 나라를 이끌었다. 대원군은 서원을 정리하고 경복궁을 다시 지었으며 서양 세력을 물리쳤다. 그러나 경복궁 공사비를 마련하려 발행한 당백전과 원납전, 서원 철폐는 양반과 백성 모두의 불만을 샀다.",
   steps:[
     {y:1865,m:4,d:"1865~1868년",title:"경복궁 중건",lat:37.579,lon:126.977,zoom:8,

@@ -2,6 +2,7 @@
 Object.assign(window.DETAILS, {
 
 rapanui1722: {
+  doc: {"kind": "유물", "img": "img/docs/rapanui_rapa.jpg", "w": 900, "h": 1200, "title": "라파누이의 춤 도구, 라파", "alt": "위아래가 넓적한 노 모양의 나무 조각", "note": "춤출 때 쓰던 노 모양의 나무 도구. 높이 약 72센티미터. 19세기 초의 것으로, 유럽인이 처음 온 때보다 100년쯤 뒤에 만들었다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Dance_Paddle_(Rapa)_MET_DP140628.jpg"},
   background:"라파누이는 남아메리카 해안에서 약 3,500km 떨어진 세계에서 가장 외딴 유인도 가운데 하나다. 폴리네시아인들은 별과 파도를 읽는 항해술로 태평양 섬들을 개척했고 이 섬은 폴리네시아 삼각형의 동쪽 끝이 되었다.",
   steps:[
     {y:1200,m:6,d:"1200년 무렵",title:"폴리네시아인의 정착",lat:-27.0730,lon:-109.3230,zoom:12,
