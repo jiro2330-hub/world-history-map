@@ -521,6 +521,54 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
   .gpanel{max-width:none;right:14px}
   #editor{left:8px;right:8px;width:auto;top:calc(var(--topH, 104px) + 8px);bottom:8px}
 }
+
+/* ── v2 첫 화면 (휴대폰·태블릿 세로): 시간 다이얼 ── */
+.menubtn,.mextra,#dial{display:none}
+@media (max-width: 860px) and (orientation: portrait){
+  body.v2{--ocean:#0E3147;--land:#28506A;--land-line:#0E3147;--glass:rgba(14,49,71,.82)}
+  body.v2 #top{flex-wrap:wrap;background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top))}
+  body.v2 #top > :is(.views,#eras,.tourwrap,.mfbtn,.chips,.mextra){display:none}
+  body.v2 .search{order:1;flex:1 1 0}
+  body.v2 .search input{height:44px;border-radius:22px;background:rgba(234,241,245,.1);border:1px solid rgba(234,241,245,.18);color:#EAF1F5;font-size:0.6rem;padding:0 16px}
+  body.v2 .search input::placeholder{color:rgba(234,241,245,.6)}
+  body.v2 .menubtn{order:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:22px;border:1px solid rgba(234,241,245,.18);background:rgba(234,241,245,.1);color:#EAF1F5;cursor:pointer}
+  body.v2.menu-open .menubtn{background:#EAF1F5;color:#0E3147}
+  body.v2.menu-open #top{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:10px;left:8px;right:8px;row-gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  body.v2.menu-open #top > :is(.views,#eras,.tourwrap,.mfbtn,.mextra){display:flex}
+  body.v2.menu-open #top > .chips{display:flex}
+  body.v2.menu-open .views{order:3}
+  body.v2.menu-open .tourwrap{order:4}
+  body.v2.menu-open .mfbtn{order:5}
+  body.v2.menu-open #eras{order:6;width:100%;flex:none}
+  body.v2.menu-open .mextra{order:7;width:100%;gap:10px;align-items:center;color:var(--glass-ink-2);font-size:0.55rem}
+  body.v2.menu-open .chips{order:8}
+  body.v2 .mextra label{display:flex;align-items:center;gap:6px}
+  body.v2 #dock,body.v2 #dockTab,body.v2 #year{display:none}
+  body.v2 #dial{display:block;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:0 16px calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(14,49,71,0),rgba(14,49,71,.92) 34%);color:#EAF1F5;transition:transform .35s ease,opacity .3s}
+  body.v2:not(.sheet-min) #dial,body.v2.story #dial,body.v2.graph #dial,body.v2.edit #dial{transform:translateY(110%);opacity:0;pointer-events:none}
+  #dial .dhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:28px}
+  #dYear{line-height:.9;min-width:0}
+  #dYear .era{display:block;font-size:0.6rem;font-weight:600;color:rgba(234,241,245,.72);margin-bottom:4px}
+  #dYear .pre{font-size:0.9rem;font-weight:700;margin-right:6px;color:rgba(234,241,245,.8)}
+  #dYear .num{font-family:"Pretendard",sans-serif;font-weight:800;font-size:4.4rem;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+  #dYear .unit{font-size:0.75rem;font-weight:600;margin-left:6px;color:rgba(234,241,245,.72)}
+  #dial .dplay{flex:none;width:52px;height:52px;border-radius:26px;border:0;background:#F2A541;color:#0E3147;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-bottom:6px}
+  #dial .deras{display:flex;gap:6px;margin:12px 0 10px;overflow-x:auto;scrollbar-width:none}
+  #dial .deras::-webkit-scrollbar{display:none}
+  #dial .deras button{flex:none;height:34px;padding:0 12px;border-radius:17px;border:1px solid rgba(234,241,245,.18);background:rgba(234,241,245,.06);color:rgba(234,241,245,.82);font:inherit;font-size:0.55rem;font-weight:600;cursor:pointer}
+  #dial .deras button.on{background:#EAF1F5;color:#0E3147;border-color:#EAF1F5}
+  #dial .druler{position:relative;height:64px;border-radius:20px;background:rgba(234,241,245,.08);border:1px solid rgba(234,241,245,.16);overflow:hidden;touch-action:none;cursor:grab}
+  #dial .druler:focus-visible{outline:2px solid #F2A541;outline-offset:2px}
+  #dial canvas{position:absolute;inset:0;width:100%;height:100%}
+  #dial .dthumb{position:absolute;left:50%;top:6px;width:3px;height:36px;margin-left:-1.5px;border-radius:2px;background:#F2A541;box-shadow:0 0 12px rgba(242,165,65,.8);pointer-events:none}
+  #dial .dhint{margin:8px 0 0;text-align:center;font-size:0.5rem;color:rgba(234,241,245,.6)}
+  body.v2.dial-used #dial .dhint{display:none}
+  body.v2 #moreTag{bottom:auto;top:calc(70px + env(safe-area-inset-top))}
+  body.v2 #sheetTab{bottom:auto;top:calc(66px + env(safe-area-inset-top));right:16px;height:36px;padding:0 14px;background:rgba(234,241,245,.92);color:#0E3147}
+  body.v2.menu-open #sheetTab{opacity:0;pointer-events:none}
+  body.v2 .plabel{fill:rgba(234,241,245,.72)}
+}
 /* 휴대폰·태블릿 세로: 설명은 아래에서 올라오는 판(낮게·반·전체 세 단계), 지도는 그 위에 */
 @media (max-width: 860px) and (orientation: portrait){
   #sheet{left:0;right:0;width:auto;top:auto;bottom:0;height:var(--sheetH, 36vh);border-radius:20px 20px 0 0;
@@ -568,6 +616,15 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
 <div id="map"><svg id="svg" aria-label="세계 지도"></svg></div>
 
 <div id="year" aria-live="polite"></div>
+<section id="dial" aria-label="시간 다이얼">
+  <div class="dhead">
+    <div id="dYear" aria-live="polite"></div>
+    <button class="dplay" id="dPlay" aria-label="재생"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+  </div>
+  <div class="deras" id="dEras" role="group" aria-label="시대로 건너뛰기"></div>
+  <div class="druler" id="dRuler" role="slider" tabindex="0" aria-label="연도" aria-valuemin="-3400" aria-valuemax="2026"><canvas id="dCanvas"></canvas><div class="dthumb"></div></div>
+  <p class="dhint">엄지로 좌우로 끌면 시간이 흐릅니다 · 빨리 밀면 멀리 갑니다</p>
+</section>
 
 <header id="top" class="glass">
   <h1>세계사 지도<span>같은 시간, 다른 장소</span></h1>
@@ -582,6 +639,8 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
     <div id="tourMenu" role="menu"></div>
   </div>
   <button class="mfbtn" id="mfBtn" aria-expanded="false" aria-controls="cats">분류</button>
+  <button class="menubtn" id="menuBtn" aria-expanded="false" aria-label="메뉴"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <div class="mextra" id="mExtra"></div>
   <div class="spacer"></div>
   <div class="chips" id="cats" aria-label="분류 필터"></div>
 </header>
@@ -1065,7 +1124,13 @@ const FIXED = {"영국":"#D98A7A","프랑스":"#7FA7D6","러시아":"#C9A97C","�
   "로마":"#D59494","페르시아":"#AC98D2","이집트":"#DCC27A","칼리프국":"#8FBF8C","몽골":"#BFA078"};
 const PALETTE = ["#C9B08F","#A9C796","#94B8D2","#CDA4BA","#BDB689","#91C7BD","#D7A886","#AFA4D2","#C3CB8A","#D3AFAF","#93B4A2","#CFC08C"];
 const hash = s => { let h = 0; for (const ch of s) h = (h*31 + ch.charCodeAt(0))|0; return Math.abs(h); };
-const colorOf = p => { const f = family(p); return FIXED[f] || PALETTE[hash(f) % PALETTE.length]; };
+const colorOf0 = p => { const f = family(p); return FIXED[f] || PALETTE[hash(f) % PALETTE.length]; };
+const V2 = () => document.body.classList.contains("v2");
+const colorOf = p => {
+  if (!V2()) return colorOf0(p);
+  if (state.selPolity && p.n === state.selPolity) return "#F2A541";
+  return d3.interpolateRgb(colorOf0(p), "#2E5A75")(.74);
+};
 
 // ───── 지도 ─────
 const svg = d3.select("#svg");
@@ -1286,6 +1351,10 @@ function renderYear(){
   const y = state.year, era = ERAS[eraOf(y)];
   d3.select("#year").html(`${y < 0 ? `<span class="pre">기원전</span>` : ""}<span class="num">${Math.abs(y)}</span><span class="unit">년${state.month ? " "+state.month+"월" : ""}</span><span class="era">${era ? era.name : ""}</span>`);
   d3.selectAll("#eras button").classed("on", (d,i) => i === eraOf(y)).attr("aria-pressed", (d,i) => i === eraOf(y));
+  d3.select("#dYear").html(`<span class="era">${era ? era.name : ""}${state.month ? " · "+state.month+"월" : ""}</span>${y < 0 ? `<span class="pre">기원전</span>` : ""}<span class="num">${Math.abs(y)}</span><span class="unit">년</span>`);
+  d3.selectAll("#dEras button").classed("on", (d,i) => i === eraOf(y)).attr("aria-pressed", (d,i) => i === eraOf(y));
+  d3.select("#dRuler").attr("aria-valuenow", y).attr("aria-valuetext", fy(y));
+  if (typeof drawDial === "function") drawDial();
 }
 
 // ───── 시트: 같은 시기 목록 ─────
@@ -1562,7 +1631,7 @@ function viewBox(){
   // 좁은 화면: 머리 아래부터 이야기 카드 위까지
   const top = document.getElementById("top").getBoundingClientRect().bottom + 16;
   const st = document.getElementById("story").getBoundingClientRect();
-  const bottom = state.story && st.height ? st.top - 16 : (isPortrait() && !document.body.classList.contains("sheet-min") ? H() - snapPx() - 16 : H() * 0.5);
+  const bottom = state.story && st.height ? st.top - 16 : (isPortrait() && !document.body.classList.contains("sheet-min") ? H() - snapPx() - 16 : V2() ? dialTop() - 12 : H() * 0.5);
   return {x0:24, x1:W()-24, y0:top, y1:Math.max(top + 120, bottom)};
 }
 function fitTo(points, maxK){
@@ -1939,6 +2008,18 @@ function selectEvent(id, jump){
   else focusLinks(e);
 }
 // 사건을 고르면 그 사건과 바로 이어진 원인·결과가 함께 보이도록 지도를 맞춤
+// v2: 다이얼 윗선 (다이얼이 숨어 있어도 원래 자리로 계산)
+function dialTop(){ const d = document.getElementById("dial"); return d ? H() - (d.offsetHeight || 230) : H() - 230; }
+let v2HomeDone = false;
+function v2Home(){
+  // 첫 화면: 세로 화면을 지도가 꽉 채우도록 확대하고 유라시아를 가운데에
+  if (v2HomeDone || state.sel || state.story) return; v2HomeDone = true;
+  const top = document.getElementById("top").getBoundingClientRect().bottom, bot = dialTop();
+  const sph = path.bounds({type:"Sphere"}), sh = sph[1][1] - sph[0][1];
+  const k = Math.max(1, Math.min(3.2, (bot - top) / sh * 1.15));
+  const [cx, cy] = projection([48, 36]);
+  svg.call(zoom.transform, d3.zoomIdentity.translate(W()/2 - k*cx, (top + bot)/2 - k*cy).scale(k));
+}
 function mapBox(){
   if (!isMobile()) return {x0:80, x1:W() - 480, y0:110, y1:H() - 160};
   const top = document.getElementById("top").getBoundingClientRect().bottom + 20;
@@ -1947,7 +2028,7 @@ function mapBox(){
   const sheetOpen = !document.body.classList.contains("sheet-min") && sw && sw < W() * .6;
   if (isPortrait()){
     const open = !document.body.classList.contains("sheet-min") && !state.story;
-    return {x0:24, x1:W() - 24, y0:top, y1:open ? Math.max(top + 120, H() - snapPx() - 16) : H() - 70};
+    return {x0:24, x1:W() - 24, y0:top, y1:open ? Math.max(top + 120, H() - snapPx() - 16) : (V2() ? dialTop() - 12 : H() - 70)};
   }
   return {x0:24, x1:sheetOpen ? W() - sw - 40 : W() - 24, y0:top, y1:H() - 70};
 }
@@ -1982,7 +2063,7 @@ d3.select("#win").on("change", function(){ state.win = +this.value; render(); })
 d3.select("#prev").on("click", () => setYear(state.year - STEP(state.year-1)));
 d3.select("#next").on("click", () => setYear(state.year + STEP(state.year)));
 function togglePlay(){
-  if (state.playing){ clearInterval(state.playing); state.playing = null; d3.select("#playIcon").text("▶"); d3.select("#playText").text("재생"); return; }
+  if (state.playing){ clearInterval(state.playing); state.playing = null; d3.select("#playIcon").text("▶"); d3.select("#playText").text("재생"); if (typeof syncDialPlay === "function") syncDialPlay(); return; }
   if (state.story) endStory();
   d3.select("#playIcon").text("❚❚"); d3.select("#playText").text("정지");
   state.playing = setInterval(() => { if (state.year >= Y1){ togglePlay(); return; } setYear(state.year + STEP(state.year)); }, 700);
@@ -1990,6 +2071,103 @@ function togglePlay(){
 d3.select("#play").on("click", togglePlay);
 d3.select("#eras").selectAll("button").data(ERAS).join("button").text(d => d.name)
   .on("click", (ev,d) => { if (state.story) endStory(); state.win = d.win; d3.select("#win").property("value", d.win); setYear(d.go, 0); });
+// ───── v2 시간 다이얼 (휴대폰·태블릿 세로) ─────
+d3.select("#dEras").selectAll("button").data(ERAS).join("button").text(d => d.name)
+  .on("click", (ev,d) => { if (state.story) endStory(); state.win = d.win; d3.select("#win").property("value", d.win); dialF = d.go; setYear(d.go, 0); });
+d3.select("#dPlay").on("click", () => { togglePlay(); syncDialPlay(); });
+function syncDialPlay(){
+  d3.select("#dPlay").attr("aria-label", state.playing ? "정지" : "재생")
+    .html(state.playing ? '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>');
+}
+// 한 해가 차지하는 너비(px): 가까운 시대일수록 넓게, 먼 옛날은 좁게
+const PPY = y => y >= 1776 ? 14 : y >= 1500 ? 8 : y >= 500 ? 4 : y >= -500 ? 2 : 0.7;
+let dialF = null;   // 끄는 중의 소수 연도
+function drawDial(){
+  const cv = document.getElementById("dCanvas"); if (!cv || !V2()) return;
+  const r = cv.getBoundingClientRect(); if (!r.width) return;
+  const dpr = window.devicePixelRatio || 1;
+  if (cv.width !== Math.round(r.width*dpr)){ cv.width = Math.round(r.width*dpr); cv.height = Math.round(r.height*dpr); }
+  const c = cv.getContext("2d"); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,r.width,r.height);
+  const cur = dialF ?? state.year, mid = r.width/2;
+  // 왼쪽·오른쪽으로 한 해씩 걸어가며 눈금 위치를 계산 (시대마다 간격이 다름)
+  const ppy = PPY(Math.round(cur));
+  const major = ppy >= 10 ? 10 : ppy >= 6 ? 25 : ppy >= 3 ? 50 : ppy >= 1.5 ? 100 : 500;
+  const minor = major / (major >= 100 ? 10 : 5);
+  c.font = `500 ${11}px Pretendard, sans-serif`; c.textAlign = "center";
+  const yearAtX = x => cur + (x - mid) / ppy;
+  const y0 = Math.floor(yearAtX(0) / minor) * minor, y1 = Math.ceil(yearAtX(r.width) / minor) * minor;
+  for (let y = y0; y <= y1; y += minor){
+    if (y < Y0 || y > Y1 || y === 0) continue;
+    const x = mid + (y - cur) * ppy;
+    const isMaj = y % major === 0;
+    const fade = Math.max(0, 1 - Math.abs(x - mid) / (r.width * .55));
+    c.fillStyle = `rgba(234,241,245,${(isMaj ? .75 : .32) * fade})`;
+    c.fillRect(Math.round(x), isMaj ? 10 : 16, isMaj ? 2 : 1, isMaj ? 26 : 16);
+    if (isMaj){ c.fillStyle = `rgba(234,241,245,${.62 * fade})`; c.fillText(y < 0 ? `BC ${-y}` : `${y}`, x, 54); }
+  }
+}
+(function(){
+  const el = document.getElementById("dRuler");
+  let x0 = null, lastX = 0, lastT = 0, vel = 0, raf = null, pending = false;
+  const apply = () => {
+    pending = false;
+    const y = Math.max(Y0, Math.min(Y1, Math.round(dialF)));
+    if (y !== state.year && y !== 0) setYear(y, 0); else drawDial();
+  };
+  const move = dx => {
+    dialF = Math.max(Y0, Math.min(Y1, (dialF ?? state.year) - dx / PPY(Math.round(dialF ?? state.year))));
+    if (!pending){ pending = true; requestAnimationFrame(apply); }
+  };
+  el.addEventListener("pointerdown", ev => {
+    if (state.playing){ togglePlay(); syncDialPlay(); }
+    if (state.story) endStory();
+    cancelAnimationFrame(raf); el.setPointerCapture(ev.pointerId);
+    x0 = lastX = ev.clientX; lastT = performance.now(); vel = 0; dialF = state.year;
+    document.body.classList.add("dial-used");
+  });
+  el.addEventListener("pointermove", ev => {
+    if (x0 === null) return;
+    const now = performance.now(), dx = ev.clientX - lastX;
+    vel = .8 * vel + .2 * (dx / Math.max(1, now - lastT));
+    lastX = ev.clientX; lastT = now; move(dx);
+  });
+  const up = () => {
+    if (x0 === null) return; x0 = null;
+    // 손을 떼면 미끄러지듯 이어 가다 멈춤 (빨리 밀수록 멀리)
+    const step = () => {
+      vel *= .94;
+      if (Math.abs(vel) < .02){ dialF = null; drawDial(); return; }
+      move(vel * 16 * (1 + Math.abs(vel)));
+      raf = requestAnimationFrame(step);
+    };
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) raf = requestAnimationFrame(step); else { dialF = null; drawDial(); }
+  };
+  el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+  el.addEventListener("keydown", ev => {
+    const k = ev.key, n = ev.shiftKey ? 10 : 1;
+    if (k === "ArrowLeft" || k === "ArrowRight"){ ev.preventDefault(); ev.stopPropagation(); let y = state.year + (k === "ArrowRight" ? 1 : -1) * n * STEP(state.year); if (y === 0) y = k === "ArrowRight" ? 1 : -1; setYear(Math.max(Y0, Math.min(Y1, y)), 0); }
+  });
+})();
+// 메뉴: 보기·시대·테마 여행·분류·월·범위를 한곳에
+d3.select("#menuBtn").on("click", () => {
+  const on = document.body.classList.toggle("menu-open");
+  d3.select("#menuBtn").attr("aria-expanded", on);
+  setTimeout(layoutVars, 0);
+});
+document.getElementById("map").addEventListener("pointerdown", () => { if (document.body.classList.contains("menu-open")){ document.body.classList.remove("menu-open"); d3.select("#menuBtn").attr("aria-expanded", false); } }, {passive:true});
+function placeV2Controls(){
+  const mx = document.getElementById("mExtra"), ctrls = document.querySelector("#dock .ctrls");
+  const month = document.getElementById("month"), win = document.getElementById("win");
+  if (V2()){
+    if (month.parentNode !== mx){
+      mx.innerHTML = '<label id="mxMonth">월 </label><label id="mxWin">범위 </label>';
+      document.getElementById("mxMonth").appendChild(month); document.getElementById("mxWin").appendChild(win);
+    }
+  } else if (month.parentNode !== ctrls){
+    const lab = ctrls.querySelector(".ctrl-label");
+    ctrls.insertBefore(month, lab); ctrls.insertBefore(win, lab.nextSibling); mx.innerHTML = "";
+  }
+}
 document.addEventListener("keydown", ev => {
   if (ev.target.tagName === "SELECT" || ev.target.tagName === "INPUT") return;
   if (state.story){
@@ -2398,6 +2576,12 @@ document.getElementById("map").addEventListener("pointerdown", () => { if (isMob
 function applyMobileDefaults(){
   if (isMobile()){ document.body.classList.add("sheet-min", "dock-min"); }
   if (isPortrait()){ snap = "peek"; SNAPS.forEach(x => document.body.classList.toggle("snap-" + x, x === "peek")); }
+  const wasV2 = V2();
+  document.body.classList.toggle("v2", isPortrait());
+  if (!isPortrait()) document.body.classList.remove("menu-open");
+  placeV2Controls();
+  if (wasV2 !== V2() && typeof renderPolities === "function"){ renderPolities(); }
+  if (V2()) setTimeout(() => { drawDial(); v2Home(); }, 60);
   else document.body.classList.remove("dock-min");
   layoutVars();
 }
