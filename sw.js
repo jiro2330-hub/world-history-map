@@ -1,6 +1,6 @@
 // 세계사 지도 — 오프라인 실행을 위한 서비스 워커
 // 내용(데이터)을 고친 뒤에는 VERSION 숫자를 올리면 휴대폰에 새 버전이 퍼집니다.
-const VERSION = "whm-2026-12-23-122";
+const VERSION = "whm-2026-12-23-127";
 const CORE = [
   "./",
   "index.html",
@@ -11,6 +11,7 @@ const CORE = [
   "lib/topojson-client.min.js",
   "data/land.js",
   "data/names_ko.js",
+  "data/polities_ko.js",
   "data/names_ko_pre.js",
   "data/events.js",
   "data/events_pre.js",
@@ -127,6 +128,7 @@ const CORE = [
   "data/tours_world.js",
   "data/people.js",
   "data/people_kr.js",
+  "data/portraits.js",
   "data/links_extra.js",
   "data/links_kr.js",
   "fonts/BodoniModa.woff2",

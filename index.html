@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>세계사 지도 — 같은 시간, 다른 장소</title>
 <style>
 @font-face{font-family:"Pretendard";src:url("fonts/PretendardVariable.woff2") format("woff2-variations");font-weight:45 920;font-display:swap}
@@ -22,6 +22,9 @@ html{font-size:16pt}
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
+/* 앱 화면 자체는 확대·축소되지 않게 (지도는 따로 두 손가락으로 확대) */
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#svg{touch-action:none}
 body{font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--ocean);overflow:hidden;
   -webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 0}
 button,select{font:inherit;color:inherit}
@@ -36,6 +39,7 @@ a{color:var(--ink);text-decoration-color:var(--now);text-underline-offset:3px}
 .polity{stroke:var(--land-line);stroke-width:.7;stroke-opacity:.55;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .5s}
 .polity:hover{fill-opacity:.82}
 .polity.sel{stroke:#fff;stroke-width:2;stroke-opacity:1}
+.seams path{stroke-width:2.4px;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none;transition:fill .5s,stroke .5s}
 .plabel{font-weight:650;fill:#14202A;paint-order:stroke;stroke:rgba(255,255,255,.5);stroke-linejoin:round;text-anchor:middle;pointer-events:none;letter-spacing:-.01em}
 .ev{cursor:pointer;stroke:#fff;vector-effect:non-scaling-stroke}
 .ev.wd{fill:#fff !important}
@@ -158,13 +162,13 @@ a{color:var(--ink);text-decoration-color:var(--now);text-underline-offset:3px}
 /* ── 인과 관계 보기 ── */
 .views button.on{background:var(--now);color:#fff}
 #graph{position:fixed;top:80px;left:14px;right:448px;bottom:122px;border-radius:var(--r-sheet);background:#0A1C2A;border:1px solid var(--glass-rule);overflow:hidden;z-index:3;display:none}
-body.graph #graph{display:block}
+body.graph #graph{display:flex;flex-direction:column}
 body.graph #year,body.graph #zoom,body.graph #ptag{display:none}
 body.graph #map{visibility:hidden}
 .gpanel.min > :not(.ghead){display:none}
 .ghead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ghead button{border:0;background:none;font-size:0.7rem;line-height:1;cursor:pointer;color:var(--ink-3);padding:2px 4px}
-#gsvg{width:100%;height:100%;display:block;cursor:grab}
+#gsvg{width:100%;flex:1 1 auto;min-height:0;display:block;cursor:grab}
 #gsvg:active{cursor:grabbing}
 .lane-bg{fill:rgba(255,255,255,.025)}
 .lane-bg.alt{fill:rgba(255,255,255,0)}
@@ -183,7 +187,9 @@ body.graph #map{visibility:hidden}
 .g-node text{font-size:11px;font-weight:600;fill:#E9EEF0;paint-order:stroke;stroke:#0A1C2A;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
 .g-node.sel text{font-weight:800;font-size:12.5px}
 .g-node.rich circle{stroke:#F3F1EA;stroke-width:1.8}
-.gpanel{position:absolute;left:130px;top:12px;max-width:330px;background:var(--paper-solid);color:var(--ink);border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.35);font-size:0.54rem;line-height:1.6;max-height:calc(100% - 28px);overflow:auto}
+/* 인과 관계 설명: 그래프를 가리지 않도록 그래프 아래 칸에 붙임 (높이를 고정해 펼치고 접을 때만 그래프 크기가 바뀜) */
+.gpanel{flex:none;height:178px;overflow:auto;background:var(--paper-solid);color:var(--ink);border-top:1px solid var(--glass-rule);padding:10px 16px 12px;font-size:0.54rem;line-height:1.6}
+.gpanel.min{height:46px;overflow:hidden}
 .gpanel h5{margin:0 0 4px;font-size:0.66rem;font-weight:800}
 .gpanel .lg{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 4px;color:var(--ink-2);font-size:0.5rem}
 .gpanel .lg span::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px;background:currentColor}
@@ -287,6 +293,16 @@ body.edit .polity,body.edit .evg,body.edit .pp,body.edit .step{pointer-events:no
 #tl{width:100%;height:58px;display:block;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
 #tlBubble{position:fixed;z-index:40;transform:translate(-50%,-100%);padding:6px 12px;border-radius:10px;background:#fff;color:#15212B;font-size:0.7rem;font-weight:800;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 #tlBubble.on{opacity:1}
+#tlBubble{display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;max-width:220px;white-space:normal}
+#tlBubble span{font-size:0.5rem;font-weight:600;color:#5A6872}
+#tlBubble em{font-style:normal;font-size:0.56rem;font-weight:700;color:var(--now)}
+#tlBubble.hold{pointer-events:auto;cursor:pointer}
+.tl-bar{fill:var(--glass-ink-2);opacity:.55}
+#playCap{position:fixed;left:50%;transform:translate(-50%,-6px);z-index:30;max-width:min(86vw,460px);padding:9px 16px;border-radius:14px;background:rgba(13,34,51,.9);color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 22px rgba(0,0,0,.35);font:inherit;text-align:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#playCap.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#playCap small{display:block;font-size:0.5rem;font-weight:700;color:#FFB36B}
+#playCap b{font-size:0.66rem;font-weight:800}
+.cap-pulse{fill:none;stroke:#FFB36B;stroke-width:2.5;pointer-events:none}
 .tl-axis text{font-size:10px;fill:var(--glass-ink-2);font-family:"Pretendard",sans-serif}
 .tl-axis .domain,.tl-axis line{stroke:var(--glass-rule)}
 .tl-era{stroke:var(--glass-rule);stroke-dasharray:2 3}
@@ -362,6 +378,60 @@ body.story #sheet{transform:translateX(calc(100% + 30px));opacity:0;pointer-even
 .outs div:first-child{border-top:0;padding-top:0}
 .outs dt{font-size:0.56rem;font-weight:800;margin-bottom:3px}
 .outs dd{margin:0;font-size:0.56rem;line-height:1.75;color:#26323C}
+.glance{margin:14px 0 6px;padding:14px 16px 12px;border-radius:16px;background:#fff;border:1px solid var(--rule)}
+.gl-h{font-size:0.5rem;font-weight:800;color:var(--now);margin-bottom:6px}
+.glance dl{margin:0 0 10px}
+.glance dl div{display:grid;grid-template-columns:3.4em 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--rule)}
+.glance dl div:first-child{border-top:0;padding-top:2px}
+.glance dt{font-size:0.54rem;font-weight:800;color:var(--ink-2)}
+.glance dd{margin:0;font-size:0.6rem;line-height:1.65;font-weight:600;color:var(--ink)}
+.glance .story-btn{margin:4px 0 0;padding:14px}
+.st-more{float:right;border:1px solid var(--rule);background:none;border-radius:20px;padding:3px 10px;font:inherit;font-size:0.48rem;font-weight:700;color:var(--ink-2);cursor:pointer}
+.steps.compact li{padding-bottom:12px}
+.steps.compact li .tx{display:none}
+.steps.compact li .d,.steps.compact li .tt{display:inline}
+.steps.compact li .tt{margin-left:8px}
+.fold{border-top:1px solid var(--rule);margin:0}
+.fold:last-of-type{border-bottom:1px solid var(--rule)}
+.fold summary{list-style:none;cursor:pointer;padding:13px 26px 13px 0;position:relative;display:flex;flex-direction:column;gap:2px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"";position:absolute;right:4px;top:18px;width:8px;height:8px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);transition:transform .15s}
+.fold[open] summary::after{transform:rotate(-135deg);top:22px}
+.fd-t{font-size:0.62rem;font-weight:800}
+.fd-pv{font-size:0.52rem;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fold[open] .fd-pv{display:none}
+.fd-b{padding:0 0 14px}
+.figs .v.long{font-size:0.8rem}
+body.v2 .det p{font-size:0.7rem;color:#17222B}
+body.v2 .glance dd{font-size:0.68rem}
+body.v2 .glance dt{font-size:0.58rem}
+body.v2 .steps li .tt{font-size:0.68rem}
+body.v2 .steps li .d{font-size:0.58rem}
+body.v2 .steps li .tx{font-size:0.62rem;color:#2A3742}
+body.v2 .outs dt{font-size:0.62rem}
+body.v2 .outs dd{font-size:0.64rem;color:#17222B}
+body.v2 .people li{font-size:0.62rem}
+body.v2 .fd-t{font-size:0.68rem}
+body.v2 .fd-pv{font-size:0.58rem}
+body.v2 .figs .l{font-size:0.58rem}
+body.v2 .figs .nt{font-size:0.52rem}
+.docfig{margin:22px 0 6px}
+.docfig h3{margin:0 0 10px}
+.doc-img{display:block;border-radius:12px;overflow:hidden;background:#E9E4D8;border:1px solid var(--rule)}
+.doc-img img{display:block;width:100%;height:auto}
+.docfig figcaption{padding:10px 2px 0}
+.docfig figcaption>b{font-size:0.58rem;font-weight:800}
+.doc-row{display:grid;grid-template-columns:4.6em 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--rule);margin-top:6px}
+.doc-row span{font-size:0.5rem;font-weight:800;color:var(--ink-3);padding-top:3px}
+.doc-row p{margin:0}
+#p-det .doc-orig{font-family:"Batang","Noto Serif KR","Nanum Myeongjo",serif;font-size:0.6rem;line-height:1.7;color:var(--ink-2)}
+#p-det .doc-ko{font-size:0.66rem;font-weight:700;line-height:1.65;color:var(--ink)}
+.doc-ko small{display:block;font-size:0.46rem;font-weight:600;color:var(--ink-3);margin-top:4px}
+#p-det .doc-note{font-size:0.54rem;line-height:1.7;color:var(--ink-2);margin:6px 0 0}
+#p-det .doc-cr{font-size:0.46rem;color:var(--ink-3);margin:8px 0 0}
+.doc-cr a{color:inherit}
+body.v2 #p-det .doc-ko{font-size:0.72rem}
+body.v2 #p-det .doc-orig{font-size:0.64rem}
 blockquote{margin:24px 0 8px;padding:16px 18px;border-radius:14px;background:#fff;font-family:"Batang","Noto Serif KR","Nanum Myeongjo",serif;font-size:0.72rem;line-height:1.65;color:var(--ink)}
 blockquote cite{display:block;margin-top:10px;font-family:"Pretendard",sans-serif;font-style:normal;font-size:0.48rem;color:var(--ink-3);line-height:1.5}
 .rel{display:block;padding:10px 12px;margin:0 -12px;border-radius:12px;cursor:pointer}
@@ -407,6 +477,19 @@ body.story #year{opacity:.9}
 #loading{position:fixed;left:50%;top:84px;transform:translateX(-50%);padding:8px 14px;border-radius:10px;font-size:0.52rem;display:none;z-index:6}
 #ptag{position:fixed;left:70px;bottom:132px;max-width:380px;padding:10px 14px;border-radius:14px;font-size:0.54rem;line-height:1.6;display:none;z-index:4}
 #ptag a{color:var(--glass-ink)}
+#ptag{max-width:min(380px, calc(100vw - 24px))}
+#ptag .pt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#ptag .pt-head b{display:block;font-size:0.75rem}
+#ptag .pt-head small{display:block;color:var(--glass-ink-2);font-size:0.5rem}
+#ptag .pt-x{flex:none;width:36px;height:36px;margin:-6px -8px 0 0;border:0;border-radius:18px;background:none;color:var(--glass-ink);font-size:0.65rem;cursor:pointer}
+#ptag p{margin:.35rem 0 0}
+#ptag .pt-span{color:var(--glass-ink-2)}
+#ptag .pt-none{color:var(--glass-ink-2);font-style:italic}
+#ptag .pt-sub{margin-top:.6rem;font-weight:700;color:var(--glass-ink-2);font-size:0.5rem}
+#ptag .pt-ev{list-style:none;margin:.25rem 0 0;padding:0;max-height:13em;overflow:auto}
+#ptag .pt-ev button{display:flex;gap:8px;width:100%;min-height:36px;align-items:center;text-align:left;border:0;background:none;color:var(--glass-ink);font:inherit;padding:2px 0;cursor:pointer}
+#ptag .pt-ev button span{flex:none;color:var(--glass-ink-2);font-size:0.5rem;min-width:4.5em}
+@media (max-width: 860px) and (orientation: portrait){ body.v2 #ptag{left:12px;right:12px;bottom:auto;top:calc(66px + env(safe-area-inset-top));max-width:none} }
 
 @media (max-width: 1100px){
   #top h1 span{display:none}
@@ -525,14 +608,13 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
 /* ── v2 첫 화면 (휴대폰·태블릿 세로): 시간 다이얼 ── */
 .menubtn,.mextra,#dial{display:none}
 @media (max-width: 860px) and (orientation: portrait){
-  body.v2{--ocean:#0E3147;--land:#28506A;--land-line:#0E3147;--glass:rgba(14,49,71,.82)}
   body.v2 #top{flex-wrap:wrap;background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top))}
   body.v2 #top > :is(.views,#eras,.tourwrap,.mfbtn,.chips,.mextra){display:none}
   body.v2 .search{order:1;flex:1 1 0}
   body.v2 .search input{height:44px;border-radius:22px;background:rgba(234,241,245,.1);border:1px solid rgba(234,241,245,.18);color:#EAF1F5;font-size:0.6rem;padding:0 16px}
   body.v2 .search input::placeholder{color:rgba(234,241,245,.6)}
   body.v2 .menubtn{order:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:22px;border:1px solid rgba(234,241,245,.18);background:rgba(234,241,245,.1);color:#EAF1F5;cursor:pointer}
-  body.v2.menu-open .menubtn{background:#EAF1F5;color:#0E3147}
+  body.v2.menu-open .menubtn{background:#EAF1F5;color:#0D2233}
   body.v2.menu-open #top{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:10px;left:8px;right:8px;row-gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
   body.v2.menu-open #top > :is(.views,#eras,.tourwrap,.mfbtn,.mextra){display:flex}
   body.v2.menu-open #top > .chips{display:flex}
@@ -544,8 +626,9 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
   body.v2.menu-open .chips{order:8}
   body.v2 .mextra label{display:flex;align-items:center;gap:6px}
   body.v2 #dock,body.v2 #dockTab,body.v2 #year{display:none}
+  body.v2 #graph{bottom:calc(12px + env(safe-area-inset-bottom))}
   body.v2 #dial{display:block;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:0 16px calc(14px + env(safe-area-inset-bottom));
-    background:linear-gradient(180deg,rgba(14,49,71,0),rgba(14,49,71,.92) 34%);color:#EAF1F5;transition:transform .35s ease,opacity .3s}
+    background:linear-gradient(180deg,rgba(13,34,51,0),rgba(13,34,51,.92) 34%);color:#EAF1F5;transition:transform .35s ease,opacity .3s}
   body.v2:not(.sheet-min) #dial,body.v2.story #dial,body.v2.graph #dial,body.v2.edit #dial{transform:translateY(110%);opacity:0;pointer-events:none}
   #dial .dhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:28px}
   #dYear{line-height:.9;min-width:0}
@@ -567,7 +650,6 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
   body.v2 #moreTag{bottom:auto;top:calc(70px + env(safe-area-inset-top))}
   body.v2 #sheetTab{bottom:auto;top:calc(66px + env(safe-area-inset-top));right:16px;height:36px;padding:0 14px;background:rgba(234,241,245,.92);color:#0E3147}
   body.v2.menu-open #sheetTab{opacity:0;pointer-events:none}
-  body.v2 .plabel{fill:rgba(234,241,245,.72)}
 }
 /* 휴대폰·태블릿 세로: 설명은 아래에서 올라오는 판(낮게·반·전체 세 단계), 지도는 그 위에 */
 @media (max-width: 860px) and (orientation: portrait){
@@ -598,6 +680,37 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
   body:not(.sheet-min) #dock{right:calc(var(--sheetW) + 16px)}
   #top{transition:right .35s ease}
   #linkcard{left:auto;right:8px;top:8px;bottom:8px;width:min(460px, 60vw);max-height:none}
+}
+/* 인물 그림 */
+.portrait{display:grid;grid-template-columns:minmax(96px,34%) 1fr;gap:14px;align-items:end;margin:4px 0 14px}
+.portrait img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;object-position:50% 20%;border-radius:10px;background:#E9E4D8}
+.portrait figcaption{font-size:0.52rem;line-height:1.6;color:var(--ink-2)}
+.portrait figcaption span{display:block;margin-top:6px;font-size:0.46rem;color:var(--ink-3)}
+.portrait figcaption a{color:inherit}
+body.v2 .portrait figcaption{font-size:0.58rem}
+body.v2 .portrait figcaption span{font-size:0.5rem}
+.pc .pth{width:30px;height:30px;border-radius:15px;object-fit:cover;object-position:50% 15%;flex:none;background:#E9E4D8}
+.pc.has{padding-left:5px}
+/* 전체 시험에서 나온 고침 (-126) */
+#top:has(#qres.on),#top:has(#tourMenu.on){z-index:12}   /* 검색 결과·여행 목록이 '설명' 단추·판·연표에 가리지 않게 */
+#ptag{overflow:auto;max-height:calc(100dvh - 220px)}
+@media (max-width: 860px), (orientation: landscape) and (max-height: 560px){
+  #qres,#tourMenu{min-width:0}
+  body.v2 .mfbtn{align-items:center;justify-content:center}
+  body.v2 #qres,body.v2 #tourMenu{top:calc(62px + env(safe-area-inset-top))}
+  body.v2.menu-open #qres,body.v2.menu-open #tourMenu{position:absolute;left:0;right:0;top:60px}
+  body.v2.menu-open .tourwrap{position:static}
+  body.v2.menu-open.mfilter #top > :is(.chips,#cats){display:flex}
+}
+@media (orientation: landscape) and (max-height: 560px){
+  #ptag{left:16px;top:calc(var(--topH, 60px) + 8px);bottom:auto;max-height:calc(100dvh - var(--topH, 60px) - 20px);z-index:9}
+  body.graph #dock,body.graph #dockTab{opacity:0;pointer-events:none}
+  #graph{bottom:8px}
+  .gpanel{height:130px}
+}
+@media (pointer: coarse){
+  .seg button,.chip{min-height:36px}
+  .tm-row .tm,.st-more{min-height:36px}
 }
 @media (prefers-reduced-motion: reduce){
   *{animation:none !important;transition:none !important}
@@ -699,6 +812,7 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
 <script src="lib/topojson-client.min.js"></script>
 <script src="data/land.js"></script>
 <script src="data/names_ko.js"></script>
+<script src="data/polities_ko.js"></script>
 <script src="data/names_ko_pre.js"></script>
 <script src="data/events.js"></script>
 <script src="data/events_pre.js"></script>
@@ -939,6 +1053,7 @@ body.story #moreTag,body.graph #moreTag{opacity:0}
 <script src="data/tours_world.js"></script>
 <script src="data/people.js"></script>
 <script src="data/people_kr.js"></script>
+<script src="data/portraits.js"></script>
 <script src="data/links_extra.js"></script>
 <script src="data/links_kr.js"></script>
 <!-- 선택: 'Wikidata 사건 수집기'로 만든 파일이 있으면 자동으로 불러옵니다 -->
@@ -1126,11 +1241,7 @@ const PALETTE = ["#C9B08F","#A9C796","#94B8D2","#CDA4BA","#BDB689","#91C7BD","#D
 const hash = s => { let h = 0; for (const ch of s) h = (h*31 + ch.charCodeAt(0))|0; return Math.abs(h); };
 const colorOf0 = p => { const f = family(p); return FIXED[f] || PALETTE[hash(f) % PALETTE.length]; };
 const V2 = () => document.body.classList.contains("v2");
-const colorOf = p => {
-  if (!V2()) return colorOf0(p);
-  if (state.selPolity && p.n === state.selPolity) return "#F2A541";
-  return d3.interpolateRgb(colorOf0(p), "#2E5A75")(.74);
-};
+const colorOf = p => colorOf0(p);
 
 // ───── 지도 ─────
 const svg = d3.select("#svg");
@@ -1145,14 +1256,14 @@ defs.html(`
   <pattern id="nodata" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="#2A4A5C"/><line x1="0" y1="0" x2="0" y2="6" stroke="#3A5E73" stroke-width="2.5"/></pattern>
   <marker id="ah-step" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#E0402F"/></marker>`);
 const g = svg.append("g");
-const gLand = g.append("g"), gPol = g.append("g"), gLab = g.append("g"), gPpl = g.append("g"), gLink = g.append("g"), gStory = g.append("g"), gEv = g.append("g");
+const gLand = g.append("g"), gSeam = g.append("g").attr("class","seams").attr("aria-hidden","true"), gPol = g.append("g"), gLab = g.append("g"), gPpl = g.append("g"), gLink = g.append("g"), gStory = g.append("g"), gEv = g.append("g");
 let K = 1;
 
 function fit(){
   // 상단 바·하단 독·오른쪽 시트를 피해서 세계가 보이도록
   const sheetW = !isMobile() ? 440 : 0;
   projection.fitExtent([[20, 70], [W() - sheetW - 10, H() - 120]], {type:"Sphere"});
-  gPol.selectAll("*").remove(); gLab.selectAll("*").remove();
+  gPol.selectAll("*").remove(); gSeam.selectAll("*").remove(); gLab.selectAll("*").remove();
   gLand.selectAll("path").data([land]).join("path").attr("class","land").attr("d", path)
     .on("mousemove", ev => showTip(ev, "<b>국가 기록 없음</b><br><small>이 시기 국경 데이터에 없는 땅 (부족·유목 사회 등)</small>"))
     .on("mouseleave", () => hideTip());
@@ -1164,7 +1275,7 @@ const zoom = d3.zoom().scaleExtent([1, 48]).on("zoom", ev => { g.attr("transform
 svg.call(zoom).on("dblclick.zoom", null);
 d3.select("#zin").on("click", () => svg.transition().duration(350).call(zoom.scaleBy, 1.6));
 d3.select("#zout").on("click", () => svg.transition().duration(350).call(zoom.scaleBy, 1/1.6));
-d3.select("#zreset").on("click", () => svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity));
+d3.select("#zreset").on("click", () => svg.transition().duration(600).call(zoom.transform, homeTransform()));
 
 const centroids = new Map();
 function labelInfo(f){
@@ -1191,7 +1302,11 @@ function renderPolities(){
       .on("mouseleave", hideTip)
       .on("click", (ev,d) => { ev.stopPropagation(); selectPolity(d); })
   ).order().attr("fill", d => colorOf(d.properties)).classed("sel", d => state.selPolity && d.properties.n === state.selPolity);
-  const labs = vis.map(f => ({f, ...labelInfo(f)})).filter(l => (l.a > 60 || (l.f.properties.n === "Taiwan" && l.a > 2)) && isFinite(l.c[0])).sort((a,b) => b.a - a.a)
+  // 이음매: 이웃 나라 사이 가는 틈(원본 국경을 따로 단순화해서 생긴 틈)을 각 나라 색으로 메움
+  gSeam.selectAll("path").data(vis, d => d.idx).join(en => en.append("path").attr("d", path))
+    .order().attr("fill", d => colorOf(d.properties)).attr("stroke", d => colorOf(d.properties));
+  // 작은 나라도 확대하면 이름이 나오도록 모든 나라에 이름표를 두고, 보이기는 scaleMarks가 화면 크기로 정함
+  const labs = vis.map(f => ({f, ...labelInfo(f)})).filter(l => l.a > 0.02 && isFinite(l.c[0])).sort((a,b) => b.a - a.a)
     .filter((l, k, arr) => arr.findIndex(m => m.f.properties.n === l.f.properties.n) === k);   // 같은 이름은 가장 큰 조각에만
   gLab.selectAll("text").data(labs, d => d.f.idx).join("text").attr("class","plabel")
     .attr("x", d => d.c[0]).attr("y", d => d.c[1]).text(d => ko(d.f.properties.n));
@@ -1328,7 +1443,7 @@ function scaleMarks(){
   const fs = 11.5, placed = [];
   gLab.selectAll("text").each(function(d){
     const screenA = d.a * K * K;
-    let show = screenA > 1200;
+    let show = screenA > 700 || (d.f.properties.n === "Taiwan" && screenA > 120);
     if (show){
       const w = ko(d.f.properties.n).length * fs * .95 / K, h = fs * 1.2 / K;
       const box = [d.c[0]-w/2, d.c[1]-h/2, d.c[0]+w/2, d.c[1]+h/2];
@@ -1405,6 +1520,14 @@ function depthBar(){
     <button class="gbtn" data-graph="1">인과 관계 보기</button>
     <div style="width:100%;font-size:0.48rem;color:var(--ink-3)">지도에는 3단계까지 화살표로 표시합니다. 끝까지 거슬러 오르면 원인 사건 ${up}개, 끝까지 따라가면 결과 사건 ${dn}개와 이어집니다.</div></div>`;
 }
+// 인물 그림: 소장 박물관이 자유 이용으로 공개한 그림·판화·조각만 (data/portraits.js). 없으면 글만 나옴
+const PORT = window.PORTRAITS || {};
+function portraitHTML(p){
+  const d = PORT[p.id]; if (!d) return "";
+  return `<figure class="portrait"><a href="${esc(d.img)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} 그림 크게 보기"><img src="${esc(d.img)}" alt="${esc(d.alt || p.name)}" loading="lazy" onerror="this.closest('figure').remove()"></a>
+    <figcaption>${esc(d.cap)}<span>${esc(d.credit)}${d.url ? ` · <a href="${esc(d.url)}" target="_blank" rel="noopener">출처</a>` : ""}</span></figcaption></figure>`;
+}
+const pThumb = x => PORT[x.id] ? `<img class="pth" src="${esc(PORT[x.id].img)}" alt="" loading="lazy" onerror="this.remove()">` : "<i></i>";
 function renderPerson(p, pr){
   const span = [p.b, p.d], pad = 2;
   const now = state.year;
@@ -1419,6 +1542,7 @@ function renderPerson(p, pr){
     <div><span class="cat"><i style="background:var(--ink);transform:rotate(45deg);border-radius:1px"></i>인물</span><span class="when">${fLife(p)}, ${esc(p.place)}</span></div>
     <h2>${esc(p.name)}</h2>
     <div class="sum">${esc(p.role)}</div>
+    ${portraitHTML(p)}
     ${Object.entries(TOURS).filter(([,t]) => t.person === p.id).map(([k,t]) => `<button class="story-btn" data-ptour="${k}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l10 6-10 6z" fill="currentColor"/></svg>지도에서 동선 따라가기: ${esc(t.title)}</button>`).join("")}
     <div class="life"><span class="lab" style="left:0">${fyShort(p.b)}</span><span class="lab" style="right:0">${p.alive ? "현재" : fyShort(p.d)}</span>
       <div class="bar" style="left:0;right:0"></div>${alive(p, now) ? `<div class="now" style="left:${((now - p.b)/(p.d - p.b)*100).toFixed(1)}%"></div>` : ""}</div>
@@ -1438,8 +1562,25 @@ function selectPerson(pid){
   if (state.story) endStory();
   const p = byPid[pid];
   state.selPerson = pid; state.sel = null;
-  if (!alive(p, state.year)) setYear(Math.min(p.d, p.b + 35), 0); else render();
+  if (!alive(p, state.year)){ keepSelOnce = true; setYear(Math.min(p.d, p.b + 35), 0); } else render();
   renderDetail(); tab("det"); openSheet();
+}
+// 받침에 따라 은/는 (한글로 끝나지 않으면 은(는))
+function josaEun(t){ const c = String(t).replace(/[^가-힣A-Za-z0-9]+$/, "").slice(-1).charCodeAt(0); return c >= 0xAC00 && c <= 0xD7A3 ? ((c - 0xAC00) % 28 ? "은" : "는") : "은(는)"; }
+// 요약이 "장소. 설명" 꼴이면 장소는 이미 위에 나오므로 뺌
+function sumBody(e){ const t = e.sum || "", m = t.match(/^([^.]{2,45})\. (.{15,})$/s); return m && !/(다|음|함|됨|임|짐|남)$/.test(m[1]) && /[가-힣]$/.test(m[1]) ? m[2] : t; }
+// 첫 문장 (한눈에 칸에 씀)
+function firstSent(t){ if (!t) return ""; const m = String(t).match(/^.+?(다\.|\.)(?=\s|$)/); const f = m ? m[0] : String(t); return f.length > 110 ? f.slice(0, 108) + "…" : f; }
+// 실제 사료 이미지 + 아래에 원문·한글 풀이·출처 (저작권이 끝났거나 자유 이용 표시가 있는 것만)
+function docHTML(d){
+  return `<figure class="docfig"><h3>사료로 보기</h3>
+    <a class="doc-img" href="${esc(d.img)}" target="_blank" rel="noopener" aria-label="${esc(d.title)} 크게 보기"><img src="${esc(d.img)}" alt="${esc(d.alt)}" loading="lazy" width="${d.w||""}" height="${d.h||""}"></a>
+    <figcaption><b>${esc(d.title)}</b>
+      ${d.orig ? `<div class="doc-row"><span>원문</span><p class="doc-orig">${esc(d.orig)}</p></div>` : ""}
+      ${d.ko ? `<div class="doc-row"><span>한글 풀이</span><p class="doc-ko">${esc(d.ko)}${d.koSrc ? `<small>${esc(d.koSrc)}</small>` : ""}</p></div>` : ""}
+      ${d.note ? `<p class="doc-note">${esc(d.note)}</p>` : ""}
+      <p class="doc-cr">${esc(d.credit || "")}${d.url ? ` · <a href="${esc(d.url)}" target="_blank" rel="noopener">출처</a>` : ""}</p>
+    </figcaption></figure>`;
 }
 function renderDetail(){
   const p = d3.select("#p-det");
@@ -1451,20 +1592,29 @@ function renderDetail(){
   let h = `<div class="det">
     <div><span class="cat"><i style="background:${catColor(e.cat)}"></i>${e.cat}</span><span class="when">${fdate(e)}${e.place ? ", "+esc(e.place) : ""}</span></div>
     <h2>${esc(e.title)}</h2>${e.en && e.en !== e.title ? `<div class="en">${esc(e.en)}</div>` : ""}
-    <div class="sum">${esc(e.sum || "")}</div>`;
+    ${D ? "" : `<div class="sum">${esc(e.sum || "")}</div>`}`;
   if (e.src === "wikidata") h += `<div class="wdnote">Wikidata에서 자동으로 모은 사건이라 아직 검수하지 않았습니다. <a href="https://www.wikidata.org/wiki/${e.qid}" target="_blank" rel="noopener">Wikidata</a>${e.kowiki ? `, <a href="${e.kowiki}" target="_blank" rel="noopener">한국어 위키백과</a>` : ""}</div>`;
   if (D){
-    h += `<button class="story-btn" id="startStory"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l10 6-10 6z" fill="currentColor"/></svg>지도에서 따라가기, ${D.steps.length}단계</button>
-      <nav class="jump"><a href="#s-bg">배경</a><a href="#s-steps">전개</a>${D.figures ? `<a href="#s-fig">숫자</a>` : ""}<a href="#s-ppl">인물</a><a href="#s-out">결과</a>${D.perspectives ? `<a href="#s-per">시각</a>` : ""}<a href="#s-rel">원인과 영향</a></nav>
-      <h3 id="s-bg">배경</h3><p>${esc(D.background)}</p>
-      <h3 id="s-steps">전개<small>단계를 누르면 지도에서 볼 수 있습니다</small></h3>
+    // 한눈에: 무엇이(요약) · 왜(배경 첫 문장) · 결과(결과 첫 문장)
+    const why = firstSent(D.background), res = D.outcome && D.outcome[0] ? firstSent(D.outcome[0].text) : "";
+    h += `<div class="glance"><div class="gl-h">한눈에</div>
+      <dl><div><dt>무엇이</dt><dd>${esc(sumBody(e))}</dd></div>${why ? `<div><dt>왜</dt><dd>${esc(why)}</dd></div>` : ""}${res ? `<div><dt>결과</dt><dd>${esc(res)}</dd></div>` : ""}</dl>
+      <button class="story-btn" id="startStory"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l10 6-10 6z" fill="currentColor"/></svg>지도에서 따라가기, ${D.steps.length}단계</button></div>`;
+    h += `<h3 id="s-steps">전개<small>누르면 그 단계부터 지도에서 따라갑니다</small><button class="st-more" id="stMore" aria-expanded="false">설명 펼치기</button></h3>
       ${D.dateNote ? `<div class="datenote">${esc(D.dateNote)}</div>` : ""}
-      <ol class="steps">${D.steps.map((s,i) => `<li data-step="${i}" tabindex="0"><span class="n">${i+1}</span><div class="d">${esc(s.d || fy(s.y))}</div><div class="tt">${esc(s.title)}</div><div class="tx">${esc(s.text)}</div></li>`).join("")}</ol>`;
-    if (D.figures) h += `<h3 id="s-fig">숫자로 보기</h3><div class="figs">${D.figures.map(f => `<div><div class="v">${esc(f.value)}</div><div class="l">${esc(f.label)}</div>${f.note ? `<div class="nt">${esc(f.note)}</div>` : ""}</div>`).join("")}</div>`;
-    h += `<h3 id="s-ppl">주요 인물</h3><ul class="people">${D.people.map(x => `<li><b>${esc(x.name)}</b><span>${esc(x.role)}</span></li>`).join("")}</ul>
-      <h3 id="s-out">결과와 의의</h3><dl class="outs">${D.outcome.map(o => `<div><dt>${esc(o.who)}</dt><dd>${esc(o.text)}</dd></div>`).join("")}</dl>`;
+      <ol class="steps compact">${D.steps.map((s,i) => `<li data-step="${i}" tabindex="0"><span class="n">${i+1}</span><div class="d">${esc(s.d || fy(s.y))}</div><div class="tt">${esc(s.title)}</div><div class="tx">${esc(s.text)}</div></li>`).join("")}</ol>`;
+    // 관점은 늘 펼쳐 둠
     if (D.perspectives) h += `<h3 id="s-per">부르는 이름과 시각</h3><dl class="outs">${D.perspectives.map(o => `<div><dt>${esc(o.who)}</dt><dd>${esc(o.text)}</dd></div>`).join("")}</dl>`;
-    if (D.quote) h += `<blockquote>${esc(D.quote.text)}<cite>${esc(D.quote.source)}</cite></blockquote>`;
+    const fold = (id, title, pv, body) => `<details class="fold" id="${id}"><summary><span class="fd-t">${title}</span><span class="fd-pv">${esc(pv)}</span></summary><div class="fd-b">${body}</div></details>`;
+    h += fold("s-bg", "배경", D.background.slice(0, 46) + "…", `<p>${esc(D.background)}</p>`);
+    if (D.figures) h += fold("s-fig", "숫자로 보기", D.figures.slice(0, 2).map(f => f.label + " " + f.value).join(", "),
+      `<div class="figs">${D.figures.map(f => `<div><div class="v${String(f.value).length > 8 ? " long" : ""}">${esc(f.value)}</div><div class="l">${esc(f.label)}</div>${f.note ? `<div class="nt">${esc(f.note)}</div>` : ""}</div>`).join("")}</div>`);
+    h += fold("s-ppl", "주요 인물", D.people.map(x => x.name).slice(0, 4).join(", ") + (D.people.length > 4 ? ` 외 ${D.people.length - 4}명` : ""),
+      `<ul class="people">${D.people.map(x => `<li><b>${esc(x.name)}</b><span>${esc(x.role)}</span></li>`).join("")}</ul>`);
+    h += fold("s-out", "결과와 의의", D.outcome.map(o => o.who).join(", "),
+      `<dl class="outs">${D.outcome.map(o => `<div><dt>${esc(o.who)}</dt><dd>${esc(o.text)}</dd></div>`).join("")}</dl>`);
+    if (D.doc) h += docHTML(D.doc);
+    else if (D.quote) h += `<blockquote>${esc(D.quote.text)}<cite>${esc(D.quote.source)}</cite></blockquote>`;
   } else if (e.detail){
     h += `<p>${esc(e.detail)}</p>`;
   }
@@ -1478,7 +1628,7 @@ function renderDetail(){
   p.selectAll("[data-id]").on("click", function(ev){ ev.preventDefault(); ev.stopPropagation(); selectEvent(this.dataset.id, true); });
   p.selectAll("[data-depth]").on("click", function(){ state.depth = +this.dataset.depth; renderEvents(); renderDetail(); if (state.view === "graph") drawGraph(); });
   p.selectAll("[data-graph]").on("click", () => setView("graph"));
-  p.selectAll(".jump a").on("click", function(ev){ ev.preventDefault(); const t = p.select(this.getAttribute("href")).node(); if (t) t.scrollIntoView({behavior:"smooth", block:"start"}); });
+  p.select("#stMore").on("click", function(ev){ ev.stopPropagation(); const on = !p.select(".steps").classed("compact"); p.select(".steps").classed("compact", on); this.textContent = on ? "설명 펼치기" : "설명 접기"; this.setAttribute("aria-expanded", String(!on)); });
   p.select("#startStory").on("click", () => startStory("event", e.id, 0));
   p.selectAll(".steps li").on("click", function(){ startStory("event", e.id, +this.dataset.step); })
     .on("keydown", function(ev){ if (ev.key === "Enter") startStory("event", e.id, +this.dataset.step); });
@@ -1488,7 +1638,7 @@ function renderDetail(){
     const det = p.select(".det");
     det.append("h3").text("관련 인물");
     const pl = det.append("div").attr("class","ppl");
-    rp.forEach(x => pl.append("button").attr("class","pc").html(`<i></i>${esc(x.name)} <small>${e.y >= x.b && e.y <= x.d ? ageAt(x, e.y)+"세 때" : ""}</small>`).on("click", () => selectPerson(x.id)));
+    rp.forEach(x => pl.append("button").attr("class","pc").classed("has", !!PORT[x.id]).html(`${pThumb(x)}${esc(x.name)} <small>${e.y >= x.b && e.y <= x.d ? ageAt(x, e.y)+"세 때" : ""}</small>`).on("click", () => selectPerson(x.id)));
   }
 }
 function tab(name){
@@ -1497,13 +1647,33 @@ function tab(name){
 }
 d3.selectAll(".tabs button").on("click", function(){ tab(this.dataset.p); });
 
+// 점이 나라 안에 있는지 (조각마다 경계 상자를 먼저 봐서 빠르게)
+const polyBox = new WeakMap();
+function polyHas(f, pt){
+  let b = polyBox.get(f); if (!b){ b = d3.geoBounds(f); polyBox.set(f, b); }
+  if (pt[1] < b[0][1] - .01 || pt[1] > b[1][1] + .01) return false;
+  if (b[0][0] <= b[1][0] && (pt[0] < b[0][0] - .01 || pt[0] > b[1][0] + .01)) return false;
+  return d3.geoContains(f, pt);
+}
 function selectPolity(d){
   const p = d.properties;
   state.selPolity = state.selPolity === p.n ? null : p.n;
   const rows = Object.values(chunkFeats).flat().filter(f => f.properties.n === p.n);
   const from = d3.min(rows, r => r.properties.a), to = d3.max(rows, r => r.properties.b);
-  d3.select("#ptag").style("display", state.selPolity ? "block" : "none").html(`<b>${esc(ko(p.n))}</b> ${esc(p.n)}<br>데이터상 ${fy(from)}부터 ${to >= 2024 ? "현재까지" : fy(to)+"까지"}` +
-    (p.w ? `. <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(p.w.replace(/ /g,"_"))}" target="_blank" rel="noopener">영문 위키백과</a>` : ""));
+  const box = d3.select("#ptag").style("display", state.selPolity ? "block" : "none");
+  if (state.selPolity){
+    const info = (window.POLITY_INFO || {})[p.n];
+    // 그 해 지도에서 이 나라 영역 안에 찍힌 앱 속 사건 (식민지·점령지도 영역에 들어감)
+    const near = EV.filter(e => isFinite(e.lat) && e.y >= from && e.y <= to && rows.some(r => r.properties.a <= e.y && r.properties.b >= e.y && polyHas(r, [e.lon, e.lat])))
+      .sort((a,b) => Math.abs(a.y - state.year) - Math.abs(b.y - state.year)).slice(0, 6).sort((a,b) => a.t - b.t);
+    box.html(`<div class="pt-head"><div><b>${esc(ko(p.n))}</b><small>${esc(p.n)}</small></div><button class="pt-x" aria-label="닫기">✕</button></div>
+      <p class="pt-span">지도 데이터상 ${fy(from)}부터 ${to >= 2024 ? "현재까지" : fy(to)+"까지"}</p>
+      ${info ? `<p class="pt-sum">${esc(info.sum)}</p>` : `<p class="pt-none">이 나라의 설명은 차례로 채워지고 있어요.</p>`}
+      ${near.length ? `<p class="pt-sub">지도에서 이 영역 안에 있는 사건</p><ul class="pt-ev">${near.map(e => `<li><button data-id="${esc(e.id)}"><span>${fy(e.y)}</span>${esc(e.title)}</button></li>`).join("")}</ul>` : ""}
+      <p class="pt-links">${(info && info.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>`).join(" · ")}${p.w ? `${info && info.links && info.links.length ? " · " : ""}<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(p.w.replace(/ /g,"_"))}" target="_blank" rel="noopener">영문 위키백과</a>` : ""}</p>`);
+    box.select(".pt-x").on("click", () => { state.selPolity = null; box.style("display","none"); renderPolities(); });
+    box.selectAll(".pt-ev button").on("click", function(){ const id = this.dataset.id; state.selPolity = null; box.style("display","none"); renderPolities(); selectEvent(id, true); });
+  }
   renderPolities();
 }
 
@@ -1558,9 +1728,14 @@ function endStory(){
   const {kind, id} = state.story;
   state.story = null; document.body.classList.remove("story");
   gStory.selectAll("*").remove();
-  svg.transition().duration(800).call(zoom.transform, d3.zoomIdentity);
-  if (kind === "event") state.sel = id;
-  renderEvents(); renderList(); renderDetail(); if (kind === "event") tab("det");
+  if (kind === "event"){
+    // 따라가기를 마치면 그 사건의 해와 자리로 돌아감 (마지막 단계의 해에 머물지 않게)
+    const e = byId[id]; state.sel = id; keepSelOnce = true; setYear(e.y, e.m || 0);
+    renderDetail(); tab("det"); if (state.view !== "graph") focusLinks(e);
+  } else {
+    svg.transition().duration(800).call(zoom.transform, homeTransform());
+    renderEvents(); renderList(); renderDetail();
+  }
 }
 function stepNext(){ const n = storyData().steps.length; if (state.story.i < n-1){ state.story.i++; showStep(); } else finishStory(); }
 function finishStory(){ if (state.story.kind === "tour") showQuiz(); else endStory(); }
@@ -1706,7 +1881,7 @@ function showStep(){
   stopAuto();
   if (state.story.i < 0) return showPreview();
   const {i} = state.story, S = storyData(), s = S.steps[i], n = S.steps.length;
-  state.year = s.y; state.month = s.m || 0; d3.select("#month").property("value", state.month);
+  state.year = s.y; state.month = s.m || 0; state.monthAuto = state.month > 0; d3.select("#month").property("value", state.month);
   renderYear(); renderPolities(); updateTimeline();
   const auto = state.story.auto;
   storyEl.html(`
@@ -1765,7 +1940,7 @@ function makeQuiz(id){
   // 1) 언제?
   const a = shuffle(st)[0];
   const others = shuffle(st.filter(x => when(x) !== when(a))).filter((x,i,arr) => arr.findIndex(y => when(y) === when(x)) === i).slice(0, 3);
-  if (others.length >= 2){ const o = shuffle([a, ...others]); qs.push({q:`'${a.title}'은(는) 언제의 일일까요?`, opts:o.map(when), ans:o.indexOf(a), exp:`${when(a)}. ${a.text}`}); }
+  if (others.length >= 2){ const o = shuffle([a, ...others]); qs.push({q:`'${a.title}'${josaEun(a.title)} 언제의 일일까요?`, opts:o.map(when), ans:o.indexOf(a), exp:`${when(a)}. ${a.text}`}); }
   // 2) 가장 먼저?
   const distinct = shuffle(st).filter((x,i,arr) => arr.findIndex(y => y.y === x.y) === i).slice(0, 4);
   if (distinct.length >= 3){ const first = distinct.reduce((m,x) => x.y < m.y ? x : m); qs.push({q:"다음 가운데 가장 먼저 일어난 일은?", opts:distinct.map(x => x.title), ans:distinct.indexOf(first), exp:distinct.slice().sort((p,q) => p.y - q.y).map(x => `${x.title}(${fyShort(x.y)})`).join(" → ")}); }
@@ -1775,7 +1950,7 @@ function makeQuiz(id){
   const out = shuffle(EV.filter(e => e.src !== "wikidata" && !evs.has(e.id) && !titles.has(e.title) && Math.abs(e.y - mid) < 400))[0] || shuffle(EV)[0];
   const three = shuffle(st).slice(0, 3);
   const o3 = shuffle([...three.map(x => ({t:x.title, out:false})), {t:out.title, out:true}]);
-  qs.push({q:"다음 가운데 이 여행에 나오지 않은 장면은?", opts:o3.map(x => x.t), ans:o3.findIndex(x => x.out), exp:`'${out.title}'은(는) ${fdate(out)}, ${out.place}의 일로 이 여행에는 나오지 않았어요.`});
+  qs.push({q:"다음 가운데 이 여행에 나오지 않은 장면은?", opts:o3.map(x => x.t), ans:o3.findIndex(x => x.out), exp:`'${out.title}'${josaEun(out.title)} ${fdate(out)}, ${out.place}의 일로 이 여행에는 나오지 않았어요.`});
   return qs;
 }
 function showQuiz(){
@@ -1792,7 +1967,7 @@ function showQuiz(){
       storyEl.html(`
         <div class="shead"><span class="ev-name">${esc(T.title)}</span><span class="cnt">완료</span></div>
         <div class="stamp"><div class="stamp-in"><b>${score} / ${qs.length}</b><span>${esc(T.title)}</span><small>${st[id].date}</small></div></div>
-        <p style="min-height:0;text-align:center">${score === qs.length ? "모두 맞혔어요." : score ? "잘했어요. 틀린 문제는 여행을 다시 보며 확인해 보세요." : "여행을 한 번 더 보면 금방 맞힐 수 있어요."}<br>
+        <p style="min-height:0;text-align:center">${score === qs.length ? "모두 맞혔어요." : score * 2 >= qs.length ? "잘했어요. 틀린 문제는 여행을 다시 보며 확인해 보세요." : score ? "조금 어려웠죠? 여행을 다시 보면 틀린 문제를 확인할 수 있어요." : "여행을 한 번 더 보면 금방 맞힐 수 있어요."}<br>
         <small style="color:var(--ink-3)">여행 수첩: ${done} / ${Object.values(TOURS).filter(t => !t.user).length}개 여행 완료${saved ? "" : " (이 브라우저에서는 기록이 저장되지 않아요)"}</small></p>
         ${nextToursHTML(id)}
         <div class="snav"><button id="qAgain">여행 다시 보기</button><button class="close" id="sClose">닫기</button></div>`);
@@ -1926,6 +2101,7 @@ function confirmBox(msg){ return window.confirm(msg); }
 const tl = d3.select("#tl");
 let tx;
 function renderTimeline(){
+  tlBarsKey = "";
   const w = tl.node().clientWidth, h = tl.node().clientHeight || 58;
   const fr = [0,.12,.28,.47,.63,.8,1];
   tx = d3.scaleLinear().domain([-3400,-500,500,1500,1776,1900,2026]).range(fr.map(f => 6 + f*(w-12)));
@@ -1935,13 +2111,8 @@ function renderTimeline(){
   tl.append("g").attr("class","tl-axis").attr("transform",`translate(0,${h-18})`)
     .call(d3.axisBottom(tx).tickValues((() => { const out = []; let last = -1e9, gap = w > 700 ? 42 : 46;
       [-3000,-2000,-1000,0,500,1000,1500,1600,1700,1800,1850,1900,1950,2000].forEach(v => { if (tx(v) - last >= gap && tx(v) >= 16 && tx(v) <= w - 14){ out.push(v); last = tx(v); } }); return out; })()).tickFormat(fyShort).tickSize(3));
-  const stack = {};
-  tl.append("g").selectAll("circle").data(EV.filter(e => e.src !== "wikidata" || HAS_WD)).join("circle").attr("class","tl-dot")
-    .attr("cx", d => tx(d.t)).attr("cy", d => { const k = Math.round(tx(d.t)/5); stack[k] = (stack[k]||0)+1; return h-22-Math.min(stack[k],5)*6.5; })
-    .attr("r", d => d.src === "wikidata" ? 1.8 : DET[d.id] ? 3.6 : 2.7).attr("fill", d => catColor(d.cat))
-    .on("mousemove", (ev,d) => showTip(ev, `<b>${esc(d.title)}</b><br><small>${fdate(d)}</small>`))
-    .on("mouseleave", hideTip)
-    .on("click", (ev,d) => { ev.stopPropagation(); if (tlJustScrubbed) return; selectEvent(d.id, true); });
+  // 점 대신 사건이 많은 시기를 막대로 (3px마다 사건 수)
+  tl.append("g").attr("class","tl-bars");
   tl.append("line").attr("class","tl-cur").attr("y1",2).attr("y2",h-18);
   tl.append("path").attr("class","tl-head").attr("d","M-5,0L5,0L0,6z");
   updateTimeline();
@@ -1953,11 +2124,38 @@ function updateTimeline(){
   const x = tx(nowT());
   tl.select(".tl-cur").attr("x1",x).attr("x2",x);
   tl.select(".tl-head").attr("transform",`translate(${x},0)`);
-  tl.selectAll(".tl-dot").style("opacity", d => state.cats.has(d.cat) && (state.wd || d.src !== "wikidata") ? 1 : .15);
+  drawTlBars();
+}
+const tlVisible = e => state.cats.has(e.cat) && (e.src !== "wikidata" || (HAS_WD && state.wd));
+let tlBarsKey = "";
+function drawTlBars(){
+  const w = tl.node().clientWidth, h = tl.node().clientHeight || 58, key = w + "|" + [...state.cats].join() + state.wd;
+  if (key === tlBarsKey) return; tlBarsKey = key;
+  const B = 3, cnt = new Map();
+  EV.forEach(e => { if (!tlVisible(e)) return; const k = Math.floor(tx(e.t) / B); cnt.set(k, (cnt.get(k) || 0) + 1); });
+  const mx = d3.max([...cnt.values()]) || 1, top = h - 22, hs = d3.scaleSqrt().domain([0, mx]).range([0, top - 6]);
+  tl.select(".tl-bars").selectAll("rect").data([...cnt.entries()]).join("rect").attr("class","tl-bar")
+    .attr("x", d => d[0] * B).attr("width", B - 1).attr("y", d => top - Math.max(2, hs(d[1]))).attr("height", d => Math.max(2, hs(d[1])));
+}
+// 연표 말풍선: 연도 · 사건 수 · 대표 사건 (누르면 그 사건이 열림)
+function tlInfo(clientX){
+  const r = tl.node().getBoundingClientRect(), x = clientX - r.left, y = tlYearAt(clientX);
+  const near = EV.filter(e => tlVisible(e) && Math.abs(tx(e.t) - x) <= 4);
+  const pick = near.filter(e => DET[e.id]).sort((a,b) => Math.abs(a.t - y) - Math.abs(b.t - y))[0] || near.sort((a,b) => Math.abs(a.t - y) - Math.abs(b.t - y))[0];
+  return {y, n: near.length, ev: pick};
+}
+function showTlBubble(clientX, hold){
+  const r = tl.node().getBoundingClientRect(), info = tlInfo(clientX);
+  tlBubble.html(`<b>${fy(info.y)}</b>${info.n ? `<span>사건 ${info.n}건</span>` : ""}${info.ev ? `<em>${esc(info.ev.title)}</em>` : ""}`)
+    .style("left", Math.max(110, Math.min(innerWidth - 110, clientX)) + "px").style("top", (r.top - 10) + "px")
+    .classed("on", true).classed("hold", !!(hold && info.ev));
+  tlBubble.node().dataset.id = info.ev ? info.ev.id : "";
+  clearTimeout(showTlBubble.t);
+  if (hold) showTlBubble.t = setTimeout(() => tlBubble.classed("on", false).classed("hold", false), 3200);
 }
 // 연표: 누른 채 좌우로 끌면 연도가 따라 바뀜 (마우스·손가락 공통). 살짝 누르기만 하면 그 자리로 이동하거나 점(사건)을 고름
 const tlYearAt = clientX => { const r = tl.node().getBoundingClientRect(); return Math.floor(tx.invert(Math.max(6, Math.min(r.width - 6, clientX - r.left)))); };
-const tlBubble = d3.select(document.body).append("div").attr("id","tlBubble").attr("aria-hidden","true");
+const tlBubble = d3.select(document.body).append("div").attr("id","tlBubble").attr("role","button");
 let tlScrub = null, tlRaf = 0, tlJustScrubbed = false;
 tl.node().addEventListener("pointerdown", ev => {
   if (ev.button > 0 || !tx) return;
@@ -1973,24 +2171,39 @@ tl.node().addEventListener("pointermove", ev => {
   }
   sc.y = tlYearAt(ev.clientX);
   const r = tl.node().getBoundingClientRect();
-  tlBubble.text(fy(sc.y)).style("left", Math.max(50, Math.min(innerWidth - 50, ev.clientX)) + "px").style("top", (r.top - 10) + "px").classed("on", true);
+  showTlBubble(ev.clientX, false);
   if (!tlRaf) tlRaf = requestAnimationFrame(() => { tlRaf = 0; if (tlScrub && tlScrub.y != null) setYear(tlScrub.y); });
 });
 const tlEnd = ev => {
   const sc = tlScrub; if (!sc || ev.pointerId !== sc.id) return;
-  tlScrub = null; tlBubble.classed("on", false);
-  if (sc.moved){ if (sc.y != null) setYear(sc.y); tlJustScrubbed = true; setTimeout(() => tlJustScrubbed = false, 60); }
+  tlScrub = null;
+  if (sc.moved){ if (sc.y != null) setYear(sc.y); showTlBubble(ev.clientX, true); tlJustScrubbed = true; setTimeout(() => tlJustScrubbed = false, 60); }
 };
 tl.node().addEventListener("pointerup", tlEnd);
 tl.node().addEventListener("pointercancel", tlEnd);
-tl.on("click", ev => { if (tlJustScrubbed) return; if (state.story) endStory(); setYear(tlYearAt(ev.clientX)); });
+tl.on("click", ev => { if (tlJustScrubbed) return; if (state.story) endStory(); setYear(tlYearAt(ev.clientX)); showTlBubble(ev.clientX, true); });
+// PC: 마우스를 올리면 말풍선만 보여 줌
+tl.on("mousemove", ev => { if (!tlScrub && !tlBubble.classed("hold") && ev.pointerType !== "touch") showTlBubble(ev.clientX, false); });
+tl.on("mouseleave", () => { if (!tlBubble.classed("hold")) tlBubble.classed("on", false); });
+tlBubble.on("click", () => { const id = tlBubble.node().dataset.id; tlBubble.classed("on", false).classed("hold", false); if (id) selectEvent(id, true); });
 const STEP = y => y < -500 ? 25 : y < 500 ? 10 : y < 1500 ? 5 : y < 1776 ? 2 : 1;
 
 // ───── 제어 ─────
+// 연도를 직접 옮기면(다이얼·재생·시대 버튼·연표·화살표 키) 앞서 고른 사건·인물·나라의 화살표와 표시를 지움
+let keepSelOnce = false;
+function clearSel(){
+  if (!(state.sel || state.selPerson || state.selPolity)) return;
+  state.sel = null; state.selPerson = null; state.selPolity = null;
+  d3.select("#ptag").style("display", "none");
+  if (typeof renderDetail === "function"){ renderDetail(); tab("list"); }
+}
 function setYear(y, month){
+  if (keepSelOnce) keepSelOnce = false; else if (!state.story) clearSel();
   if (y === 0) y = state.year < 0 ? 1 : -1;
   state.year = Math.max(Y0, Math.min(Y1, y));
-  if (month !== undefined){ state.month = month; d3.select("#month").property("value", month); }
+  // 사건을 골라 저절로 정해진 달은, 연도를 직접 옮기면 '모든 달'로 되돌림 (직접 고른 달은 그대로)
+  if (month === undefined && state.monthAuto){ month = 0; }
+  if (month !== undefined){ state.month = month; state.monthAuto = month > 0; d3.select("#month").property("value", month); }
   render();
 }
 function render(){ renderYear(); renderPolities(); renderEvents(); renderList(); updateTimeline(); }
@@ -2002,7 +2215,7 @@ function selectEvent(id, jump){
   const e = byId[id];
   // 이미 고른 사건을 다시 눌러도 선택이 풀리지 않게 (화살표 끝의 점을 눌러 화살표가 사라지던 문제)
   state.sel = id;
-  if (jump || Math.abs(e.y - state.year) > state.win) setYear(e.y, e.m || 0); else { renderEvents(); renderList(); }
+  if (jump || Math.abs(e.y - state.year) > state.win){ keepSelOnce = true; setYear(e.y, e.m || 0); } else { renderEvents(); renderList(); }
   renderDetail(); tab("det");
   if (state.view === "graph"){ state.path = null; drawGraph(); if (!state.fromGraph) centerGraphOn(id); }
   else focusLinks(e);
@@ -2014,11 +2227,15 @@ let v2HomeDone = false;
 function v2Home(){
   // 첫 화면: 세로 화면을 지도가 꽉 채우도록 확대하고 유라시아를 가운데에
   if (v2HomeDone || state.sel || state.story) return; v2HomeDone = true;
+  svg.call(zoom.transform, homeTransform());
+}
+function homeTransform(){
+  if (!V2()) return d3.zoomIdentity;
   const top = document.getElementById("top").getBoundingClientRect().bottom, bot = dialTop();
   const sph = path.bounds({type:"Sphere"}), sh = sph[1][1] - sph[0][1];
   const k = Math.max(1, Math.min(3.2, (bot - top) / sh * 1.15));
   const [cx, cy] = projection([48, 36]);
-  svg.call(zoom.transform, d3.zoomIdentity.translate(W()/2 - k*cx, (top + bot)/2 - k*cy).scale(k));
+  return d3.zoomIdentity.translate(W()/2 - k*cx, (top + bot)/2 - k*cy).scale(k);
 }
 function mapBox(){
   if (!isMobile()) return {x0:80, x1:W() - 480, y0:110, y1:H() - 160};
@@ -2058,16 +2275,38 @@ svg.on("click", ev => {
 const msel = d3.select("#month");
 msel.append("option").attr("value",0).text("모든 달");
 d3.range(1,13).forEach(m => msel.append("option").attr("value",m).text(m+"월"));
-msel.on("change", function(){ state.month = +this.value; render(); });
+msel.on("change", function(){ state.month = +this.value; state.monthAuto = false; render(); });
 d3.select("#win").on("change", function(){ state.win = +this.value; render(); });
 d3.select("#prev").on("click", () => setYear(state.year - STEP(state.year-1)));
 d3.select("#next").on("click", () => setYear(state.year + STEP(state.year)));
 function togglePlay(){
   if (state.playing){ clearInterval(state.playing); state.playing = null; d3.select("#playIcon").text("▶"); d3.select("#playText").text("재생"); if (typeof syncDialPlay === "function") syncDialPlay(); return; }
   if (state.story) endStory();
+  capSeen = new Set(); capUntil = 0;
   d3.select("#playIcon").text("❚❚"); d3.select("#playText").text("정지");
-  state.playing = setInterval(() => { if (state.year >= Y1){ togglePlay(); return; } setYear(state.year + STEP(state.year)); }, 700);
+  state.playing = setInterval(() => { if (state.year >= Y1){ togglePlay(); return; } const y0 = state.year; setYear(state.year + STEP(state.year)); playCaption(y0, state.year); }, 700);
 }
+// 재생 중 자막: 지나간 해의 대표 사건(자세한 이야기가 있는 것) 하나를 1~2초 띄우고 지도에서 그 자리를 깜빡임
+const playCap = d3.select(document.body).append("button").attr("id","playCap").attr("type","button");
+let capUntil = 0, capBand = null, capSeen = new Set();
+function playCaption(a, b){
+  if (Date.now() < capUntil) return;
+  const c = EV.filter(e => DET[e.id] && e.t > a && e.t <= b + .999 && state.cats.has(e.cat) && !capSeen.has(e.id) && isFinite(e.lat));
+  if (!c.length) return;
+  const band = e => Math.floor((e.lon + 180) / 60);
+  const e = c.find(x => band(x) !== capBand) || c[0];    // 지역을 번갈아
+  capBand = band(e); capSeen.add(e.id); capUntil = Date.now() + 1600;
+  const topEl = document.getElementById("top");
+  playCap.html(`<small>${fy(e.y)}${e.place ? ", " + esc(e.place) : ""}</small><b>${esc(e.title)}</b>`)
+    .style("top", ((topEl ? topEl.getBoundingClientRect().bottom : 0) + 10) + "px").classed("on", true);
+  playCap.node().dataset.id = e.id;
+  clearTimeout(playCaption.t); playCaption.t = setTimeout(() => playCap.classed("on", false), 1700);
+  const t = d3.zoomTransform(svg.node()), pt = projection([e.lon, e.lat]);
+  if (pt){ const [x, y] = t.apply(pt);
+    svg.append("circle").attr("class","cap-pulse").attr("cx", x).attr("cy", y).attr("r", 4).attr("opacity", 1)
+      .transition().duration(1400).ease(d3.easeCubicOut).attr("r", 30).attr("opacity", 0).remove(); }
+}
+playCap.on("click", () => { const id = playCap.node().dataset.id; playCap.classed("on", false); if (state.playing) togglePlay(); if (typeof syncDialPlay === "function") syncDialPlay(); if (id) selectEvent(id, true); });
 d3.select("#play").on("click", togglePlay);
 d3.select("#eras").selectAll("button").data(ERAS).join("button").text(d => d.name)
   .on("click", (ev,d) => { if (state.story) endStory(); state.win = d.win; d3.select("#win").property("value", d.win); setYear(d.go, 0); });
@@ -2154,7 +2393,8 @@ d3.select("#menuBtn").on("click", () => {
   d3.select("#menuBtn").attr("aria-expanded", on);
   setTimeout(layoutVars, 0);
 });
-document.getElementById("map").addEventListener("pointerdown", () => { if (document.body.classList.contains("menu-open")){ document.body.classList.remove("menu-open"); d3.select("#menuBtn").attr("aria-expanded", false); } }, {passive:true});
+document.getElementById("map").addEventListener("pointerdown", () => closeMenu(), {passive:true});
+document.getElementById("graph").addEventListener("pointerdown", () => closeMenu(), {passive:true});
 function placeV2Controls(){
   const mx = document.getElementById("mExtra"), ctrls = document.querySelector("#dock .ctrls");
   const month = document.getElementById("month"), win = document.getElementById("win");
@@ -2218,7 +2458,9 @@ let GN = [], GE = [], gx0, gx, gW = 0, gH = 0, laneY = {}, laneH = 0, gBuilt = f
 const LABEL_W = 118;
 function buildGraph(){
   const el = document.getElementById("graph");
-  gW = el.clientWidth; gH = el.clientHeight;
+  const sv = document.getElementById("gsvg");
+  gpanel.classed("min", !!state.gmin);   // 설명 칸 높이를 먼저 정해야 그래프 높이가 맞음
+  gW = sv.clientWidth || el.clientWidth; gH = sv.clientHeight || el.clientHeight;
   const fr = [0,.10,.24,.44,.6,.78,1];
   gx0 = d3.scaleLinear().domain([-3400,-500,500,1500,1776,1900,2026]).range(fr.map(f => LABEL_W + 10 + f * (gW - LABEL_W - 30)));
   gx = gx0;
@@ -2310,6 +2552,7 @@ function drawGraph(fast){
   renderGraphPanel(sel, up, dn);
 }
 function graphClick(id){
+  closeLinkCard(); hideTip();
   if (state.pathMode && state.sel && id !== state.sel){
     state.pathMode = false;
     state.path = findPath(state.sel, id) || findPath(id, state.sel) || [];
@@ -2334,7 +2577,7 @@ function findPath(a, b){
 }
 function renderGraphPanel(sel, up, dn){
   let h = `<div class="ghead"><h5>인과 관계 보기</h5><button id="gmin" aria-label="설명 접기·펴기">${state.gmin ? "+" : "−"}</button></div>
-    <div>가로는 시간, 세로는 지역입니다. 화살표는 <b>원인 → 결과</b> 방향으로 흐릅니다. 화살표에 마우스를 올리면 이어진 이유가 보입니다.</div>
+    <div>가로는 시간, 세로는 지역입니다. 화살표는 <b>원인 → 결과</b> 방향으로 흐릅니다. 화살표를 누르거나 가리키면 이어진 이유가 보입니다.</div>
     <div class="lg"><span class="u">원인 사슬</span><span class="d">결과 사슬</span><span class="p">두 사건 사이 경로</span></div>`;
   if (!sel){ h += `<div style="margin-top:8px;color:var(--ink-3)">사건 점을 누르면 그 사건을 불러온 원인과 그 사건이 불러온 결과가 함께 강조됩니다. 휠로 확대, 끌어서 이동합니다.</div>`; }
   else {
@@ -2349,13 +2592,19 @@ function renderGraphPanel(sel, up, dn){
     }
   }
   gpanel.html(h).classed("min", !!state.gmin);
-  gpanel.select("#gmin").on("click", () => { state.gmin = !state.gmin; drawGraph(); });
+  gpanel.select("#gmin").on("click", () => { state.gmin = !state.gmin; gBuilt = false; drawGraph(); });
   gpanel.selectAll("[data-gd]").on("click", function(){ state.depth = +this.dataset.gd; drawGraph(); renderEvents(); if (state.sel) renderDetail(); });
   gpanel.select("#pathBtn").on("click", () => { state.pathMode = !state.pathMode; state.path = null; drawGraph(); });
   gpanel.select("#toMap").on("click", () => setView("map"));
 }
 gsvg.on("click", () => { if (state.pathMode) return; state.path = null; });
+function closeMenu(){ if (document.body.classList.contains("menu-open")){ document.body.classList.remove("menu-open"); d3.select("#menuBtn").attr("aria-expanded", false); setTimeout(() => { layoutVars(); if (state.view === "graph"){ gBuilt = false; drawGraph(); } }, 0); } }
 function setView(v){
+  // 보기를 바꿀 때 앞 화면에서 열어 둔 창(인과 설명 카드, 경로, 메뉴, 나라 창, 말풍선)은 닫음
+  closeLinkCard(); closeMenu(); hideTip();
+  state.path = null; state.pathMode = false;
+  if (state.selPolity){ state.selPolity = null; d3.select("#ptag").style("display","none"); }
+  if (v === "graph" && isMobile() && (!state.sel || !isPortrait())) state.gmin = true;   // 휴대폰에서는 설명 상자를 접은 채로 시작
   state.view = v;
   document.body.classList.toggle("graph", v === "graph");
   d3.selectAll("#views button").classed("on", function(){ return this.dataset.v === v; });
@@ -2368,6 +2617,9 @@ function setView(v){
   } else { renderEvents(); }
 }
 d3.selectAll("#views button").on("click", function(){ setView(this.dataset.v); });
+// v2 메뉴: 보기·시대·테마를 고르면 메뉴를 닫음 (분류는 여러 개를 고를 수 있어 열어 둠)
+d3.selectAll("#eras button").on("click.menu", closeMenu);
+document.getElementById("tourMenu").addEventListener("click", ev => { if (ev.target.closest("button,[role=menuitem]")) setTimeout(closeMenu, 0); });
 
 // 인물 표시 켜고 끄기
 {
@@ -2592,7 +2844,12 @@ window.addEventListener("resize", layoutVars);
 d3.select("#mfBtn").on("click.layout", () => setTimeout(layoutVars, 0));
 layoutVars(); setTimeout(layoutVars, 300);
 
-window.addEventListener("resize", () => { fit(); renderTimeline(); if (state.view === "graph"){ gBuilt = false; drawGraph(); } });
+// 아이폰 사파리는 user-scalable=no를 무시하므로, 지도 밖에서 두 손가락으로 벌리는 확대를 직접 막음
+["gesturestart","gesturechange"].forEach(t => document.addEventListener(t, ev => ev.preventDefault(), {passive:false}));
+document.addEventListener("touchmove", ev => { if (ev.touches.length > 1 && !ev.target.closest("#svg")) ev.preventDefault(); }, {passive:false});
+// 설명 판이 열리고 닫히면 연표 너비가 바뀌므로 다시 그림
+if ("ResizeObserver" in window){ let lw = 0; new ResizeObserver(() => { const w = tl.node().clientWidth; if (w && Math.abs(w - lw) > 2){ lw = w; tlBarsKey = ""; renderTimeline(); } }).observe(tl.node()); }
+window.addEventListener("resize", () => { tlBarsKey = ""; fit(); renderTimeline(); if (state.view === "graph"){ gBuilt = false; drawGraph(); } });
 renderDetail();
 fit(); renderTimeline(); render();
 })();

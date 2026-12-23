@@ -64,6 +64,10 @@ imjin: {
 },
 
 fr_rev: {
+  doc: {img:"img/docs/rights_of_man_1789.jpg", w:1025, h:1300, title:"「인간과 시민의 권리선언」을 담은 그림", alt:"두 인물 아래 돌판 모양에 권리선언 조항을 적은 그림",
+    orig:"Les hommes naissent et demeurent libres et égaux en droits.", ko:"인간은 자유롭고 권리에서 평등하게 태어나 살아간다. (제1조)", koSrc:"앱에서 쉽게 풀어 쓴 글",
+    note:"선언문 원본이 아니라, 화가 르 바르비에가 1789년 무렵 선언의 조항을 옮겨 그린 그림이다.",
+    credit:"장자크프랑수아 르 바르비에, 파리 카르나발레 박물관 소장 · CC0", url:"https://commons.wikimedia.org/wiki/File:Declaration_of_the_Rights_of_Man_and_of_the_Citizen_in_1789.jpg"},
   background: "18세기 프랑스는 성직자(제1신분)와 귀족(제2신분)이 세금을 거의 내지 않는 반면, 인구의 대부분인 평민(제3신분)이 무거운 세금을 지는 '구체제(앙시앵 레짐)' 사회였다. 루이 14세 이후 계속된 전쟁과 미국 독립전쟁 지원으로 국가 재정은 파산 직전이었고, 1788년 흉작으로 빵값이 폭등했다. 한편 계몽사상이 퍼지면서 '주권은 국민에게 있다'는 생각이 상공업으로 성장한 시민 계층에 널리 받아들여졌다.",
   steps: [
     {y:1789,m:5,d:"5월 5일",title:"삼부회 소집",lat:48.805,lon:2.12,zoom:7,
@@ -161,6 +165,11 @@ march1: {
     {who:"오늘날 한국", text:"3·1 운동으로 부르며, 왕정이 아닌 민주공화국을 지향했다는 점에서 '3·1 혁명'으로 불러야 한다는 주장도 있다."}
   ],
   quote: {text:"오등(吾等)은 자(玆)에 아(我) 조선의 독립국임과 조선인의 자주민임을 선언하노라.", source:"「기미독립선언서」 첫 문장, 1919년 3월 1일"},
+  doc: {img:"img/docs/samil_seoneonseo.jpg", w:1400, h:626, title:"기미독립선언서 인쇄본", alt:"세로쓰기 한자와 한글로 인쇄된 기미독립선언서 한 장",
+    orig:"오등(吾等)은 자(玆)에 아(我) 조선의 독립국임과 조선인의 자주민임을 선언하노라.",
+    ko:"우리는 이에 우리 조선이 독립한 나라이고, 조선 사람이 스스로 주인인 민족임을 선언한다.",
+    koSrc:"앱에서 쉽게 풀어 쓴 글",
+    credit:"민족대표 33인, 1919년 · 퍼블릭 도메인 · 위키미디어 공용", url:"https://commons.wikimedia.org/wiki/File:The_Proclamation_of_Korean_Independence.jpg"},
   links: [
     {title:"한국어 위키백과: 3·1 운동", url:"https://ko.wikipedia.org/wiki/3·1_운동"},
     {title:"한국민족문화대백과사전에서 검색", url:"https://encykorea.aks.ac.kr/"}

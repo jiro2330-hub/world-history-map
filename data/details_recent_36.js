@@ -2,6 +2,9 @@
 Object.assign(window.DETAILS, {
 
 us_indep: {
+  doc: {img:"img/docs/us_declaration_1776.jpg", w:1151, h:1400, title:"미국 독립선언서 (서명 원본)", alt:"양피지에 손으로 쓴 미국 독립선언서. 아래쪽에 대표들의 서명이 있음",
+    orig:"We hold these truths to be self-evident, that all men are created equal", ko:"우리는 모든 사람이 평등하게 창조되었다는 것을 스스로 분명한 진리로 여긴다.", koSrc:"앱에서 쉽게 풀어 쓴 글",
+    credit:"미국 국립문서기록관리청(National Archives) 소장 · 퍼블릭 도메인", url:"https://commons.wikimedia.org/wiki/File:Engrossed_Declaration_of_Independence,_front.jpg"},
   background:"7년 전쟁에서 이긴 영국은 막대한 빚을 갚으려 북아메리카 13개 식민지에 인지세·차 세금 등을 매겼다. 영국 의회에 대표를 보내지 못하는 식민지 사람들은 '대표 없이 과세 없다'며 반발했다. 1773년 보스턴 시민들이 영국 동인도 회사의 차를 바다에 던지자 영국은 보스턴 항구를 닫으며 강경하게 맞섰다.",
   steps:[
     {y:1773,m:12,d:"1773년 12월 16일",title:"보스턴 차 사건",lat:42.353,lon:-71.051,zoom:8,

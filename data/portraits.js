@@ -1,0 +1,18 @@
+// 인물 그림. 소장 박물관이 자유 이용(CC0)으로 공개한 그림·판화·조각만 넣는다. 이용 조건 기록: docs/저작권대장.md
+// 인물 사진(실제 사람을 찍은 사진)은 넣지 않는다. 없는 인물은 글만 나온다.
+window.PORTRAITS = {
+  p_buddha: {"img": "img/people/buddha.jpg", "cap": "15세기에 만든 앉은 부처 조각. 실제 얼굴을 본뜬 것은 아니다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Seated_Buddha_MET_DP-15581-052.jpg"},
+  p_socrates: {"img": "img/people/socrates.jpg", "cap": "「소크라테스의 죽음」. 자크루이 다비드가 1787년에 그렸다. 생전 모습을 보고 그린 것이 아니라 후대에 상상한 모습이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:The_Death_of_Socrates_MET_DP-13139-001.jpg"},
+  p_alexander: {"img": "img/people/alexander.jpg", "cap": "1541년 무렵 프랑스 리모주에서 만든 칠보 원판. 코끼리를 탄 알렉산드로스를 중세풍으로 상상했다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Alexander_the_Great_MET_DT6989.jpg"},
+  p_caesar: {"img": "img/people/caesar.jpg", "cap": "요한 하인리히 립스의 판화(1768~1817년). 루벤스의 그림을 옮긴 것이다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Portret_van_Julius_Caesar,_RP-P-1907-5358.jpg"},
+  p_augustus: {"img": "img/people/augustus.jpg", "cap": "서기 14~37년 무렵에 만든 아우구스투스의 대리석 두상.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Marble_portrait_of_the_emperor_Augustus_MET_DP331249.jpg"},
+  p_augustine: {"img": "img/people/augustine.jpg", "cap": "17세기 전반의 판화. 생전 모습을 보고 그린 것이 아니라 후대에 상상한 모습이다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Portret_van_H._Augustinus_Heiligen_(serietitel),_RP-P-1926-699_(cropped).jpg"},
+  p_charlemagne: {"img": "img/people/charlemagne.jpg", "cap": "1662년의 판화. 생전 모습을 보고 그린 것이 아니라 후대에 상상한 모습이다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Portret_van_Karel_de_Grote,_RP-P-1938-706.jpg"},
+  p_dante: {"img": "img/people/dante.jpg", "cap": "1595년 무렵의 판화. 스트라다누스의 그림을 바탕으로 했다. 단테가 죽고 270여 년 뒤의 작품이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Dante_Alighieri_MET_DP862851.jpg"},
+  p_joan: {"img": "img/people/joan.jpg", "cap": "1769년의 판화. 생전 모습을 보고 그린 것이 아니라 후대에 상상한 모습이다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Portret_van_Jeanne_d%27Arc,_RP-P-OB-69.618.jpg"},
+  p_gutenberg: {"img": "img/people/gutenberg.jpg", "cap": "19세기에 만든 판화. 생전 모습을 보고 그린 것이 아니라 후대에 상상한 모습이다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Portret_van_Johannes_Gutenberg,_RP-P-1914-4009.jpg"},
+  p_columbus: {"img": "img/people/columbus.jpg", "cap": "세바스티아노 델 피옴보가 1519년 이전에 그린 초상. 콜럼버스라고 전해지지만 확실하지 않다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Man,_Said_to_be_Christopher_Columbus.jpg"},
+  p_hideyoshi: {"img": "img/people/hideyoshi.jpg", "cap": "쓰키오카 요시토시의 목판화(1888년). 시즈가타케 전투의 히데요시를 상상해 그렸다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Hideyoshi_en_de_maan_te_Shizugatake_Shizugatake_tsuki_(titel_op_object)_Honderd_aspecten_van_de_maan_(serietitel)_Tsuki_hyakushi_(serietitel_op_object),_RP-P-1989-218.jpg"},
+  p_galileo: {"img": "img/people/galileo.jpg", "cap": "요세프 뮐더르의 판화(17~18세기). 앞에 망원경과 컴퍼스가 놓여 있다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Portret_van_Galileo_Galilei,_RP-P-1909-4538.jpg"},
+  p_lincoln: {"img": "img/people/lincoln.jpg", "cap": "조지 피터 알렉산더 힐리가 1860년에 그린 초상.", "credit": "워싱턴 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:George_Peter_Alexander_Healy,_Abraham_Lincoln,_1860,_NGA_166453.jpg"}
+};

@@ -94,6 +94,9 @@ mongol_goryeo: {
 },
 
 magna_carta: {
+  doc: {img:"img/docs/magna_carta_1215.jpg", w:1400, h:885, title:"마그나 카르타 1215년본", alt:"양피지에 라틴어로 빽빽하게 쓴 1215년 마그나 카르타",
+    orig:"Nulli vendemus, nulli negabimus, aut differemus, rectum aut justiciam.", ko:"우리는 권리와 정의를 누구에게도 팔지 않고, 거부하지 않으며, 미루지 않겠다. (제40조)", koSrc:"앱에서 쉽게 풀어 쓴 글",
+    credit:"영국 국립도서관 소장(Cotton MS Augustus II 106) · CC0", url:"https://commons.wikimedia.org/wiki/File:Magna_Carta_(1215)_-_BL_Cotton_MS_Augustus_II_106.jpg"},
   background:"잉글랜드의 존 왕은 프랑스에 있던 노르망디 땅을 잃고, 이를 되찾으려고 귀족들에게 무거운 세금을 매겼다. 캔터베리 대주교 임명을 두고 교황 인노켄티우스 3세와 다투다 파문까지 당했다. 1214년 프랑스 원정마저 실패하자 귀족들의 불만이 폭발했다.",
   steps:[
     {y:1204,m:6,d:"1204년",title:"노르망디를 잃다",lat:49.44,lon:1.1,zoom:6,
