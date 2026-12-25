@@ -171,7 +171,7 @@ mongol_japan: {
 },
 
 yuan: {
-  doc: {"kind": "유물", "img": "img/docs/zhao_groom_horse.jpg", "w": 1100, "h": 586, "title": "원나라의 말과 마부", "alt": "흰 말의 고삐를 쥔 마부를 그린 두루마리 그림", "note": "몽골이 중국을 다스리던 1296년에 한족 학자 조맹부가 그렸다. 재주 있는 사람을 알아보고 써 달라는 뜻을 말 그림에 담은 것으로 풀이한다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E5%85%83_%E8%B6%99%E5%AD%9F%E9%A0%AB_%E8%B6%99%E9%9B%8D_%E8%B6%99%E9%BA%9F_%E5%90%B3%E8%88%88%E8%B6%99%E6%B0%8F%E4%B8%89%E4%B8%96%E4%BA%BA%E9%A6%AC%E5%9C%96_%E5%8D%B7-Grooms_and_Horses_MET_DP213981_CRD.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/zhao_groom_horse.jpg", "w": 1100, "h": 586, "title": "원나라의 말과 마부", "alt": "흰 말의 고삐를 쥔 마부를 그린 두루마리 그림", "note": "몽골이 중국을 다스리던 1296년에 한족 학자 조맹부가 그렸다. 재주 있는 사람을 알아보고 써 달라는 뜻을 말 그림에 담은 것으로 풀이한다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:%E5%85%83_%E8%B6%99%E5%AD%9F%E9%A0%AB_%E8%B6%99%E9%9B%8D_%E8%B6%99%E9%BA%9F_%E5%90%B3%E8%88%88%E8%B6%99%E6%B0%8F%E4%B8%89%E4%B8%96%E4%BA%BA%E9%A6%AC%E5%9C%96_%E5%8D%B7-Grooms_and_Horses_MET_DP213981_CRD.jpg"},
   background:"칭기즈 칸의 손자 쿠빌라이는 형 뭉케 칸과 함께 남송을 공격하던 중 뭉케가 죽자 동생 아릭 부케와 칸 자리를 놓고 싸웠다. 이 싸움에서 이긴 쿠빌라이는 몽골 초원보다 중국 땅에 뿌리를 두기로 하고, 한족 학자들의 조언을 받아 중국식 왕조를 세웠다.",
   steps:[
     {y:1260,m:5,d:"1260년",title:"상도에서 칸이 되다",lat:42.36,lon:116.18,zoom:7,

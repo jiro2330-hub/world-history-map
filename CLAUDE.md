@@ -36,6 +36,7 @@
 - 카테고리: 혁명, 외교, 정치, 전쟁, 경제·기술, 한국사, 재해.
 - 본문에 한자·일본 문자(CJK)를 넣지 않는다. 예전 사건에는 `연(燕)` 같은 한자가 남아 있으니, 검증하거나 새로 넣은 사건의 글에서는 한자를 풀어 쓴다.
 - 한국사 링크는 한국민족문화대백과(encykorea.aks.ac.kr), 조선왕조실록사전(dh.aks.ac.kr), 국가기록원 우선.
+- **2026-12-25부터 국경은 `data/borders_e0~e4.js`만 쓴다.** 아래 fix2·fill·fix_e2는 이 파일 안에 이미 합쳐졌고 앱이 더는 읽지 않는다. 새 보정은 borders_e 파일을 직접 고치는 도구로 한다(본보기 `tools/map/fix_taiwan.js`, 만든 과정 `tools/map2/README.md`). 섬 주인은 `data/isles.js`(넓은 지도)와 `data/detail/*.js`(확대)에 함께 있으니 둘 다 고친다.
 - 국경 보정: `data/borders_fix2.js`는 `scan/gen_fix2.py`로 생성한다. 형식은 `window.BORDERS_FIX2[era] = {add, raise, rename, retime, remove}`.
   - 순서: `python tools/map/build.py`(국경·육지 캐시) → `node tools/map/make_ev.js`(사건·상세 위치 목록) → 점검 `python tools/map/scan.py`, `tl2.py`, `ovl2.py` → 보정을 `scan/gen_fix2.py`에 더하고 `python scan/gen_fix2.py`.
   - gen_fix2.py를 고치지 않고 다시 돌리면 borders_fix2.js가 한 글자도 바뀌지 않아야 한다(2026-12-19 확인).

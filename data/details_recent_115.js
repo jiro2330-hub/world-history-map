@@ -99,7 +99,7 @@ karakhanid960: {
 },
 
 khwarazm1194: {
-  doc: {"kind": "유물", "img": "img/docs/iran_luster_bowl.jpg", "w": 990, "h": 1200, "title": "윤이 나는 무늬를 그린 이란의 그릇", "alt": "옆면에 금빛 글자와 넝쿨무늬를 두른 그릇", "note": "12세기 말~13세기 초 이란에서 만든 그릇. 안쪽에는 정원에서 악기를 타는 두 여인이 그려져 있다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Bowl_with_Musicians_in_a_Garden_MET_DP212417.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/iran_luster_bowl.jpg", "w": 990, "h": 1200, "title": "윤이 나는 무늬를 그린 이란의 그릇", "alt": "옆면에 금빛 글자와 넝쿨무늬를 두른 그릇", "note": "12세기 말~13세기 초 이란에서 만든 그릇. 안쪽에는 정원에서 악기를 타는 두 여인이 그려져 있다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Bowl_with_Musicians_in_a_Garden_MET_DP212417.jpg"},
   background:"호라즘은 아무다리야강 하류의 비옥한 삼각주로 고대부터 독자적인 문명이 자란 곳이다. 11세기 말 셀주크 술탄이 튀르크 노예 출신 장군 아누시테긴을 총독으로 보냈고, 그의 후손들이 '호라즘 샤'라는 칭호를 대대로 이어받았다.",
   steps:[
     {y:1141,m:9,d:"1141년 9월",title:"카트완 전투",lat:39.9,lon:66.9,zoom:7,

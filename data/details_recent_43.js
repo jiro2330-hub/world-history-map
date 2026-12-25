@@ -96,7 +96,7 @@ mongol_goryeo: {
 magna_carta: {
   doc: {img:"img/docs/magna_carta_1215.jpg", w:1400, h:885, title:"마그나 카르타 1215년본", alt:"양피지에 라틴어로 빽빽하게 쓴 1215년 마그나 카르타",
     orig:"Nulli vendemus, nulli negabimus, aut differemus, rectum aut justiciam.", ko:"우리는 권리와 정의를 누구에게도 팔지 않고, 거부하지 않으며, 미루지 않겠다. (제40조)", koSrc:"앱에서 쉽게 풀어 쓴 글",
-    credit:"영국 국립도서관 소장(Cotton MS Augustus II 106) · CC0", url:"https://commons.wikimedia.org/wiki/File:Magna_Carta_(1215)_-_BL_Cotton_MS_Augustus_II_106.jpg"},
+    credit:"영국 국립도서관 소장(Cotton MS Augustus II 106)", url:"https://commons.wikimedia.org/wiki/File:Magna_Carta_(1215)_-_BL_Cotton_MS_Augustus_II_106.jpg"},
   background:"잉글랜드의 존 왕은 프랑스에 있던 노르망디 땅을 잃고, 이를 되찾으려고 귀족들에게 무거운 세금을 매겼다. 캔터베리 대주교 임명을 두고 교황 인노켄티우스 3세와 다투다 파문까지 당했다. 1214년 프랑스 원정마저 실패하자 귀족들의 불만이 폭발했다.",
   steps:[
     {y:1204,m:6,d:"1204년",title:"노르망디를 잃다",lat:49.44,lon:1.1,zoom:6,
@@ -229,7 +229,7 @@ lalibela: {
 },
 
 kamakura: {
-  doc: {"kind": "유물", "img": "img/docs/hogen_heiji.jpg", "w": 1100, "h": 507, "title": "호겐의 난과 헤이지의 난 병풍", "alt": "금빛 구름 사이로 교토 곳곳의 싸움을 그린 병풍", "note": "무사들이 권력을 쥐는 계기가 된 두 싸움(1156년과 1159~1160년)을 17세기에 그렸다. 가마쿠라 막부는 이 싸움들을 거쳐 세워졌다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E4%BF%9D%E5%85%83%E5%B9%B3%E6%B2%BB%E5%90%88%E6%88%A6%E5%9B%B3%E5%B1%8F%E9%A2%A8-The_Rebellions_of_the_H%C5%8Dgen_and_Heiji_Eras_MET_DT227.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/hogen_heiji.jpg", "w": 1100, "h": 507, "title": "호겐의 난과 헤이지의 난 병풍", "alt": "금빛 구름 사이로 교토 곳곳의 싸움을 그린 병풍", "note": "무사들이 권력을 쥐는 계기가 된 두 싸움(1156년과 1159~1160년)을 17세기에 그렸다. 가마쿠라 막부는 이 싸움들을 거쳐 세워졌다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:%E4%BF%9D%E5%85%83%E5%B9%B3%E6%B2%BB%E5%90%88%E6%88%A6%E5%9B%B3%E5%B1%8F%E9%A2%A8-The_Rebellions_of_the_H%C5%8Dgen_and_Heiji_Eras_MET_DT227.jpg"},
   background:"헤이안 시대 말, 지방에서 힘을 키운 무사 가문인 다이라(헤이시) 씨와 미나모토(겐지) 씨가 조정을 두고 다투었다. 1160년 싸움에서 진 미나모토 요시토모의 아들 요리토모는 열세 살에 이즈로 귀양 갔다. 다이라노 기요모리는 딸을 천황의 비로 들이며 권력을 독차지했다.",
   steps:[
     {y:1160,m:3,d:"1160년",title:"이즈로 귀양",lat:35.03,lon:138.94,zoom:8,
@@ -320,7 +320,7 @@ saladin: {
 },
 
 jin_jurchen: {
-  doc: {"kind": "유물", "img": "img/docs/mission_to_jin.jpg", "w": 1100, "h": 369, "title": "금나라에 간 사신", "alt": "소나무가 있는 산길을 그린 옅은 빛깔의 두루마리 그림", "note": "송나라 사신이 금나라 관리들을 만나는 장면으로 짐작하는 그림. 북송이 무너지고 30년쯤 지난 1150년대 후반에 금나라에서 그렸다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E9%87%91_%E5%82%B3%E6%A5%8A%E9%82%A6%E5%9F%BA_%E8%81%98%E9%87%91%E5%9C%96_%E5%B7%BB-A_Diplomatic_Mission_to_the_Jin_MET_DP165265_CRD.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/mission_to_jin.jpg", "w": 1100, "h": 369, "title": "금나라에 간 사신", "alt": "소나무가 있는 산길을 그린 옅은 빛깔의 두루마리 그림", "note": "송나라 사신이 금나라 관리들을 만나는 장면으로 짐작하는 그림. 북송이 무너지고 30년쯤 지난 1150년대 후반에 금나라에서 그렸다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:%E9%87%91_%E5%82%B3%E6%A5%8A%E9%82%A6%E5%9F%BA_%E8%81%98%E9%87%91%E5%9C%96_%E5%B7%BB-A_Diplomatic_Mission_to_the_Jin_MET_DP165265_CRD.jpg"},
   background:"북송은 경제와 문화가 크게 발달했지만 북쪽의 거란(요)에 해마다 비단과 은을 바치며 평화를 샀다. 12세기 초 만주의 여진족이 완안아골타 아래 하나로 뭉쳐 요에 맞서자, 송은 여진과 손잡고 잃어버린 연운 16주를 되찾으려 했다. 이 동맹이 오히려 화를 불렀다.",
   steps:[
     {y:1115,m:1,d:"1115년",title:"금 건국",lat:45.5,lon:126.95,zoom:6,

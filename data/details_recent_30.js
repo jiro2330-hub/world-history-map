@@ -113,7 +113,7 @@ hanseong_sunbo: {
 },
 
 imo: {
-  doc: {"kind": "유물", "img": "img/docs/kiyochika_1882.jpg", "w": 761, "h": 1200, "title": "일본에서 나온 임오군란 판화", "alt": "칼을 든 양복 차림의 일본인 세 사람을 그린 판화", "note": "난이 일어난 다음 달인 1882년 8월에 도쿄의 고바야시 기요치카가 만들었다. 가운데가 일본 공사 하나부사다. 일본 쪽의 눈으로 그렸고, 전쟁이 아니었는데도 제목이 “조선 대전쟁”이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E6%9C%9D%E9%AE%AE%E5%A4%A7%E6%88%A6%E4%BA%89%E4%B9%8B%E5%9B%B3-Illustration_of_the_Great_Korean_War_(Ch%C5%8Dsen_dai_sens%C5%8D_no_zu)_MET_DP143110.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/kiyochika_1882.jpg", "w": 761, "h": 1200, "title": "일본에서 나온 임오군란 판화", "alt": "칼을 든 양복 차림의 일본인 세 사람을 그린 판화", "note": "난이 일어난 다음 달인 1882년 8월에 도쿄의 고바야시 기요치카가 만들었다. 가운데가 일본 공사 하나부사다. 일본 쪽의 눈으로 그렸고, 전쟁이 아니었는데도 제목이 “조선 대전쟁”이다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:%E6%9C%9D%E9%AE%AE%E5%A4%A7%E6%88%A6%E4%BA%89%E4%B9%8B%E5%9B%B3-Illustration_of_the_Great_Korean_War_(Ch%C5%8Dsen_dai_sens%C5%8D_no_zu)_MET_DP143110.jpg"},
   background:"1881년 정부는 일본인 교관이 훈련하는 신식 군대 별기군을 만들고 좋은 대우를 해 주었다. 반면 구식 군대 군인들은 봉급으로 받는 쌀을 13개월이나 받지 못했다. 개항 뒤 쌀이 일본으로 빠져나가 쌀값이 오르면서 서울 하층민의 삶도 어려웠다.",
   steps:[
     {y:1882,m:7,d:"1882년 7월 19일",title:"모래 섞인 쌀",lat:37.565,lon:126.978,zoom:8,

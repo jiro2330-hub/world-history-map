@@ -93,7 +93,7 @@ chunqiu: {
 },
 
 olympia: {
-  doc: {"kind": "유물", "img": "img/docs/panathenaic_amphora.jpg", "w": 960, "h": 1200, "title": "달리기 선수를 그린 항아리", "alt": "검은 선수 다섯이 달리는 그림이 있는 항아리", "note": "기원전 530년 무렵 아테네의 항아리. 올림픽이 아니라 아테네의 판아테나이아 제전에서 우승자에게 준 상품이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Terracotta_Panathenaic_prize_amphora_MET_DT5493.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/panathenaic_amphora.jpg", "w": 960, "h": 1200, "title": "달리기 선수를 그린 항아리", "alt": "검은 선수 다섯이 달리는 그림이 있는 항아리", "note": "기원전 530년 무렵 아테네의 항아리. 올림픽이 아니라 아테네의 판아테나이아 제전에서 우승자에게 준 상품이다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Terracotta_Panathenaic_prize_amphora_MET_DT5493.jpg"},
   background:"미케네 문명이 무너진 뒤 그리스는 수백 년 동안 문자도 잊은 '암흑시대'를 보냈다. 기원전 8세기에 접어들며 인구가 다시 늘고, 페니키아 문자를 바탕으로 그리스 알파벳이 생겼다. 흩어진 마을들이 모여 시민 공동체인 폴리스(도시국가)를 이루었다.",
   steps:[
     {y:-1000,m:1,d:"기원전 10세기 이후",title:"제우스의 성소",lat:37.64,lon:21.63,zoom:10,
@@ -139,7 +139,7 @@ olympia: {
 },
 
 zhou: {
-  doc: {"kind": "유물", "img": "img/docs/zhou_inscription.jpg", "w": 900, "h": 1200, "title": "주나라 청동 술그릇의 글자", "alt": "푸른 녹이 슨 청동 바닥에 새겨진 옛 한자", "note": "기원전 10~9세기에 만든 청동 술그릇에 새긴 글자다. 주나라가 선 때보다 100년쯤 뒤의 것이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%91%A8_%E9%9D%92%E9%8A%85%E6%8F%90%E6%A2%81%E5%8D%A3-Wine_Vessel_(You)_MET_DP219280.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/zhou_inscription.jpg", "w": 900, "h": 1200, "title": "주나라 청동 술그릇의 글자", "alt": "푸른 녹이 슨 청동 바닥에 새겨진 옛 한자", "note": "기원전 10~9세기에 만든 청동 술그릇에 새긴 글자다. 주나라가 선 때보다 100년쯤 뒤의 것이다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%91%A8_%E9%9D%92%E9%8A%85%E6%8F%90%E6%A2%81%E5%8D%A3-Wine_Vessel_(You)_MET_DP219280.jpg"},
   background:"황하 중류를 다스리던 상나라는 갑골로 점을 치고 화려한 청동기를 만든 강국이었다. 서쪽 위수 유역의 주나라는 상의 제후로 '서쪽의 우두머리' 칭호를 받았지만, 점점 힘을 키웠다. 상의 마지막 왕 제신(주왕)은 동쪽 원정에 힘을 쏟는 사이 서쪽을 소홀히 했다.",
   steps:[
     {y:-1056,m:1,d:"기원전 11세기 중엽",title:"문왕",lat:34.4,lon:107.9,zoom:7,
@@ -226,7 +226,7 @@ alphabet: {
 },
 
 bronze_collapse: {
-  doc: {"kind": "유물", "img": "img/docs/minoan_stirrup_jar.jpg", "w": 1100, "h": 1100, "title": "크레타의 손잡이 항아리", "alt": "띠와 빗금 무늬를 두른 작은 흙 항아리", "note": "기원전 1300~1200년, 청동기 시대가 무너지기 직전에 크레타에서 만든 항아리.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Terracotta_stirrup_jar_MET_DP112875.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/minoan_stirrup_jar.jpg", "w": 1100, "h": 1100, "title": "크레타의 손잡이 항아리", "alt": "띠와 빗금 무늬를 두른 작은 흙 항아리", "note": "기원전 1300~1200년, 청동기 시대가 무너지기 직전에 크레타에서 만든 항아리.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Terracotta_stirrup_jar_MET_DP112875.jpg"},
   background:"기원전 15~13세기 동지중해와 서아시아에는 이집트 신왕국, 아나톨리아의 히타이트, 그리스의 미케네, 바빌로니아, 아시리아 같은 나라들이 서로 편지와 선물, 공주를 주고받으며 얽혀 있었다. 키프로스의 구리와 아프가니스탄의 주석을 섞어 만드는 청동은 이 국제 교역망 없이는 만들 수 없었다.",
   steps:[
     {y:-1300,m:1,d:"기원전 1300년 무렵",title:"울루부룬 난파선",lat:36.13,lon:29.68,zoom:7,
@@ -270,7 +270,7 @@ bronze_collapse: {
 },
 
 olmec: {
-  doc: {"kind": "유물", "img": "img/docs/olmec_seated.jpg", "w": 959, "h": 1200, "title": "아기를 안고 앉은 올멕 인물상", "alt": "의자에 앉아 무릎에 아기를 안은 푸른빛 돌 조각", "note": "기원전 1000~400년에 만든 높이 11센티미터의 작은 돌 조각.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Seated_Bench_Figure_MET_DT9963.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/olmec_seated.jpg", "w": 959, "h": 1200, "title": "아기를 안고 앉은 올멕 인물상", "alt": "의자에 앉아 무릎에 아기를 안은 푸른빛 돌 조각", "note": "기원전 1000~400년에 만든 높이 11센티미터의 작은 돌 조각.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Seated_Bench_Figure_MET_DT9963.jpg"},
   background:"멕시코만 남쪽 해안의 베라크루스·타바스코 지방은 강과 늪이 많은 열대 저지대다. 기원전 2천년기에 이곳 사람들은 옥수수를 기르고 고무나무 수액으로 공을 만들었다. 이들이 스스로를 무엇이라 불렀는지는 모른다. '올멕'은 뒤에 아스테카인이 붙인 이름으로 '고무의 사람들'이라는 뜻이다.",
   steps:[
     {y:-1600,m:1,d:"기원전 17세기 무렵",title:"엘마나티의 고무공",lat:17.83,lon:-94.6,zoom:9,
@@ -312,7 +312,7 @@ olmec: {
 },
 
 kadesh: {
-  doc: {"kind": "유물", "img": "img/docs/hittite_bull.jpg", "w": 1100, "h": 1100, "title": "히타이트의 황소 모양 은그릇", "alt": "무릎 꿇은 황소의 앞모습을 한 은잔", "note": "카데시에서 이집트와 맞선 히타이트의 은으로 만든 잔. 기원전 14~13세기의 것이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Vessel_terminating_in_the_forepart_of_a_bull_MET_DT6177.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/hittite_bull.jpg", "w": 1100, "h": 1100, "title": "히타이트의 황소 모양 은그릇", "alt": "무릎 꿇은 황소의 앞모습을 한 은잔", "note": "카데시에서 이집트와 맞선 히타이트의 은으로 만든 잔. 기원전 14~13세기의 것이다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Vessel_terminating_in_the_forepart_of_a_bull_MET_DT6177.jpg"},
   background:"기원전 14~13세기 이집트 신왕국과 아나톨리아의 히타이트 제국은 시리아·레반트의 작은 나라들을 두고 경쟁했다. 오론테스강 가의 요새 도시 카데시는 두 세력의 경계에 있었다. 람세스 2세의 아버지 세티 1세가 카데시를 잠시 차지했지만 곧 히타이트 편으로 돌아갔다.",
   steps:[
     {y:-1279,m:1,d:"기원전 1279년",title:"람세스 2세 즉위",lat:30.8,lon:31.83,zoom:6,

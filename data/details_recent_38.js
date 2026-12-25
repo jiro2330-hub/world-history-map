@@ -37,7 +37,7 @@ tokugawa: {
 },
 
 voc: {
-  doc: {"kind": "유물", "img": "img/docs/batavia_roadstead.jpg", "w": 1062, "h": 797, "title": "바타비아 앞바다의 네덜란드 배들", "alt": "돛을 단 큰 배들이 항구 앞에 떠 있는 판화", "note": "동인도회사가 아시아의 근거지로 삼은 바타비아(지금의 자카르타). 1705년 암스테르담에서 나온 책에 실린 그림이다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Gezicht_op_Batavia,_RP-P-2018-3197.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/batavia_roadstead.jpg", "w": 1062, "h": 797, "title": "바타비아 앞바다의 네덜란드 배들", "alt": "돛을 단 큰 배들이 항구 앞에 떠 있는 판화", "note": "동인도회사가 아시아의 근거지로 삼은 바타비아(지금의 자카르타). 1705년 암스테르담에서 나온 책에 실린 그림이다.", "credit": "암스테르담 국립미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Gezicht_op_Batavia,_RP-P-2018-3197.jpg"},
   background:"16세기 말 네덜란드는 스페인과 독립 전쟁을 벌이는 중이었다. 스페인과 손잡은 포르투갈이 리스본의 향신료 시장을 막자, 네덜란드 상인들은 직접 아시아로 배를 보냈다. 여러 회사가 경쟁하다 서로 손해를 보자, 정부가 이들을 하나로 묶었다.",
   steps:[
     {y:1602,m:3,d:"1602년 3월 20일",title:"연합 동인도회사",lat:52.37,lon:4.9,zoom:7,
@@ -109,7 +109,7 @@ tondibi: {
 },
 
 armada: {
-  doc: {"kind": "유물", "img": "img/docs/armada_print.jpg", "w": 1100, "h": 929, "title": "무적함대와의 해전", "alt": "칼레와 도버 사이 바다에 군함이 가득한 판화", "note": "아래쪽이 플랑드르, 위쪽이 영국이다. 1613~1615년에 호헨베르흐의 판화를 본떠 만들었다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Zeeslag_met_de_Spaanse_Armada,_1588,_RP-P-OB-80.074.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/armada_print.jpg", "w": 1100, "h": 929, "title": "무적함대와의 해전", "alt": "칼레와 도버 사이 바다에 군함이 가득한 판화", "note": "아래쪽이 플랑드르, 위쪽이 영국이다. 1613~1615년에 호헨베르흐의 판화를 본떠 만들었다.", "credit": "암스테르담 국립미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Zeeslag_met_de_Spaanse_Armada,_1588,_RP-P-OB-80.074.jpg"},
   background:"16세기 후반 스페인은 아메리카의 은으로 유럽 최강국이었다. 가톨릭 수호자를 자처한 펠리페 2세에게 개신교 국가 영국은 눈엣가시였다. 영국은 스페인에 맞선 네덜란드 반란군을 돕고, 드레이크 같은 사략선 선장들이 스페인 보물선을 약탈했다. 1587년 엘리자베스 1세가 가톨릭인 스코틀랜드 여왕 메리를 처형하자 펠리페는 영국 침공을 결심했다.",
   steps:[
     {y:1587,m:4,d:"1587년 4월",title:"카디스 기습",lat:36.53,lon:-6.29,zoom:7,
@@ -213,7 +213,7 @@ potosi: {
 },
 
 tanegashima: {
-  doc: {"kind": "유물", "img": "img/docs/nanban_screen.jpg", "w": 1100, "h": 478, "title": "유럽인의 도착을 그린 병풍", "alt": "금빛 구름 사이로 항구 거리를 걷는 유럽인들을 그린 병풍", "note": "포르투갈 배의 선장 일행이 일본의 항구 거리를 지나 선교사들을 만나는 장면. 조총이 전해지고 60년 넘게 지난 17세기 초에 그렸다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E8%9B%AE%E5%B1%8F%E9%A2%A8-Arrival_of_the_Europeans_MET_DP368004.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/nanban_screen.jpg", "w": 1100, "h": 478, "title": "유럽인의 도착을 그린 병풍", "alt": "금빛 구름 사이로 항구 거리를 걷는 유럽인들을 그린 병풍", "note": "포르투갈 배의 선장 일행이 일본의 항구 거리를 지나 선교사들을 만나는 장면. 조총이 전해지고 60년 넘게 지난 17세기 초에 그렸다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:%E5%8D%97%E8%9B%AE%E5%B1%8F%E9%A2%A8-Arrival_of_the_Europeans_MET_DP368004.jpg"},
   background:"16세기 일본은 다이묘들이 서로 싸우는 전국 시대였다. 같은 무렵 포르투갈 상인들은 인도 고아와 말라카를 거쳐 중국 해안까지 진출했고, 중국 밀무역선(왜구 선박)에 섞여 동아시아 바다를 오갔다.",
   steps:[
     {y:1543,m:9,d:"1543년 가을",title:"표류한 배",lat:30.4,lon:130.9,zoom:8,
@@ -248,7 +248,7 @@ tanegashima: {
 },
 
 suleiman: {
-  doc: {"kind": "유물", "img": "img/docs/vienna_siege_coin_1529.jpg", "w": 1100, "h": 330, "title": "포위된 빈에서 만든 돈", "alt": "마름모꼴 은화의 앞면과 뒷면", "note": "성이 포위되어 돈이 모자랄 때 급히 만든 비상 주화. 한 변이 1.6센티미터이고, 뒷면에 “튀르크가 빈을 포위하다, 1529”라는 뜻의 글이 있다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Beleg_van_Wenen_door_de_Turken,_NG-VG-4-10.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/vienna_siege_coin_1529.jpg", "w": 1100, "h": 330, "title": "포위된 빈에서 만든 돈", "alt": "마름모꼴 은화의 앞면과 뒷면", "note": "성이 포위되어 돈이 모자랄 때 급히 만든 비상 주화. 한 변이 1.6센티미터이고, 뒷면에 “튀르크가 빈을 포위하다, 1529”라는 뜻의 글이 있다.", "credit": "암스테르담 국립미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Beleg_van_Wenen_door_de_Turken,_NG-VG-4-10.jpg"},
   background:"1453년 콘스탄티노폴리스를 정복한 오스만 제국은 발칸반도를 차지하며 유럽 깊숙이 들어왔다. 1520년 즉위한 쉴레이만 1세는 1521년 베오그라드, 1522년 로도스섬을 차례로 얻었다. 유럽에서는 루터의 종교개혁과 프랑스·합스부르크의 전쟁으로 기독교 세계가 갈라져 있었다.",
   steps:[
     {y:1526,m:8,d:"1526년 8월 29일",title:"모하치 전투",lat:45.99,lon:18.68,zoom:7,

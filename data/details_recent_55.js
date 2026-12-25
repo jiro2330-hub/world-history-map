@@ -46,7 +46,7 @@ veda: {
 },
 
 shang: {
-  doc: {"kind": "유물", "img": "img/docs/shang_gong.jpg", "w": 1100, "h": 825, "title": "상나라의 청동 술 주전자", "alt": "짐승 얼굴 모양 주둥이가 달린 청동 주전자", "note": "기원전 12세기 상나라에서 만든 술 주전자. 청록색 터키석을 박아 뿔 달린 짐승과 용의 무늬를 넣었다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E5%95%86_%E5%B5%8C%E6%9D%BE%E7%9F%B3%E9%9D%92%E9%8A%85%E8%A7%A5-Spouted_Wine_Vessel_(Gong)_MET_DP140781.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/shang_gong.jpg", "w": 1100, "h": 825, "title": "상나라의 청동 술 주전자", "alt": "짐승 얼굴 모양 주둥이가 달린 청동 주전자", "note": "기원전 12세기 상나라에서 만든 술 주전자. 청록색 터키석을 박아 뿔 달린 짐승과 용의 무늬를 넣었다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:%E5%95%86_%E5%B5%8C%E6%9D%BE%E7%9F%B3%E9%9D%92%E9%8A%85%E8%A7%A5-Spouted_Wine_Vessel_(Gong)_MET_DP140781.jpg"},
   background:"황하 중류에서는 기원전 2천년기 초 얼리터우 같은 큰 궁전 도시가 나타났다. 전통 역사서는 이것을 하나라로 보지만 문자 기록이 없어 확인되지 않는다. 그 뒤를 이은 상나라는 처음으로 문자와 대규모 청동기를 남긴 중국의 왕조다.",
   steps:[
     {y:-1900,m:1,d:"기원전 1900 ~ 1500년",title:"얼리터우",lat:34.7,lon:112.7,zoom:8,
@@ -181,7 +181,7 @@ gojoseon_found: {
 },
 
 sargon: {
-  doc: {"kind": "유물", "img": "img/docs/akkad_cylinder_seal.jpg", "w": 1100, "h": 563, "title": "아카드의 원통 도장", "alt": "작은 원통 도장과, 그것을 굴려 찍은 사냥 무늬", "note": "왼쪽이 높이 3센티미터쯤 되는 도장이고, 오른쪽은 굴려서 찍은 자국이다. 궁정에서 술을 맡은 발루일리의 도장으로, 사르곤 때보다 100년쯤 뒤의 것이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Cylinder_seal_and_modern_impression-_hunting_scene_MET_DT860.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/akkad_cylinder_seal.jpg", "w": 1100, "h": 563, "title": "아카드의 원통 도장", "alt": "작은 원통 도장과, 그것을 굴려 찍은 사냥 무늬", "note": "왼쪽이 높이 3센티미터쯤 되는 도장이고, 오른쪽은 굴려서 찍은 자국이다. 궁정에서 술을 맡은 발루일리의 도장으로, 사르곤 때보다 100년쯤 뒤의 것이다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Cylinder_seal_and_modern_impression-_hunting_scene_MET_DT860.jpg"},
   background:"기원전 3천년기 남부 메소포타미아에는 우루크·우르·라가시·움마·키시 같은 수메르 도시국가들이 물길과 땅을 두고 끊임없이 다퉜다. 북쪽에는 셈어 계통의 아카드어를 쓰는 사람들이 섞여 살았다. 움마의 왕 루갈자게시가 수메르 도시들을 잇달아 정복하며 처음으로 남부를 하나로 묶어 가고 있었다.",
   steps:[
     {y:-2360,m:1,d:"기원전 24세기",title:"바구니 속의 아기",lat:32.55,lon:44.6,zoom:8,
@@ -273,7 +273,7 @@ pyramid: {
 },
 
 indus: {
-  doc: {"kind": "유물", "img": "img/docs/indus_seal.jpg", "w": 1000, "h": 560, "title": "인더스의 일각수 도장", "alt": "뿔 달린 짐승과 글자를 새긴 네모난 도장과 찍은 자국", "note": "왼쪽이 도장, 오른쪽이 찍은 자국이다. 기원전 2600~1900년의 것으로, 위쪽의 인더스 문자는 아직 다 풀어 읽지 못했다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Stamp_seal_and_modern_impression-_unicorn_and_incense_burner_(%3F)_MET_DP23101.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/indus_seal.jpg", "w": 1000, "h": 560, "title": "인더스의 일각수 도장", "alt": "뿔 달린 짐승과 글자를 새긴 네모난 도장과 찍은 자국", "note": "왼쪽이 도장, 오른쪽이 찍은 자국이다. 기원전 2600~1900년의 것으로, 위쪽의 인더스 문자는 아직 다 풀어 읽지 못했다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Stamp_seal_and_modern_impression-_unicorn_and_incense_burner_(%3F)_MET_DP23101.jpg"},
   background:"인더스강과 그 지류가 흐르는 지금의 파키스탄과 인도 서북부는 일찍부터 밀과 보리를 기르고 소를 치는 마을들이 있었다. 발루치스탄의 메르가르에는 기원전 7천년기부터 농사짓는 마을이 있었다. 이 마을들이 수천 년에 걸쳐 커져 거대한 도시 문명이 되었다.",
   steps:[
     {y:-3400,m:1,d:"기원전 7천년기",title:"메르가르",lat:29.4,lon:67.6,zoom:7,
@@ -362,7 +362,7 @@ egypt_unif: {
 },
 
 writing: {
-  doc: {"kind": "유물", "img": "img/docs/cuneiform_tablet.jpg", "w": 1100, "h": 1195, "title": "학생이 글씨를 연습한 점토판", "alt": "둥근 점토판에 새긴 쐐기 모양 글자", "note": "기원전 20~16세기 바빌로니아의 점토판. 문자가 처음 생긴 때보다 천 년 넘게 뒤의 것이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Cuneiform_tablet-_student_exercise_tablet_MET_DP360672.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/cuneiform_tablet.jpg", "w": 1100, "h": 1195, "title": "학생이 글씨를 연습한 점토판", "alt": "둥근 점토판에 새긴 쐐기 모양 글자", "note": "기원전 20~16세기 바빌로니아의 점토판. 문자가 처음 생긴 때보다 천 년 넘게 뒤의 것이다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Cuneiform_tablet-_student_exercise_tablet_MET_DP360672.jpg"},
   background:"티그리스·유프라테스강 하류의 남부 메소포타미아에서는 관개 농업으로 곡식이 넘쳐나며 기원전 4천년기에 우루크 같은 큰 도시가 생겼다. 신전은 곡식과 가축, 옷감을 모으고 나눠 주는 거대한 창고이자 관청이었다. 누가 얼마를 내고 받았는지 기억만으로는 감당할 수 없게 되었다.",
   steps:[
     {y:-3400,m:1,d:"기원전 8천년기부터",title:"점토 토큰",lat:35.55,lon:44.95,zoom:6,

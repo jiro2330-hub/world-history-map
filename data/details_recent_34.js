@@ -182,7 +182,7 @@ brazil_indep: {
 },
 
 greek_indep: {
-  doc: {"kind": "유물", "img": "img/docs/navarino_map.jpg", "w": 975, "h": 740, "title": "나바리노 해전 지도", "alt": "만 안에 줄지어 선 함대를 그린 채색 지도", "note": "1827년 10월 20일 나바리노만에서 연합 함대가 오스만·이집트 함대와 맞선 해전. 그해 벨기에의 신문에 실린 지도다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Zeeslag_bij_Navarino,_1827,_RP-P-2018-611.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/navarino_map.jpg", "w": 975, "h": 740, "title": "나바리노 해전 지도", "alt": "만 안에 줄지어 선 함대를 그린 채색 지도", "note": "1827년 10월 20일 나바리노만에서 연합 함대가 오스만·이집트 함대와 맞선 해전. 그해 벨기에의 신문에 실린 지도다.", "credit": "암스테르담 국립미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Zeeslag_bij_Navarino,_1827,_RP-P-2018-611.jpg"},
   background:"그리스는 15세기부터 400년 가까이 오스만 제국의 지배를 받았다. 프랑스 혁명의 자유 사상과 고대 그리스에 대한 유럽의 동경이 퍼지면서, 1814년 오데사의 그리스 상인들이 비밀 결사 '필리키 에테리아(우애회)'를 만들어 봉기를 준비했다.",
   steps:[
     {y:1821,m:3,d:"1821년 3월",title:"봉기",lat:37.5,lon:22.4,zoom:6,
@@ -257,7 +257,7 @@ zulu: {
 },
 
 vienna: {
-  doc: {"kind": "유물", "img": "img/docs/waterloo_print.jpg", "w": 765, "h": 540, "title": "워털루 전투", "alt": "말을 탄 지휘관을 병사들이 둘러싼 전장의 판화", "note": "영국의 웰링턴이 프로이센군이 도우러 온다는 소식을 듣는 순간. 피네만의 그림을 뉜닝크가 1824~1850년에 판화로 옮겼다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Slag_bij_Waterloo,_1815_Veldslag_bij_Waterloo._18_Juny_1815_(titel_op_object),_RP-P-OB-87.203.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/waterloo_print.jpg", "w": 765, "h": 540, "title": "워털루 전투", "alt": "말을 탄 지휘관을 병사들이 둘러싼 전장의 판화", "note": "영국의 웰링턴이 프로이센군이 도우러 온다는 소식을 듣는 순간. 피네만의 그림을 뉜닝크가 1824~1850년에 판화로 옮겼다.", "credit": "암스테르담 국립미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Slag_bij_Waterloo,_1815_Veldslag_bij_Waterloo._18_Juny_1815_(titel_op_object),_RP-P-OB-87.203.jpg"},
   background:"20년 넘게 유럽을 휩쓴 나폴레옹은 1812년 러시아 원정에 실패한 뒤 연합군에 밀려 1814년 4월 황제 자리에서 물러나 엘바섬으로 유배되었다. 유럽 열강은 혁명과 전쟁 이전의 질서를 되살리기 위해 오스트리아 수도 빈에 모였다.",
   steps:[
     {y:1814,m:9,d:"1814년 9월",title:"빈 회의 개막",lat:48.21,lon:16.37,zoom:6,

@@ -257,7 +257,7 @@ schism: {
 },
 
 chola: {
-  doc: {"kind": "유물", "img": "img/docs/chola_vishnu.jpg", "w": 960, "h": 1200, "title": "촐라의 비슈누 청동상", "alt": "네 팔을 가진 신이 받침 위에 선 청동 조각상", "note": "힌두교의 신 비슈누의 상. 10세기 후반 인도 남부 타밀나두에서 만들었으니, 해상 원정보다 50년 넘게 앞선다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:MET_DT329883.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/chola_vishnu.jpg", "w": 960, "h": 1200, "title": "촐라의 비슈누 청동상", "alt": "네 팔을 가진 신이 받침 위에 선 청동 조각상", "note": "힌두교의 신 비슈누의 상. 10세기 후반 인도 남부 타밀나두에서 만들었으니, 해상 원정보다 50년 넘게 앞선다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:MET_DT329883.jpg"},
   background:"인도 남부 타밀 지방의 촐라 왕조는 9세기에 다시 일어나, 라자라자 1세 때 남인도와 스리랑카 북부를 차지했다. 인도양의 향신료·비단 무역에서 타밀 상인 조합들이 큰 몫을 했다. 그런데 말레이반도와 수마트라를 쥔 스리비자야 왕국이 동남아 바닷길의 길목인 믈라카 해협을 지키고 있었다.",
   steps:[
     {y:1010,m:1,d:"1010년",title:"탄자부르의 대사원",lat:10.78,lon:79.13,zoom:10,

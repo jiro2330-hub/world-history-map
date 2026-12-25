@@ -26,6 +26,7 @@ An interactive map of world history: see what happened around the world at the s
 | `sw.js` | 오프라인 실행용 서비스 워커 |
 | `manifest.webmanifest` | 홈 화면 설치 정보 |
 | `data/` | 사건(events_*), 상세 이야기(details_*), 국경(borders_e0~e4, borders_fill_e4), 인물·테마 여행·한글 이름 |
+| `data/detail/`, `data/isles.js` | 확대할 때만 불러오는 정밀 해안선 조각과 섬 주인 |
 | `lib/` | d3, topojson-client |
 | `fonts/`, `icons/` | 글꼴과 앱 아이콘 |
 

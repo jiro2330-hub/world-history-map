@@ -2,7 +2,7 @@
 Object.assign(window.DETAILS, {
 
 samanid892: {
-  doc: {"kind": "유물", "img": "img/docs/nishapur_bowl.jpg", "w": 525, "h": 720, "title": "아랍 글자를 두른 사만 왕조의 그릇", "alt": "흰 바탕 가장자리에 검은 글자를 길게 늘여 쓴 그릇", "note": "10세기 이란 니샤푸르에서 만든 그릇. 일하기 전에 미리 잘 생각하면 후회가 없다는 뜻의 글이 적혀 있다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Bowl_with_Arabic_Inscription_MET_DP312519.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/nishapur_bowl.jpg", "w": 525, "h": 720, "title": "아랍 글자를 두른 사만 왕조의 그릇", "alt": "흰 바탕 가장자리에 검은 글자를 길게 늘여 쓴 그릇", "note": "10세기 이란 니샤푸르에서 만든 그릇. 일하기 전에 미리 잘 생각하면 후회가 없다는 뜻의 글이 적혀 있다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Bowl_with_Arabic_Inscription_MET_DP312519.jpg"},
   background:"아무다리야강과 시르다리야강 사이의 트란스옥시아나는 소그드 상인의 땅이었다. 8세기 아랍 정복과 751년 탈라스 전투 이후 이곳은 이슬람 세계에 편입되었다. 그러나 현지의 페르시아계 귀족(데흐칸)들은 개종한 뒤에도 땅과 문화를 지켰다. 9세기 들어 바그다드의 아바스 칼리프국이 약해지자 이란 동부에서는 지방 가문들이 사실상 독립 왕조를 세웠다.",
   steps:[
     {y:819,d:"819년 무렵",title:"사만 가문의 네 형제",lat:39.6542,lon:66.9597,zoom:6,

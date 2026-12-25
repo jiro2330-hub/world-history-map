@@ -6,6 +6,7 @@ tools: Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch
 너는 세계사 지도 앱의 지도(국경) 담당이다. 한국어로 일한다.
 
 알아 둘 것
+- **2026-12-25부터 앱은 borders_e0~e4.js만 읽는다. 아래 fill·fix 파일은 이미 합쳐진 옛 자료다. 섬 주인은 data/isles.js와 data/detail/에 있다.**
 - 원본 국경: data/borders_e0~e4.js(Cliopatria 가공), borders_fill_*, borders_fix_e2.js.
 - 보정: data/borders_fix2.js = `window.BORDERS_FIX2[era] = {add, raise, rename, retime, remove}`. scan/gen_fix2.py가 생성한다. index.html의 applyFix2가 rename → retime → remove → add → raise 순서로 적용한다.
 - 점검 도구: `python tools/map/build.py` → `node tools/map/make_ev.js`로 캐시를 만든 뒤 `tools/map/scan.py`(사건 위치별 정치체), `tl2.py`(지점별 연도 타임라인), `scan2.py`, `ovl2.py`(겹침). 화면 확인: `python tools/mapshot.py "사건 제목"`.

@@ -41,7 +41,7 @@ D.hittite1595 = {
 };
 
 D.hatshepsut = {
-  doc: {"kind": "유물", "img": "img/docs/hatshepsut_seated.jpg", "w": 815, "h": 1200, "title": "앉아 있는 하트셉수트", "alt": "왕의 머리쓰개를 쓰고 앉은 돌 조각상", "note": "하트셉수트가 다스리던 때에 만든 높이 195센티미터의 석회암 조각상. 파라오의 머리쓰개를 쓴 모습이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Seated_Statue_of_Hatshepsut_MET_21V_CAT096R3.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/hatshepsut_seated.jpg", "w": 815, "h": 1200, "title": "앉아 있는 하트셉수트", "alt": "왕의 머리쓰개를 쓰고 앉은 돌 조각상", "note": "하트셉수트가 다스리던 때에 만든 높이 195센티미터의 석회암 조각상. 파라오의 머리쓰개를 쓴 모습이다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Seated_Statue_of_Hatshepsut_MET_21V_CAT096R3.jpg"},
  background:"이집트 전통에서 파라오는 남성이어야 했다. 왕의 딸이자 왕비였던 하트셉수트는 그 벽을 넘어섰다.",
  steps:[
   {y:-1507,m:1,title:"투트모세 1세의 딸",lat:25.7188,lon:32.6573,zoom:10,text:"하트셉수트가 왕과 왕비 아흐모세 사이에서 태어났다."},
@@ -61,7 +61,7 @@ D.hatshepsut = {
 };
 
 D.akhenaten = {
-  doc: {"kind": "유물", "img": "img/docs/akhenaten_shabti.jpg", "w": 960, "h": 1200, "title": "아케나텐의 샤브티", "alt": "푸른빛 도자기로 만든 파라오의 작은 상", "note": "아케나텐이 다스리던 때에 만든 샤브티(무덤에 함께 넣던 작은 상).", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Shabti_of_Akhenaten_MET_DT11688.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/akhenaten_shabti.jpg", "w": 960, "h": 1200, "title": "아케나텐의 샤브티", "alt": "푸른빛 도자기로 만든 파라오의 작은 상", "note": "아케나텐이 다스리던 때에 만든 샤브티(무덤에 함께 넣던 작은 상).", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Shabti_of_Akhenaten_MET_DT11688.jpg"},
  background:"신왕국 이집트의 부는 테베의 아문 신전으로 몰렸고, 신관들의 힘은 왕권을 넘볼 만큼 커졌다.",
  steps:[
   {y:-1353,m:1,title:"아멘호테프 4세 즉위",lat:25.7188,lon:32.6573,zoom:10,text:"아멘호테프 3세의 아들이 왕위에 올랐다."},
@@ -81,7 +81,7 @@ D.akhenaten = {
 };
 
 D.darius522 = {
-  doc: {"kind": "유물", "img": "img/docs/achaemenid_rhyton.jpg", "w": 1100, "h": 1160, "title": "사자 모양의 페르시아 금잔", "alt": "날개 달린 사자의 앞모습을 한 금빛 뿔잔", "note": "아케메네스 왕조의 금잔. 기원전 6~5세기의 것으로 본다. 높이 17센티미터.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Vessel_terminating_in_the_forepart_of_a_fantastic_leonine_creature_MET_DT900.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/achaemenid_rhyton.jpg", "w": 1100, "h": 1160, "title": "사자 모양의 페르시아 금잔", "alt": "날개 달린 사자의 앞모습을 한 금빛 뿔잔", "note": "아케메네스 왕조의 금잔. 기원전 6~5세기의 것으로 본다. 높이 17센티미터.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Vessel_terminating_in_the_forepart_of_a_fantastic_leonine_creature_MET_DT900.jpg"},
  background:"키루스가 세운 페르시아는 넓었지만 느슨하게 묶여 있었다. 왕위가 흔들리자 제국 전체가 반란에 휩싸였다.",
  steps:[
   {y:-525,m:1,title:"캄비세스의 이집트 정복",lat:29.8449,lon:31.2500,zoom:6,text:"키루스의 아들 캄비세스 2세가 이집트를 정복했다."},

@@ -49,7 +49,7 @@ milan: {
 },
 
 maya: {
-  doc: {"kind": "유물", "img": "img/docs/maya_stela.jpg", "w": 1100, "h": 1063, "title": "마야 글자가 새겨진 비석 조각", "alt": "네모난 글자가 빽빽한 세모꼴 돌 조각", "note": "4~9세기 마야의 비석 조각. 마야 글자가 새겨져 있다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Stela_Fragment_with_Glyphs_MET_DT10173.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/maya_stela.jpg", "w": 1100, "h": 1063, "title": "마야 글자가 새겨진 비석 조각", "alt": "네모난 글자가 빽빽한 세모꼴 돌 조각", "note": "4~9세기 마야의 비석 조각. 마야 글자가 새겨져 있다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Stela_Fragment_with_Glyphs_MET_DT10173.jpg"},
   background:"지금의 멕시코 남부와 과테말라, 벨리즈의 열대 저지대에서 마야 사람들은 기원전부터 옥수수 농사를 지으며 도시를 키웠다. 엘 미라도르 같은 거대한 도시가 기원전에 이미 있었지만 한 번 쇠퇴했다. 3세기 무렵부터 왕이 다스리는 도시국가들이 돌기둥에 날짜와 업적을 새기기 시작했고, 학자들은 이때부터를 '고전기'라 부른다.",
   steps:[
     {y:-200,m:1,d:"기원전 3세기 ~ 기원후 1세기",title:"엘 미라도르",lat:17.75,lon:-89.92,zoom:8,
@@ -95,7 +95,7 @@ maya: {
 },
 
 sasanian: {
-  doc: {"kind": "유물", "img": "img/docs/sasanian_plate.jpg", "w": 1100, "h": 1089, "title": "양을 사냥하는 사산조의 왕", "alt": "말을 탄 왕이 활로 양을 쏘는 은접시", "note": "5세기 중반~6세기 중반의 은접시. 왕관 모양으로 보아 페로즈 또는 카바드 1세로 짐작한다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Plate_with_king_hunting_rams_MET_DT921.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/sasanian_plate.jpg", "w": 1100, "h": 1089, "title": "양을 사냥하는 사산조의 왕", "alt": "말을 탄 왕이 활로 양을 쏘는 은접시", "note": "5세기 중반~6세기 중반의 은접시. 왕관 모양으로 보아 페로즈 또는 카바드 1세로 짐작한다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Plate_with_king_hunting_rams_MET_DT921.jpg"},
   background:"알렉산드로스 이후 이란 땅은 그리스계 셀레우코스 왕조를 거쳐 파르티아(아르사케스 왕조)가 400년 넘게 다스렸다. 2세기 말 파르티아는 로마의 잦은 침공과 왕족 사이의 다툼으로 약해졌다. 남서부 파르스 지방에는 옛 페르시아 제국의 수도 페르세폴리스 유적이 남아 있었고, 그곳의 사산 가문이 힘을 키웠다.",
   steps:[
     {y:211,m:1,d:"211년 무렵",title:"파르스의 반란",lat:29.98,lon:52.89,zoom:7,
@@ -194,7 +194,7 @@ china_3k: {
 },
 
 kushan: {
-  doc: {"kind": "유물", "img": "img/docs/gandhara_maitreya.jpg", "w": 900, "h": 1200, "title": "간다라의 미륵보살 입상", "alt": "콧수염을 기르고 장신구를 걸친 보살 석상", "note": "3세기 무렵 간다라 지방(지금의 파키스탄)에서 만든 돌조각.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:MET_DP144418.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/gandhara_maitreya.jpg", "w": 900, "h": 1200, "title": "간다라의 미륵보살 입상", "alt": "콧수염을 기르고 장신구를 걸친 보살 석상", "note": "3세기 무렵 간다라 지방(지금의 파키스탄)에서 만든 돌조각.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:MET_DP144418.jpg"},
   background:"기원전 2세기, 지금의 중국 간쑤 지방에 살던 유목민 월지가 흉노에게 밀려 서쪽으로 떠났다. 이들은 중앙아시아의 박트리아(지금의 아프가니스탄 북부)에 자리 잡았다. 그곳은 알렉산드로스 이후 그리스계 왕국이 다스렸던 땅이라 그리스 문화가 짙게 남아 있었다.",
   steps:[
     {y:-165,m:1,d:"기원전 2세기",title:"월지의 이동",lat:39.0,lon:100.0,zoom:4,

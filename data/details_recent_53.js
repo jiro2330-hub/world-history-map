@@ -43,7 +43,7 @@ nok: {
 },
 
 athens_demo: {
-  doc: {"kind": "유물", "img": "img/docs/athena_amphora.jpg", "w": 1100, "h": 1100, "title": "아테나 여신을 그린 상품 항아리", "alt": "방패와 창을 든 여신이 그려진 검은 항아리", "note": "아테네의 판아테나이아 제전에서 우승자에게 준 항아리. 기원전 510년 무렵, 개혁이 일어날 즈음의 것이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Terracotta_Panathenaic_prize_amphora_(jar)_MET_DP104335.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/athena_amphora.jpg", "w": 1100, "h": 1100, "title": "아테나 여신을 그린 상품 항아리", "alt": "방패와 창을 든 여신이 그려진 검은 항아리", "note": "아테네의 판아테나이아 제전에서 우승자에게 준 항아리. 기원전 510년 무렵, 개혁이 일어날 즈음의 것이다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Terracotta_Panathenaic_prize_amphora_(jar)_MET_DP104335.jpg"},
   background:"기원전 7세기 아테네는 귀족들이 다스렸고, 빚을 진 농민은 노예가 되기도 했다. 기원전 594년 솔론이 빚 노예를 없애고 재산에 따라 정치 참여를 나누었지만 갈등은 계속되었다. 기원전 546년부터는 페이시스트라토스와 아들들이 참주(독재자)로 다스렸다.",
   steps:[
     {y:-594,m:1,d:"기원전 594년",title:"솔론의 개혁",lat:37.97,lon:23.72,zoom:8,
@@ -176,7 +176,7 @@ buddha: {
 },
 
 cyrus: {
-  doc: {"kind": "유물", "img": "img/docs/persepolis_servants.jpg", "w": 882, "h": 1200, "title": "페르세폴리스의 돌판", "alt": "음식과 음료를 들고 계단을 오르는 두 사람을 새긴 돌판", "note": "페르시아 제국의 도시 페르세폴리스에서 나온 돌판. 기원전 358~338년에 새겨, 바빌론 정복보다 200년쯤 뒤의 것이다. 페르시아인과 메디아인이 함께 새겨져 있다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Relief-_two_servants_bearing_food_and_drink_MET_DP226593.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/persepolis_servants.jpg", "w": 882, "h": 1200, "title": "페르세폴리스의 돌판", "alt": "음식과 음료를 들고 계단을 오르는 두 사람을 새긴 돌판", "note": "페르시아 제국의 도시 페르세폴리스에서 나온 돌판. 기원전 358~338년에 새겨, 바빌론 정복보다 200년쯤 뒤의 것이다. 페르시아인과 메디아인이 함께 새겨져 있다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Relief-_two_servants_bearing_food_and_drink_MET_DP226593.jpg"},
   background:"기원전 6세기 초 서아시아에는 네 강대국이 있었다. 메소포타미아의 신바빌로니아, 이란 고원의 메디아, 소아시아의 리디아, 그리고 이집트였다. 페르시아는 메디아에 속한 작은 왕국으로, 그 왕 캄비세스는 메디아 왕의 딸과 결혼했다.",
   steps:[
     {y:-559,m:1,d:"기원전 559년",title:"안샨의 왕",lat:30.0,lon:52.4,zoom:7,
@@ -269,7 +269,7 @@ exile: {
 },
 
 assyria: {
-  doc: {"kind": "유물", "img": "img/docs/assyrian_captives.jpg", "w": 1100, "h": 1198, "title": "포로를 배에 태운 아시리아 병사", "alt": "갈대배에 탄 병사와 포로들을 새긴 돌판. 물에는 쓰러진 사람이 있다", "note": "니네베 궁전의 벽을 꾸미던 돌판 조각. 기원전 668~627년 아슈르바니팔 때의 것이다. 포로들은 엘람 사람으로 짐작한다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Relief-_Assyrian_soldier_conducting_captives_across_the_water_MET_DP-12499-020.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/assyrian_captives.jpg", "w": 1100, "h": 1198, "title": "포로를 배에 태운 아시리아 병사", "alt": "갈대배에 탄 병사와 포로들을 새긴 돌판. 물에는 쓰러진 사람이 있다", "note": "니네베 궁전의 벽을 꾸미던 돌판 조각. 기원전 668~627년 아슈르바니팔 때의 것이다. 포로들은 엘람 사람으로 짐작한다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Relief-_Assyrian_soldier_conducting_captives_across_the_water_MET_DP-12499-020.jpg"},
   background:"티그리스강 상류의 아수르를 중심으로 한 아시리아는 기원전 9세기부터 잘 훈련된 상비군, 철제 무기, 기병과 공성 무기로 주변을 정복했다. 정복지 주민을 통째로 다른 곳으로 옮기는 강제 이주와 잔혹한 처벌로 반란을 막았다. 남쪽 이집트는 누비아 출신 쿠시 왕들이 다스리고 있었다.",
   steps:[
     {y:-745,m:1,d:"기원전 745년",title:"티글라트필레세르 3세",lat:36.1,lon:43.33,zoom:6,

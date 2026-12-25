@@ -249,7 +249,7 @@ export100: {
 },
 
 middle_east: {
-  doc: {"kind": "사진", "img": "img/docs/jubail_1996.jpg", "w": 964, "h": 900, "title": "우주에서 본 주베일", "alt": "사막 해안에서 푸른 바다로 길게 뻗은 항구 시설을 위에서 찍은 사진", "note": "공사가 끝나고 16년쯤 지난 1996년 6월 우주왕복선에서 찍은 주베일. 바다로 길게 뻗은 항구 시설과 바둑판 모양의 공업 도시가 보인다.", "credit": "미국 항공우주국(NASA) · 저작권 제한 없음", "url": "https://commons.wikimedia.org/wiki/File:Al_jubail.jpg"},
+  doc: {"kind": "사진", "img": "img/docs/jubail_1996.jpg", "w": 964, "h": 900, "title": "우주에서 본 주베일", "alt": "사막 해안에서 푸른 바다로 길게 뻗은 항구 시설을 위에서 찍은 사진", "note": "공사가 끝나고 16년쯤 지난 1996년 6월 우주왕복선에서 찍은 주베일. 바다로 길게 뻗은 항구 시설과 바둑판 모양의 공업 도시가 보인다.", "credit": "미국 항공우주국(NASA)", "url": "https://commons.wikimedia.org/wiki/File:Al_jubail.jpg"},
   background:"1973년 제1차 석유파동으로 유가가 네 배로 뛰자 석유를 수입하는 한국은 큰 타격을 입었다. 반대로 석유 수입이 폭증한 중동 산유국들은 도로·항만·도시를 짓는 대규모 건설을 시작했다. 한국 정부와 건설사는 '오일 달러'를 벌어 위기를 넘기려 중동으로 향했다.",
   steps:[
     {y:1973,m:12,d:"1973년",title:"첫 진출",lat:24.7,lon:46.7,zoom:5,

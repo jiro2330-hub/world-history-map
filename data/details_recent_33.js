@@ -78,7 +78,7 @@ crimean: {
 },
 
 perry: {
-  doc: {"kind": "유물", "img": "img/docs/american_family.jpg", "w": 761, "h": 1200, "title": "일본 사람이 그린 미국인 가족", "alt": "높은 모자를 쓴 남자와 긴 치마의 여자, 춤추는 아이를 그린 판화", "note": "흑선이 온 지 8년 뒤인 1861년의 판화. 개항한 뒤 일본에 들어온 서양 사람들이 이런 그림으로 소개되었다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E4%BA%9C%E5%A2%A8%E5%88%A9%E5%8A%A0-American_Family_with_a_Dancing_Daughter_MET_DP147695.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/american_family.jpg", "w": 761, "h": 1200, "title": "일본 사람이 그린 미국인 가족", "alt": "높은 모자를 쓴 남자와 긴 치마의 여자, 춤추는 아이를 그린 판화", "note": "흑선이 온 지 8년 뒤인 1861년의 판화. 개항한 뒤 일본에 들어온 서양 사람들이 이런 그림으로 소개되었다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:%E4%BA%9C%E5%A2%A8%E5%88%A9%E5%8A%A0-American_Family_with_a_Dancing_Daughter_MET_DP147695.jpg"},
   background:"에도 막부는 200년 넘게 나가사키에서 네덜란드·중국과만 제한적으로 교역하는 쇄국 정책을 지켰다. 그러나 태평양에서 고래를 잡고 중국과 무역하던 미국에게 일본은 석탄과 물을 채울 중간 기착지로 꼭 필요했다. 1846년 미국 사절이 왔지만 쫓겨났다.",
   steps:[
     {y:1853,m:7,d:"1853년 7월 8일",title:"흑선 네 척",lat:35.24,lon:139.72,zoom:8,
@@ -184,7 +184,7 @@ seneca: {
 },
 
 revs1848: {
-  doc: {"kind": "유물", "img": "img/docs/throne_1848.jpg", "w": 1100, "h": 678, "title": "거리로 끌려 나온 왕좌", "alt": "깃발을 든 군중이 왕의 의자를 메고 행진하는 삽화", "note": "1848년 2월 파리 시민들이 쫓겨난 왕 루이필리프의 왕좌를 메고 거리를 도는 모습. 프랑스에서 나온 책의 삽화다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Februarirevolutie,_1848_R%C3%A9volution_de_F%C3%A9vrier_-_Le_peuple_promenant_sur_les_boulevards_le_tr%C3%B4ne_de_l%27ex-roi_Louis_Philippe_(titel_op_object),_RP-P-2018-619.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/throne_1848.jpg", "w": 1100, "h": 678, "title": "거리로 끌려 나온 왕좌", "alt": "깃발을 든 군중이 왕의 의자를 메고 행진하는 삽화", "note": "1848년 2월 파리 시민들이 쫓겨난 왕 루이필리프의 왕좌를 메고 거리를 도는 모습. 프랑스에서 나온 책의 삽화다.", "credit": "암스테르담 국립미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Februarirevolutie,_1848_R%C3%A9volution_de_F%C3%A9vrier_-_Le_peuple_promenant_sur_les_boulevards_le_tr%C3%B4ne_de_l%27ex-roi_Louis_Philippe_(titel_op_object),_RP-P-2018-619.jpg"},
   background:"1815년 빈 체제 이후 유럽은 왕과 귀족 중심의 질서로 돌아갔다. 그러나 산업화로 도시 노동자가 늘고, 투표권을 원하는 중산층과 하나의 나라를 바라는 민족주의가 커졌다. 1846~47년 감자 역병과 흉작, 경제 위기로 빵값이 치솟아 불만이 터질 지경이었다.",
   steps:[
     {y:1848,m:2,d:"1848년 2월 22~24일",title:"파리 2월 혁명",lat:48.86,lon:2.34,zoom:7,

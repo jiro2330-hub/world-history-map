@@ -135,7 +135,7 @@ maurya: {
 },
 
 hellenism: {
-  doc: {"kind": "유물", "img": "img/docs/lysimachos_stater.jpg", "w": 760, "h": 710, "title": "알렉산드로스를 새긴 금화", "alt": "곱슬머리 남자의 옆얼굴을 새긴 금화", "note": "알렉산드로스의 장군이던 리시마코스가 기원전 286~281년에 펠라에서 만든 금화. 죽은 왕의 얼굴을 새겼다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Gold_stater_MET_DP102283.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/lysimachos_stater.jpg", "w": 760, "h": 710, "title": "알렉산드로스를 새긴 금화", "alt": "곱슬머리 남자의 옆얼굴을 새긴 금화", "note": "알렉산드로스의 장군이던 리시마코스가 기원전 286~281년에 펠라에서 만든 금화. 죽은 왕의 얼굴을 새겼다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Gold_stater_MET_DP102283.jpg"},
   background:"알렉산드로스는 13년 만에 그리스에서 인도 서북부까지 이르는 제국을 세웠지만, 행정 제도를 다 갖추기 전이었다. 아내 록사네는 임신 중이었고, 이복형 아리다이오스는 통치 능력이 없었다. 제국은 그를 따라 싸운 마케도니아 장군들의 손에 놓였다.",
   steps:[
     {y:-323,m:6,d:"기원전 323년 6월 10~11일",title:"바빌론에서의 죽음",lat:32.54,lon:44.42,zoom:8,
@@ -182,7 +182,7 @@ hellenism: {
 },
 
 warring: {
-  doc: {"kind": "유물", "img": "img/docs/zhou_hu.jpg", "w": 901, "h": 1200, "title": "동주의 청동 술항아리", "alt": "무늬를 가득 새긴 배부른 청동 항아리", "note": "기원전 5세기, 춘추시대가 끝나고 전국시대로 넘어갈 무렵에 만든 술항아리. 구리를 박아 무늬를 넣었다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E6%88%B0%E5%9C%8B_%E5%B5%8C%E7%B4%85%E9%8A%85%E9%9D%92%E9%8A%85%E5%A3%BA-Wine_Container_(Hu)_MET_DP155223.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/zhou_hu.jpg", "w": 901, "h": 1200, "title": "동주의 청동 술항아리", "alt": "무늬를 가득 새긴 배부른 청동 항아리", "note": "기원전 5세기, 춘추시대가 끝나고 전국시대로 넘어갈 무렵에 만든 술항아리. 구리를 박아 무늬를 넣었다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:%E6%88%B0%E5%9C%8B_%E5%B5%8C%E7%B4%85%E9%8A%85%E9%9D%92%E9%8A%85%E5%A3%BA-Wine_Container_(Hu)_MET_DP155223.jpg"},
   background:"주나라 왕실은 기원전 771년 수도를 동쪽 낙양으로 옮긴 뒤 이름뿐인 존재가 되었다. 제후국들이 패권을 다툰 춘추시대 동안 북쪽의 큰 나라 진(晉)은 실권이 여섯 가문(육경)에게 넘어갔고, 가문들끼리 서로 싸웠다.",
   steps:[
     {y:-453,m:1,d:"기원전 453년",title:"진양 전투",lat:37.85,lon:112.55,zoom:7,
@@ -273,7 +273,7 @@ peloponnesian: {
 },
 
 persian_war: {
-  doc: {"kind": "유물", "img": "img/docs/herodotos_bust.jpg", "w": 958, "h": 1200, "title": "헤로도토스의 흉상", "alt": "수염을 기른 남자의 대리석 흉상. 아래에 그리스 글자로 이름이 있다", "note": "페르시아 전쟁을 『역사』에 기록한 헤로도토스. 그리스의 청동상을 2세기 로마에서 대리석으로 본떠 만들었다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Marble_bust_of_Herodotos_MET_DT11742.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/herodotos_bust.jpg", "w": 958, "h": 1200, "title": "헤로도토스의 흉상", "alt": "수염을 기른 남자의 대리석 흉상. 아래에 그리스 글자로 이름이 있다", "note": "페르시아 전쟁을 『역사』에 기록한 헤로도토스. 그리스의 청동상을 2세기 로마에서 대리석으로 본떠 만들었다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Marble_bust_of_Herodotos_MET_DT11742.jpg"},
   background:"기원전 6세기 페르시아 아케메네스 제국은 이집트에서 인더스강까지 다스리는 세계 최대의 나라였다. 소아시아 해안의 그리스 도시들(이오니아)도 그 지배를 받았다. 기원전 499년 이오니아 도시들이 반란을 일으키자 아테네가 배를 보내 도왔다.",
   steps:[
     {y:-499,m:1,d:"기원전 499 ~ 494년",title:"이오니아 반란",lat:37.53,lon:27.28,zoom:6,

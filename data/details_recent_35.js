@@ -2,7 +2,7 @@
 Object.assign(window.DETAILS, {
 
 russia_1812: {
-  doc: {"kind": "유물", "img": "img/docs/berezina_crossing.jpg", "w": 905, "h": 686, "title": "베레지나강을 건너는 나폴레옹군", "alt": "임시 다리로 몰려드는 병사들을 그린 어두운 판화", "note": "러시아에서 물러나던 나폴레옹의 군대가 러시아군의 포격 속에 임시 나무다리로 몰려든 장면. 랑글루아의 그림을 1829년에 판화로 옮겼다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Overtocht_over_de_Berezina,_NG-406.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/berezina_crossing.jpg", "w": 905, "h": 686, "title": "베레지나강을 건너는 나폴레옹군", "alt": "임시 다리로 몰려드는 병사들을 그린 어두운 판화", "note": "러시아에서 물러나던 나폴레옹의 군대가 러시아군의 포격 속에 임시 나무다리로 몰려든 장면. 랑글루아의 그림을 1829년에 판화로 옮겼다.", "credit": "암스테르담 국립미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Overtocht_over_de_Berezina,_NG-406.jpg"},
   background:"1807년 틸지트에서 나폴레옹과 러시아 황제 알렉산드르 1세는 뗏목 위에서 동맹을 맺었다. 러시아는 영국과의 무역을 끊는 대륙 봉쇄령에 따르기로 했지만, 곡물과 목재를 영국에 팔지 못하자 경제가 어려워졌다. 1810년 말 러시아가 봉쇄령에서 빠지자 나폴레옹은 러시아를 굴복시키기로 했다.",
   steps:[
     {y:1812,m:6,d:"1812년 6월 24일",title:"니멘강 도하",lat:54.9,lon:23.9,zoom:6,

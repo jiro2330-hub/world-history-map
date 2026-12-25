@@ -52,7 +52,7 @@ kosciuszko1794: {
 },
 
 java_war1825: {
-  doc: {"kind": "유물", "img": "img/docs/diponegoro_pieneman.jpg", "w": 1100, "h": 830, "title": "디포네고로의 체포", "alt": "네덜란드 깃발이 걸린 집 앞 계단에 장군과 디포네고로가 선 그림", "note": "네덜란드 화가 니콜라스 피네만이 1830~1835년 무렵 그렸고, 원래 제목은 디포네고로의 “항복”이다. 자와의 화가 라덴 살레는 1857년에 같은 장면을 “체포”라는 제목으로 다시 그렸다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:De_onderwerping_van_Diepo_Negoro_aan_luitenant-generaal_baron_de_Kock_De_onderwerping_van_Diepo_Negoro_aan_luitenant-generaal_baron_De_Kock_De_onderwerping_van_den_Hoofd-Muiteling_Diepo_Negoro_aan_den_Luitenant_Generaa,_SK-A-2238.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/diponegoro_pieneman.jpg", "w": 1100, "h": 830, "title": "디포네고로의 체포", "alt": "네덜란드 깃발이 걸린 집 앞 계단에 장군과 디포네고로가 선 그림", "note": "네덜란드 화가 니콜라스 피네만이 1830~1835년 무렵 그렸고, 원래 제목은 디포네고로의 “항복”이다. 자와의 화가 라덴 살레는 1857년에 같은 장면을 “체포”라는 제목으로 다시 그렸다.", "credit": "암스테르담 국립미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:De_onderwerping_van_Diepo_Negoro_aan_luitenant-generaal_baron_de_Kock_De_onderwerping_van_Diepo_Negoro_aan_luitenant-generaal_baron_De_Kock_De_onderwerping_van_den_Hoofd-Muiteling_Diepo_Negoro_aan_den_Luitenant_Generaa,_SK-A-2238.jpg"},
   background:"자와섬 중부에는 이슬람 마타람 왕국의 후예인 욕야카르타와 수라카르타 왕실이 있었고, 네덜란드는 이들을 통해 간접적으로 다스렸다. 나폴레옹 전쟁 때 잠시 영국이 자와를 지배했다가 1816년 네덜란드가 돌아왔다. 식민 당국은 귀족들이 유럽인에게 땅을 빌려주는 것을 금지하고 이미 받은 선금을 돌려주게 해 귀족들을 빚더미에 앉혔다. 농민들은 중국인 징세 청부업자가 운영하는 통행세 관문에 시달렸고, 콜레라와 흉작까지 겹쳤다. 사람들은 세상을 바로잡을 '정의로운 왕(라투 아딜)'을 기다렸다.",
   steps:[
     {y:1825,m:6,d:"1825년 6월 17일",title:"조상 묘 위의 말뚝",lat:-7.7756,lon:110.3513,zoom:13,

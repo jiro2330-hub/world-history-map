@@ -36,6 +36,10 @@ a{color:var(--ink);text-decoration-color:var(--now);text-underline-offset:3px}
 #svg{width:100%;height:100%;display:block;cursor:grab}
 #svg:active{cursor:grabbing}
 .land{fill:url(#nodata);cursor:default}
+.sea path{fill:var(--ocean);pointer-events:none}
+.isle{stroke-width:1.1px;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer}
+.isle.none{fill:url(#nodata);stroke:none;cursor:default}
+.isle-lab{fill:#F3F1EA;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:var(--ocean);stroke-linejoin:round;pointer-events:none}
 .polity{stroke:var(--land-line);stroke-width:.7;stroke-opacity:.55;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .5s}
 .polity:hover{fill-opacity:.82}
 .polity.sel{stroke:#fff;stroke-width:2;stroke-opacity:1}
@@ -800,7 +804,7 @@ body.v2 .portrait figcaption span{font-size:0.5rem}
     </select>
   </div>
   <svg id="tl" aria-label="연표"></svg>
-  <div class="credit">국경: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> (Seshat, CC BY 4.0), 단순화와 한글명 추가 가공. 국경은 여러 학설 가운데 하나이며 연 단위로 바뀝니다.</div>
+  <div class="credit">국경: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> (Seshat, CC BY 4.0), 해안선: Natural Earth, 단순화와 한글명 추가 가공. 국경은 여러 학설 가운데 하나이며 연 단위로 바뀝니다.</div>
 </footer>
 
 <div id="tip"></div>
@@ -811,6 +815,7 @@ body.v2 .portrait figcaption span{font-size:0.5rem}
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
 <script src="data/land.js"></script>
+<script src="data/isles.js"></script>
 <script src="data/names_ko.js"></script>
 <script src="data/polities_ko.js"></script>
 <script src="data/names_ko_pre.js"></script>
@@ -898,6 +903,7 @@ body.v2 .portrait figcaption span{font-size:0.5rem}
 <script src="data/events_add_77.js"></script>
 <script src="data/events_add_78.js"></script>
 <script src="data/events_add_79.js"></script>
+<script src="data/events_add_80.js"></script>
 <script src="data/details.js"></script>
 <script src="data/details_more.js"></script>
 <script src="data/details_kr.js"></script>
@@ -1046,6 +1052,7 @@ body.v2 .portrait figcaption span{font-size:0.5rem}
 <script src="data/details_recent_143.js"></script>
 <script src="data/details_recent_144.js"></script>
 <script src="data/details_recent_145.js"></script>
+<script src="data/details_recent_146.js"></script>
 <script src="data/tours.js"></script>
 <script src="data/tours_more.js"></script>
 <script src="data/tours_extra.js"></script>
@@ -1073,16 +1080,14 @@ const ERAS = [
   {name:"근현대", a:1776, b:2026, go:1919, win:5}];
 const eraOf = y => ERAS.findIndex(e => y >= e.a && y <= e.b);
 // 원본 국경 데이터의 이름 오류 바로잡기
-function fixName(i, q){
-  // 근세 몽골 고원이 'Golden Horde'(킵차크 칸국, 1502년 멸망)로 잘못 붙어 있음 → 북원(~1634), 할하 몽골(1635~)
-  if (i === 3 && q.n === "Golden Horde" && q.a >= 1547){ q.n = q.w = q.a < 1635 ? "Northern Yuan" : "Khalkha Mongols"; q.g = ""; }
-}
 const fy = y => y < 0 ? `기원전 ${-y}년` : `${y}년`;
 const fyShort = y => y < 0 ? `BC ${-y}` : `${y}`;
 const fdate = e => fy(e.y) + (e.m ? ` ${e.m}월` : "");
 const CATS = ["혁명","전쟁","외교","정치","경제·기술","한국사","재해"];
 const HAS_WD = Array.isArray(window.EVENTS_WD) && window.EVENTS_WD.length > 0;
 const DET = window.DETAILS || {};
+// 날짜(d)를 숫자로 적은 단계는 "1209년 7월 22일"처럼 보이게 바꾼다
+for (const D of Object.values(DET)) for (const s of D.steps || []) if (typeof s.d === "number") s.d = s.d > 0 && s.m ? `${fy(s.y)} ${s.m}월 ${s.d}일` : "";
 const TOURS = window.TOURS || {};
 const PEOPLE = (window.PEOPLE || []).slice().sort((a,b) => a.b - b.b);
 const byPid = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
@@ -1134,66 +1139,13 @@ function featsFor(y){
     sc.onload = () => {
       const t = window.BORDERS_CHUNKS[i];
       chunkFeats[i] = topojson.feature(t, Object.values(t.objects)[0]).features;
-      chunkFeats[i].forEach((f,k) => {
-        f.idx = i+":"+k;
-        const q = f.properties;
-        // 1950년 이후의 중화민국(타이완)은 중국과 별도 국가로 표시
-        if (q.n === "Republic of China" && q.a >= 1950){ q.n = "Taiwan"; q.w = "Taiwan"; q.g = ""; }
-        fixName(i, q);
-      });
+      chunkFeats[i].forEach((f,k) => { f.idx = i+":"+k; });
       delete window.BORDERS_CHUNKS[i];
-      const done = () => applyFix2(i, () => { d3.select("#loading").style("display","none"); renderPolities(); });
-      if (i === 3 || i === 4){
-        // 원본 데이터에 빠진 국경 공백(근세 인도·이란·시베리아, 1916~28 중국 북부 등) 보정분을 붙임
-        const fs = document.createElement("script"); fs.src = `data/borders_fill_e${i}.js`;
-        fs.onload = () => {
-          ((window.BORDERS_FILL || {})[i] || []).forEach((f,k) => { f.idx = `f${i}:`+k; fixName(i, f.properties); chunkFeats[i].push(f); });
-          done();
-        };
-        fs.onerror = done;
-        document.head.appendChild(fs);
-      } else if (i === 2){
-        // 중세 보정: 고려 서북부(강동 6주), 원 간섭기 고려
-        const fs = document.createElement("script"); fs.src = "data/borders_fix_e2.js";
-        fs.onload = () => {
-          const X = (window.BORDERS_FIX || {})[2];
-          if (X){
-            const rm = new Set(X.remove.map(r => r.n + "|" + r.a + "|" + r.b));
-            chunkFeats[i] = chunkFeats[i].filter(f => !rm.has(f.properties.n + "|" + f.properties.a + "|" + f.properties.b));
-            X.add.forEach((f,k) => { f.idx = "x2:"+k; chunkFeats[i].push(f); });
-          }
-          done();
-        };
-        fs.onerror = done;
-        document.head.appendChild(fs);
-      } else done();
+      d3.select("#loading").style("display","none"); renderPolities();
     };
     document.head.appendChild(sc);
   }
   return [];
-}
-
-// 국경 보정 2차(지도 검토 2026-12-17): 덧그리기(add)·위로 올리기(raise)·이름 바로잡기(rename)
-let fix2Wait = null;
-function applyFix2(i, cb){
-  if (!fix2Wait) fix2Wait = new Promise(res => {
-    const sc = document.createElement("script"); sc.src = "data/borders_fix2.js";
-    sc.onload = res; sc.onerror = res; document.head.appendChild(sc);
-  });
-  fix2Wait.then(() => {
-    const X = (window.BORDERS_FIX2 || {})[i];
-    if (X && chunkFeats[i]){
-      const hit = (r, q) => q.n === r.n && q.a >= r.a && q.b <= r.b;
-      X.rename.forEach(r => chunkFeats[i].forEach(f => { const q = f.properties; if (q.n === r.n && q.a === r.a && q.b === r.b){ q.n = q.w = r.to; q.g = ""; } }));
-      (X.retime || []).forEach(r => chunkFeats[i].forEach(f => { const q = f.properties; if (q.n === r.n && q.a === r.a && q.b === r.b){ q.a = r.na; q.b = r.nb; } }));
-      const rm = new Set((X.remove || []).map(r => r.n + "|" + r.a + "|" + r.b));
-      if (rm.size) chunkFeats[i] = chunkFeats[i].filter(f => !rm.has(f.properties.n + "|" + f.properties.a + "|" + f.properties.b));
-      X.add.forEach((f,k) => { f.idx = `y${i}:`+k; chunkFeats[i].push(f); });
-      const up = chunkFeats[i].filter(f => X.raise.some(r => hit(r, f.properties)));
-      chunkFeats[i] = chunkFeats[i].filter(f => !up.includes(f)).concat(up);
-    }
-    cb();
-  });
 }
 
 const LABEL_FIX = {"Golden Horde": [[1502, "킵차크 칸국 계승 세력"]], "Later Zhou": [[-750, "주(동주)"], [951, "후주"]]};
@@ -1256,28 +1208,57 @@ defs.html(`
   <pattern id="nodata" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="#2A4A5C"/><line x1="0" y1="0" x2="0" y2="6" stroke="#3A5E73" stroke-width="2.5"/></pattern>
   <marker id="ah-step" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#E0402F"/></marker>`);
 const g = svg.append("g");
-const gLand = g.append("g"), gSeam = g.append("g").attr("class","seams").attr("aria-hidden","true"), gPol = g.append("g"), gLab = g.append("g"), gPpl = g.append("g"), gLink = g.append("g"), gStory = g.append("g"), gEv = g.append("g");
+const gLand = g.append("g"), gSeam = g.append("g").attr("class","seams").attr("aria-hidden","true"), gPol = g.append("g"), gIsle = g.append("g"), gSea = g.append("g").attr("class","sea"), gLab = g.append("g"), gPpl = g.append("g"), gLink = g.append("g"), gStory = g.append("g"), gEv = g.append("g");
 let K = 1;
 
 function fit(){
   // 상단 바·하단 독·오른쪽 시트를 피해서 세계가 보이도록
   const sheetW = !isMobile() ? 440 : 0;
   projection.fitExtent([[20, 70], [W() - sheetW - 10, H() - 120]], {type:"Sphere"});
-  gPol.selectAll("*").remove(); gSeam.selectAll("*").remove(); gLab.selectAll("*").remove();
+  gPol.selectAll("*").remove(); gSeam.selectAll("*").remove(); gLab.selectAll("*").remove(); resetCoast();
   gLand.selectAll("path").data([land]).join("path").attr("class","land").attr("d", path)
     .on("mousemove", ev => showTip(ev, "<b>국가 기록 없음</b><br><small>이 시기 국경 데이터에 없는 땅 (부족·유목 사회 등)</small>"))
     .on("mouseleave", () => hideTip());
-  centroids.clear();
+  centroids.clear(); pathMemo.clear();
   render();
 }
-const zoom = d3.zoom().scaleExtent([1, 48]).on("zoom", ev => { g.attr("transform", ev.transform); K = ev.transform.k; d3.select("#nodata").attr("patternTransform", `scale(${1/K}) rotate(45)`); scaleMarks(); })
-  .on("end", () => { if (!state.story && typeof renderEvents === "function") renderEvents(); });   // 확대가 끝나면 보이는 사건 수를 다시 계산
+const zoom = d3.zoom().scaleExtent([1, 240]).on("zoom", ev => { g.attr("transform", ev.transform); K = ev.transform.k; d3.select("#nodata").attr("patternTransform", `scale(${1/K}) rotate(45)`); scaleMarks(); })
+  .on("end", () => { if (lodOf() !== lodNow) renderPolities(); else drawCoast(); if (!state.story && typeof renderEvents === "function") renderEvents(); });   // 확대가 끝나면 보이는 사건 수를 다시 계산
 svg.call(zoom).on("dblclick.zoom", null);
 d3.select("#zin").on("click", () => svg.transition().duration(350).call(zoom.scaleBy, 1.6));
 d3.select("#zout").on("click", () => svg.transition().duration(350).call(zoom.scaleBy, 1/1.6));
 d3.select("#zreset").on("click", () => svg.transition().duration(600).call(zoom.transform, homeTransform()));
 
 const centroids = new Map();
+// 같은 나라 도형을 두 번(이음매·본체) 계산하지 않도록 그림 경로를 기억해 둔다
+const pathMemo = new Map();
+// 넓게 볼 때는 화면에서 구별되지 않는 점을 건너뛰어 연도를 빨리 넘길 수 있게 한다(확대 단계 셋)
+const LOD_TOL = [.35, .08, .012];
+const lodOf = () => K < 3 ? 0 : K < 12 ? 1 : 2;
+let lodNow = 0;
+const lon180 = v => v > 179.9999 ? 179.9999 : v < -179.9999 ? -179.9999 : v;
+function lodRing(c, tol){
+  let d = "", lx = 1e9, ly = 1e9, n = 0; const last = c.length - 1;
+  for (let i = 0; i < last; i++){
+    const a = c[i], b = c[i+1], p = projection([lon180(a[0]), a[1]]);
+    if (Math.abs(p[0]-lx) + Math.abs(p[1]-ly) >= tol || n < 3 && i > last - 4){ d += (n ? "L" : "M") + p[0].toFixed(3) + "," + p[1].toFixed(3); lx = p[0]; ly = p[1]; n++; }
+    const l = Math.max(Math.abs(b[0]-a[0]), Math.abs(b[1]-a[1]));
+    if (l > 2) for (let j = 1, m = Math.ceil(l); j < m; j++){ const q = projection([lon180(a[0]+(b[0]-a[0])*j/m), a[1]+(b[1]-a[1])*j/m]); d += "L" + q[0].toFixed(3) + "," + q[1].toFixed(3); lx = q[0]; ly = q[1]; n++; }
+  }
+  return d + "Z";
+}
+// 날짜변경선(경도 180도)을 넘는 도형은 d3가 잘라 그리게 둔다
+const wide = r => { let a = 999, b = -999; for (const q of r){ if (q[0] < a) a = q[0]; if (q[0] > b) b = q[0]; } return b - a > 180; };
+const pathOf = f => {
+  const key = f.idx + "/" + lodNow; let d = pathMemo.get(key);
+  if (d === undefined){
+    const cs = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+    d = cs.map(c => wide(c[0]) ? path({type:"Polygon", coordinates:c}) : c.map(r => lodRing(r, LOD_TOL[lodNow])).join("")).join("");
+    if (pathMemo.size > 1500) pathMemo.clear(); pathMemo.set(key, d);
+  }
+  return d;
+};
+const lodFix = function(f){ if (this.__lod !== lodNow){ this.__lod = lodNow; this.setAttribute("d", pathOf(f)); } };
 function labelInfo(f){
   if (centroids.has(f.idx)) return centroids.get(f.idx);
   let best = f.geometry;
@@ -1295,22 +1276,106 @@ const hideTip = () => tip.style("display","none");
 
 function renderPolities(){
   const y = Math.min(state.year, BORDER_MAX);
+  lodNow = lodOf();
   const vis = featsFor(y).filter(f => f.properties.a <= y && f.properties.b >= y);
   gPol.selectAll("path.polity").data(vis, d => d.idx).join(
-    en => en.append("path").attr("class","polity").attr("d", path)
+    en => en.append("path").attr("class","polity")
       .on("mousemove", (ev,d) => showTip(ev, `<b>${esc(ko(d.properties.n))}</b><br><small>${esc(d.properties.n)}</small>`))
       .on("mouseleave", hideTip)
       .on("click", (ev,d) => { ev.stopPropagation(); selectPolity(d); })
-  ).order().attr("fill", d => colorOf(d.properties)).classed("sel", d => state.selPolity && d.properties.n === state.selPolity);
+  ).each(lodFix).order().attr("fill", d => colorOf(d.properties)).classed("sel", d => state.selPolity && d.properties.n === state.selPolity);
   // 이음매: 이웃 나라 사이 가는 틈(원본 국경을 따로 단순화해서 생긴 틈)을 각 나라 색으로 메움
-  gSeam.selectAll("path").data(vis, d => d.idx).join(en => en.append("path").attr("d", path))
-    .order().attr("fill", d => colorOf(d.properties)).attr("stroke", d => colorOf(d.properties));
+  gSeam.selectAll("path").data(vis, d => d.idx).join(en => en.append("path"))
+    .each(lodFix).order().attr("fill", d => colorOf(d.properties)).attr("stroke", d => colorOf(d.properties));
   // 작은 나라도 확대하면 이름이 나오도록 모든 나라에 이름표를 두고, 보이기는 scaleMarks가 화면 크기로 정함
   const labs = vis.map(f => ({f, ...labelInfo(f)})).filter(l => l.a > 0.02 && isFinite(l.c[0])).sort((a,b) => b.a - a.a)
     .filter((l, k, arr) => arr.findIndex(m => m.f.properties.n === l.f.properties.n) === k);   // 같은 이름은 가장 큰 조각에만
-  gLab.selectAll("text").data(labs, d => d.f.idx).join("text").attr("class","plabel")
+  gLab.selectAll("text.plabel").data(labs, d => d.f.idx).join("text").attr("class","plabel")
     .attr("x", d => d.c[0]).attr("y", d => d.c[1]).text(d => ko(d.f.properties.n));
+  drawCoast();
   scaleMarks();
+}
+
+// ───── 해안선과 섬 ─────
+// 나라 도형은 바다 쪽으로 조금 넉넉하게 그려 두고, 그 위에 바다를 덮어 해안선을 정확히 맞춘다.
+// 넓게 볼 때는 land.js(50m), 확대하면 화면에 보이는 구역만 data/detail/(10m)에서 불러온다. 작은 섬은 해마다 주인이 정해져 있다(isles.js).
+const DT = {rings:null, seaPath:null, low:null, tiles:{}, load:{}, key:""};
+const ISLE_NAMES = [["독도",131.867,37.241,45],["울릉도",130.865,37.505,25],["제주도",126.545,33.38,45],["거제도",128.63,34.87,90],["진도",126.25,34.47,90],["강화도",126.45,37.71,90],["백령도",124.68,37.95,45],["흑산도",125.43,34.66,60]];
+const pxDeg = () => projection.scale() * K * Math.PI / 180;
+function ringPath(c){ let d = ""; for (let i = 0; i < c.length; i++){ const p = projection(c[i]); d += (i ? "L" : "M") + p[0].toFixed(3) + "," + p[1].toFixed(3); } return d + "Z"; }
+// 구역 경계선(가로·세로 직선)은 지도 투영에서 휘므로 잘게 나눠 이웃 구역과 틈이 없게 한다
+function densify(c){ const r = [c[0]]; for (let i = 1; i < c.length; i++){ const a = c[i-1], b = c[i], l = Math.abs(a[0]-b[0]) + Math.abs(a[1]-b[1]); if (l > .25 && (Math.abs(a[0]-b[0]) < .0015 || Math.abs(a[1]-b[1]) < .0015)){ const m = Math.ceil(l / .25); for (let j = 1; j < m; j++) r.push([a[0]+(b[0]-a[0])*j/m, a[1]+(b[1]-a[1])*j/m]); } r.push(b); } return r; }
+function dec(a){ const r = []; let x = 0, y = 0; for (let i = 0; i < a.length; i += 2){ x += a[i]; y += a[i+1]; r.push([x/1000, y/1000]); } return r; }
+function resetCoast(){
+  DT.seaPath = null; DT.low = null; DT.key = "";
+  for (const t of Object.values(DT.tiles)){ t.sea = null; t.isl.forEach(o => { o.d = null; }); }
+  gSea.selectAll("*").remove(); gIsle.selectAll("*").remove();
+}
+function lowRings(){
+  if (!DT.rings) DT.rings = land.features ? land.features.flatMap(f => f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates) : land.geometry ? (land.geometry.type === "Polygon" ? [land.geometry.coordinates] : land.geometry.coordinates) : land.coordinates;
+  return DT.rings;
+}
+const isleOwner = (iv, y) => { for (let i = 0; i < iv.length; i += 3) if (iv[i] <= y && y <= iv[i+1]) return iv[i+2]; return -1; };
+// 화면에 보이는 20도 구역
+function tilesInView(){
+  const T = d3.zoomTransform(svg.node()), set = new Set();
+  for (let a = 0; a <= 8; a++) for (let b = 0; b <= 8; b++){
+    const q = projection.invert(T.invert([W()*a/8, H()*b/8]));
+    if (!q || !isFinite(q[0]) || Math.abs(q[0]) > 180 || Math.abs(q[1]) > 90) continue;
+    set.add(Math.min(17, Math.floor((q[0]+180)/20)) + "_" + Math.min(8, Math.floor((q[1]+90)/20)));
+  }
+  return [...set].filter(k => ISLES.tiles.includes(k));
+}
+function tileRect(k){
+  const [i, j] = k.split("_").map(Number), x0 = Math.max(-180, -180+i*20-.02), x1 = Math.min(180, -160+i*20+.02), y0 = -90+j*20-.02, y1 = Math.min(90, -70+j*20+.02);
+  return densify([[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]]);
+}
+function loadTile(k){
+  if (DT.load[k]) return; DT.load[k] = 1;
+  const sc = document.createElement("script"); sc.src = `data/detail/${k}.js`;
+  sc.onload = () => { const t = window.DETAIL[k]; delete window.DETAIL[k]; DT.tiles[k] = {o:t.o, sea:null, isl:t.i.map(([a, iv]) => ({a, iv, d:null, dk:k === "15_6" && Math.abs(dec(a)[0][0] - 131.867) < .02 && Math.abs(dec(a)[0][1] - 37.241) < .02}))}; drawCoast(); };
+  sc.onerror = () => { DT.load[k] = 0; sc.remove(); };   // 인터넷이 없으면 넓은 지도 해안선을 그대로 쓴다
+  document.head.appendChild(sc);
+}
+function drawCoast(){
+  if (!window.ISLES || state.view === "graph") return;
+  const y = Math.min(state.year, BORDER_MAX), fine = pxDeg() >= 11;
+  let keys = [], isl;
+  if (fine){ keys = tilesInView(); keys.forEach(k => { if (!DT.tiles[k]) loadTile(k); }); }
+  const ready = fine && keys.length && keys.every(k => DT.tiles[k]);
+  if (ready){
+    isl = [];
+    keys.forEach(k => { const t = DT.tiles[k];
+      if (!t.sea) t.sea = ringPath(tileRect(k)) + t.o.map(a => ringPath(densify(dec(a)))).join("");
+      t.isl.forEach(o => { if (!o.d) o.d = ringPath(dec(o.a)); isl.push(o); }); });
+  } else {
+    if (!DT.seaPath) DT.seaPath = path({type:"Sphere"}) + lowRings().map(c => d3.extent(c[0], q => q[0]).reduce((a, b) => b - a) > 180 ? path({type:"Polygon", coordinates:c}) : c.map(ringPath).join("")).join("");
+    if (!DT.low) DT.low = Object.entries(ISLES.low).map(([k, iv]) => ({iv, d:ringPath(lowRings()[k][0])}));
+    isl = DT.low;
+  }
+  const mode = ready ? keys.slice().sort().join() : "low";
+  gSea.selectAll("path").data(ready ? keys.map(k => ({k, d:DT.tiles[k].sea})) : [{k:"low", d:DT.seaPath}], d => d.k).join("path").attr("fill-rule","evenodd").attr("d", d => d.d);
+  if (DT.key !== mode + y){
+    DT.key = mode + y;
+    const by = new Map();
+    isl.forEach(o => { const w = isleOwner(o.iv, y); by.set(w, (by.get(w) || "") + o.d); });
+    const rows = [...by].map(([w, d]) => ({w, d, n:w < 0 ? null : ISLES.n[w]}));
+    const col = n => { const f = (chunkFeats[eraOf(y)] || []).find(f => f.properties.n === n && f.properties.a <= y && f.properties.b >= y); return colorOf(f ? f.properties : {n, w:n, g:"", a:y}); };
+    gIsle.selectAll("path").data(rows, d => d.w).join(en => en.append("path")
+        .on("mousemove", (ev, d) => showTip(ev, d.n ? `<b>${esc(ko(d.n))}</b><br><small>${esc(d.n)}</small>` : "<b>국가 기록 없음</b><br><small>이 시기 국경 데이터에 없는 땅 (부족·유목 사회 등)</small>"))
+        .on("mouseleave", hideTip)
+        .on("click", (ev, d) => { if (!d.n) return; ev.stopPropagation(); const f = (chunkFeats[eraOf(y)] || []).find(f => f.properties.n === d.n); if (f) selectPolity(f); }))
+      .attr("class", d => d.n ? "isle" : "isle none").attr("d", d => d.d)
+      .attr("fill", d => d.n ? col(d.n) : null).attr("stroke", d => d.n ? col(d.n) : null);
+  }
+  // 독도는 실제 크기로는 점보다 작아서, 충분히 확대하기 전에는 주인 색 점으로 보인다
+  const dk = fine && pxDeg() >= 45 && pxDeg() < 1500 ? isl.filter(o => o.dk) : [];
+  gLab.selectAll("circle.isle-dot").data(dk.slice(0, 1)).join("circle").attr("class","isle-dot").attr("pointer-events","none")
+    .attr("cx", projection([131.867, 37.241])[0]).attr("cy", projection([131.867, 37.241])[1]).attr("r", 2.4/K)
+    .attr("fill", o => { const w = isleOwner(o.iv, y), n = ISLES.n[w]; return n ? colorOf({n, w:n, g:"", a:y}) : "#3A5E73"; });
+  gLab.selectAll("text.isle-lab").data(ISLE_NAMES.filter(d => fine && pxDeg() >= d[3]), d => d[0]).join("text").attr("class","isle-lab")
+    .each(function(d){ const p = projection([d[1], d[2]]); d3.select(this).attr("x", p[0]).attr("y", p[1] + (d[0] === "독도" ? 16 : 4)/K); }).text(d => d[0])
+    .style("font-size", 11/K + "px").style("stroke-width", 3/K + "px");
 }
 
 function inWin(e){ return Math.abs(e.y - state.year) <= state.win && state.cats.has(e.cat) && (state.wd || e.src !== "wikidata"); }
@@ -1441,7 +1506,7 @@ function scaleMarks(){
   gPpl.selectAll("text.person-lab").attr("x", 8/K).attr("y", 3.5/K).style("font-size", (10/K)+"px").style("stroke-width", (3/K)+"px")
     .style("display", d => K >= 3 || state.selPerson === d.id ? null : "none");
   const fs = 11.5, placed = [];
-  gLab.selectAll("text").each(function(d){
+  gLab.selectAll("text.plabel").each(function(d){
     const screenA = d.a * K * K;
     let show = screenA > 700 || (d.f.properties.n === "Taiwan" && screenA > 120);
     if (show){

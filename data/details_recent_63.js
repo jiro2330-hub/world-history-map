@@ -2,7 +2,7 @@
 Object.assign(window.DETAILS, {
 
 lisbon: {
-  doc: {"kind": "유물", "img": "img/docs/lisbon_quake.jpg", "w": 865, "h": 775, "title": "리스본 대지진", "alt": "거친 바다에 배가 흔들리고 뒤로 도시가 불타는 판화", "note": "도시가 무너지고 불타는 동안 배들이 거친 물결에 흔들린다. 암스테르담의 레이니르 핑켈러스가 만든 판화로, 1755~1812년 사이의 것이다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Aardbeving_te_Lissabon,_1755,_RP-P-OB-64.534.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/lisbon_quake.jpg", "w": 865, "h": 775, "title": "리스본 대지진", "alt": "거친 바다에 배가 흔들리고 뒤로 도시가 불타는 판화", "note": "도시가 무너지고 불타는 동안 배들이 거친 물결에 흔들린다. 암스테르담의 레이니르 핑켈러스가 만든 판화로, 1755~1812년 사이의 것이다.", "credit": "암스테르담 국립미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Aardbeving_te_Lissabon,_1755,_RP-P-OB-64.534.jpg"},
   background:"18세기 중반 포르투갈의 수도 리스본은 브라질의 금과 다이아몬드, 아시아 무역으로 부유한 유럽 대항구였다. 도시 인구는 약 20만 명으로 유럽에서 손꼽히게 컸고, 화려한 왕궁과 교회, 막 지은 오페라 극장이 테주강 가에 늘어서 있었다. 포르투갈은 신앙심이 깊은 가톨릭 나라였고, 종교 재판소가 여전히 힘을 쓰고 있었다.",
   steps:[
     {y:1755,m:11,d:"1755년 11월 1일 오전 9시 40분",title:"모든 성인의 날",lat:38.71,lon:-9.14,zoom:9,

@@ -2,7 +2,7 @@
 Object.assign(window.DETAILS, {
 
 lepanto: {
-  doc: {"kind": "유물", "img": "img/docs/lepanto_fleets.jpg", "w": 1100, "h": 917, "title": "레판토 해전을 앞둔 두 함대", "alt": "초승달 모양으로 늘어선 함대와 줄지어 선 함대를 그린 판화", "note": "1571년 9월 16일, 해전을 앞둔 두 함대의 배치를 그린 판화. 초승달 모양이 오스만 함대다. 프란스 호헨베르흐가 1571~1573년에 쾰른에서 만들었다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Slag_bij_Lepanto,_1571,_RP-P-OB-78.785-62.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/lepanto_fleets.jpg", "w": 1100, "h": 917, "title": "레판토 해전을 앞둔 두 함대", "alt": "초승달 모양으로 늘어선 함대와 줄지어 선 함대를 그린 판화", "note": "1571년 9월 16일, 해전을 앞둔 두 함대의 배치를 그린 판화. 초승달 모양이 오스만 함대다. 프란스 호헨베르흐가 1571~1573년에 쾰른에서 만들었다.", "credit": "암스테르담 국립미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Slag_bij_Lepanto,_1571,_RP-P-OB-78.785-62.jpg"},
   background:"16세기 오스만 제국은 쉴레이만 대제 아래 헝가리를 차지하고 빈까지 위협했으며, 바다에서도 북아프리카의 해적 제독들과 함께 지중해를 휩쓸었다. 1570년 셀림 2세는 베네치아의 섬 키프로스를 침공했다. 교황 비오 5세는 서로 사이가 좋지 않던 스페인·베네치아·교황령·제노바·몰타 기사단 등을 설득해 '신성 동맹'을 만들었다.",
   steps:[
     {y:1570,m:9,d:"1570년 7~9월",title:"키프로스 침공",lat:35.17,lon:33.36,zoom:7,

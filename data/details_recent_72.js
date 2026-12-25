@@ -99,7 +99,7 @@ yellow_turban: {
 },
 
 wu_zetian: {
-  doc: {"kind": "유물", "img": "img/docs/tang_musician.jpg", "w": 992, "h": 1200, "title": "당나라의 악사 인형", "alt": "무릎을 꿇고 악기를 연주하는 자세의 흙 인형. 흑백 사진", "note": "측천무후가 살던 7세기 후반에 만들어 무덤에 넣은 흙 인형. 공개된 사진이 흑백이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E5%94%90_%E5%BD%A9%E7%B9%AA%E9%99%B6%E6%A8%82%E5%A5%B3%E4%BF%91-Female_Musician_MET_185580.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/tang_musician.jpg", "w": 992, "h": 1200, "title": "당나라의 악사 인형", "alt": "무릎을 꿇고 악기를 연주하는 자세의 흙 인형. 흑백 사진", "note": "측천무후가 살던 7세기 후반에 만들어 무덤에 넣은 흙 인형. 공개된 사진이 흑백이다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:%E5%94%90_%E5%BD%A9%E7%B9%AA%E9%99%B6%E6%A8%82%E5%A5%B3%E4%BF%91-Female_Musician_MET_185580.jpg"},
   background:"7세기 당나라는 태종의 '정관의 치'로 안정을 찾았다. 여성은 정치의 전면에 나설 수 없었지만, 북방 유목 문화의 영향이 남은 당 귀족 사회에서는 여성의 활동이 비교적 자유로웠다. 산서성 출신 목재 상인의 딸 무조는 14세에 태종의 후궁으로 궁에 들어갔다.",
   steps:[
     {y:637,m:6,d:"637년 무렵",title:"태종의 후궁",lat:34.27,lon:108.9,zoom:6,
@@ -195,7 +195,7 @@ xuanzang: {
 },
 
 macartney: {
-  doc: {"kind": "유물", "img": "img/docs/qianlong_tour.jpg", "w": 1100, "h": 533, "title": "건륭제의 남쪽 순행", "alt": "운하에 큰 배가 떠 있고 강가에 사람들이 늘어선 그림", "note": "매카트니를 맞은 건륭제가 젊은 시절인 1751년에 쑤저우로 가는 모습. 궁정 화가 서양이 1770년에 그렸다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E5%BE%90%E6%8F%9A_%E7%AD%89_%E4%B9%BE%E9%9A%86%E5%8D%97%E5%B7%A1%E5%9C%96_%EF%BC%88%E7%AC%AC%E5%85%AD%E5%8D%B7%EF%B9%95%E5%A4%A7%E9%81%8B%E6%B2%B3%E8%87%B3%E8%98%87%E5%B7%9E%EF%BC%89_%E5%8D%B7-The_Qianlong_Emperor%27s_Southern_Inspection_Tour,_Scroll_Six-_Entering_Suzhou_along_the_Grand_Canal_MET_DP105240_CRD.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/qianlong_tour.jpg", "w": 1100, "h": 533, "title": "건륭제의 남쪽 순행", "alt": "운하에 큰 배가 떠 있고 강가에 사람들이 늘어선 그림", "note": "매카트니를 맞은 건륭제가 젊은 시절인 1751년에 쑤저우로 가는 모습. 궁정 화가 서양이 1770년에 그렸다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E5%BE%90%E6%8F%9A_%E7%AD%89_%E4%B9%BE%E9%9A%86%E5%8D%97%E5%B7%A1%E5%9C%96_%EF%BC%88%E7%AC%AC%E5%85%AD%E5%8D%B7%EF%B9%95%E5%A4%A7%E9%81%8B%E6%B2%B3%E8%87%B3%E8%98%87%E5%B7%9E%EF%BC%89_%E5%8D%B7-The_Qianlong_Emperor%27s_Southern_Inspection_Tour,_Scroll_Six-_Entering_Suzhou_along_the_Grand_Canal_MET_DP105240_CRD.jpg"},
   background:"18세기 영국은 중국에서 차·비단·도자기를 많이 사 갔지만 중국은 영국 물건을 거의 사지 않아 은이 중국으로 흘러갔다. 청은 1757년부터 서양 무역을 광저우 한 곳에서, 정해진 상인 조합(공행)을 통해서만 하게 했다. 산업혁명으로 힘을 키운 영국은 이 제한을 풀고 정식 외교 관계를 맺고 싶어 했다.",
   steps:[
     {y:1757,m:6,d:"1757년",title:"광저우 일구통상",lat:23.13,lon:113.26,zoom:6,

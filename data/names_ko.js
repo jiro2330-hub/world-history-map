@@ -67,3 +67,43 @@ Object.assign(window.NAMES_KO, {
 "Byeonhan":"변한(가야 연맹)","Dong-okjeo":"동옥저","Dongye":"동예","Liaodong":"요동국","Hubaekje":"후백제",
 "Manchukuo":"만주국(일본의 괴뢰국)","Kingdom of Hawaii":"하와이 왕국","Republic of Hawaii":"하와이 공화국"
 });
+// 지도 검토 2026-12-25에서 바로잡은 이름
+Object.assign(window.NAMES_KO, {
+"Argentine Republic": "아르헨티나",
+"British East India Company": "영국 동인도 회사",
+"Nogai Horde": "노가이 칸국",
+"Uqaylid Dynasty": "우카일 왕조",
+"Principality of Volhynia": "볼히니아 공국",
+"Marinid Sultanate": "마린 왕조",
+"Territory of Papua and New Guinea": "파푸아뉴기니(오스트레일리아 관할)",
+"Third Intermediate Period of Egypt": "이집트 제3중간기",
+"Denmark": "덴마크",
+"Sultanate of Muscat and Oman": "무스카트 오만",
+"Kingdom of the Lombards": "랑고바르드 왕국",
+"Jalayirid Sultanate": "잘라이르 왕조",
+"Kingdom of Hungary (1920-1946)": "헝가리 왕국",
+"Kingdom of Greece": "그리스 왕국",
+"Second Hellenic Republic": "그리스 제2공화국",
+"Kingdom of Bulgaria": "불가리아 왕국",
+"Kingdom of Romania": "루마니아 왕국",
+"Đại Việt": "대월",
+"Principality of Serbia": "세르비아 공국",
+"Kingdom of Serbia": "세르비아 왕국",
+"Republic of Nicaragua": "니카라과",
+"Kingdom of Kartli-Kakheti": "카르틀리-카헤티 왕국",
+"Colony of Natal": "나탈 식민지(영국)",
+"Republic of Haiti": "아이티 공화국",
+"Grand Duchy of Tuscany": "토스카나 대공국",
+"Dutch Ceylon": "네덜란드령 실론",
+"Syrian opposition": "시리아 반군",
+"Kingdom of Naples": "나폴리 왕국",
+"Taifa of Córdoba": "코르도바 타이파",
+"Republic of Mali": "말리",
+"Grand Principality of Moscow": "모스크바 대공국",
+"British Cameroons": "영국령 카메룬",
+"French New Caledonia": "프랑스령 뉴칼레도니아"
+});
+// 섬나라 이름
+Object.assign(window.NAMES_KO, {"Maldives": "몰디브", "Solomon Islands": "솔로몬 제도", "Kiribati": "키리바시", "Bahamas": "바하마", "Vanuatu": "바누아투", "Marshall Islands": "마셜 제도", "Federated States of Micronesia": "미크로네시아 연방", "Cook Islands": "쿡 제도(뉴질랜드와 자유 연합)", "Tonga": "통가", "Seychelles": "세이셸", "Tuvalu": "투발루", "Palau": "팔라우", "Saint Vincent and the Grenadines": "세인트빈센트 그레나딘", "Saint Kitts and Nevis": "세인트키츠 네비스", "Samoa": "사모아", "Antigua and Barbuda": "앤티가 바부다", "Niue": "니우에(뉴질랜드와 자유 연합)", "Grenada": "그레나다", "Nauru": "나우루", "Sao Tome and Principe": "상투메 프린시페"});
+// 비어 있던 해를 채우며 넣은 이름
+Object.assign(window.NAMES_KO, {"British Nigeria":"영국령 나이지리아","Second Turkic Khaganate":"후돌궐","Zubayrids":"이븐 알주바이르의 칼리프 세력","Kingdom of Odoacer":"오도아케르의 이탈리아 왕국"});

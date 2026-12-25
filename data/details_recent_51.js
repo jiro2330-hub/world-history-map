@@ -270,7 +270,7 @@ wiman: {
 },
 
 han: {
-  doc: {"kind": "유물", "img": "img/docs/han_dancer.jpg", "w": 900, "h": 1200, "title": "한나라의 춤추는 여인", "alt": "긴 소매를 뒤로 넘기며 몸을 숙인 여인의 흙 인형", "note": "기원전 2세기에 만들어 무덤에 함께 넣은 흙 인형. 긴 소매를 어깨 너머로 던지는 순간을 담았다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E6%BC%A2_%E5%BD%A9%E7%B9%AA%E9%99%B6%E8%88%9E%E4%BF%91-Female_Dancer_MET_DP342424.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/han_dancer.jpg", "w": 900, "h": 1200, "title": "한나라의 춤추는 여인", "alt": "긴 소매를 뒤로 넘기며 몸을 숙인 여인의 흙 인형", "note": "기원전 2세기에 만들어 무덤에 함께 넣은 흙 인형. 긴 소매를 어깨 너머로 던지는 순간을 담았다.", "credit": "메트로폴리탄 미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E6%BC%A2_%E5%BD%A9%E7%B9%AA%E9%99%B6%E8%88%9E%E4%BF%91-Female_Dancer_MET_DP342424.jpg"},
   background:"기원전 221년 진시황이 중국을 처음 통일했지만, 가혹한 법과 끝없는 토목 공사에 백성들이 지쳤다. 기원전 210년 진시황이 죽자 이듬해 진승·오광의 난을 시작으로 곳곳에서 반란이 일어났다. 반란군 가운데 옛 초나라 명문가의 항우와 시골 하급 관리 출신 유방이 두각을 나타냈다.",
   steps:[
     {y:-209,m:7,d:"기원전 209년",title:"진승·오광의 난",lat:33.5,lon:117.0,zoom:6,

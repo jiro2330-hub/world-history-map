@@ -148,7 +148,7 @@ wahhabi1744: {
 },
 
 catherine1762: {
-  doc: {"kind": "유물", "img": "img/docs/catherine_ii.jpg", "w": 434, "h": 703, "title": "예카테리나 2세의 초상", "alt": "꽃 장식 테두리 안의 여제 옆얼굴 판화", "note": "다스리던 때인 1773년에 프랑스에서 만든 판화.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Portret_van_Catharina_II_van_Rusland,_RP-P-OB-63.791.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/catherine_ii.jpg", "w": 434, "h": 703, "title": "예카테리나 2세의 초상", "alt": "꽃 장식 테두리 안의 여제 옆얼굴 판화", "note": "다스리던 때인 1773년에 프랑스에서 만든 판화.", "credit": "암스테르담 국립미술관 소장", "url": "https://commons.wikimedia.org/wiki/File:Portret_van_Catharina_II_van_Rusland,_RP-P-OB-63.791.jpg"},
   background:"표트르 대제 이후 러시아에서는 황제 자리를 두고 근위대가 움직이는 궁정 쿠데타가 자주 일어났다. 1762년 1월 즉위한 표트르 3세는 프로이센의 프리드리히 2세를 숭배해, 7년 전쟁에서 거의 이긴 프로이센과의 싸움을 그대로 끝내고 점령지도 돌려주었다. 그는 군대에 프로이센식 제도를 강요하고 교회 재산에도 손을 대 근위대와 성직자의 미움을 샀다. 반면 아내 예카테리나는 러시아어와 정교회를 열심히 익혀 궁정의 신망을 얻고 있었다.",
   steps:[
     {y:1762,m:7,d:"1762년 6월 28일(구력, 신력 7월 9일)",title:"근위대 쿠데타",lat:59.9398,lon:30.3146,zoom:12,
