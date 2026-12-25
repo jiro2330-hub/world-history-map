@@ -47,6 +47,10 @@ a{color:var(--ink);text-decoration-color:var(--now);text-underline-offset:3px}
 .plabel{font-weight:650;fill:#14202A;paint-order:stroke;stroke:rgba(255,255,255,.5);stroke-linejoin:round;text-anchor:middle;pointer-events:none;letter-spacing:-.01em}
 .ev{cursor:pointer;stroke:#fff;vector-effect:non-scaling-stroke}
 .ev.wd{fill:#fff !important}
+.ev.later{fill:#fff !important}
+.item>i.later,.range i.later{background:#fff !important;box-shadow:inset 0 0 0 2.5px currentColor}
+.range i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 0;vertical-align:-1px;background:currentColor}
+.range .key{display:block;margin-top:4px}
 .pulse{fill:none;stroke:var(--now);vector-effect:non-scaling-stroke;pointer-events:none;animation:pulse 1.8s ease-out infinite}
 @keyframes pulse{0%{opacity:.95;stroke-width:2.5}100%{opacity:0;stroke-width:.5}}
 .link{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
@@ -904,6 +908,8 @@ body.v2 .portrait figcaption span{font-size:0.5rem}
 <script src="data/events_add_78.js"></script>
 <script src="data/events_add_79.js"></script>
 <script src="data/events_add_80.js"></script>
+<script src="data/events_add_81.js"></script>
+<script src="data/events_add_82.js"></script>
 <script src="data/details.js"></script>
 <script src="data/details_more.js"></script>
 <script src="data/details_kr.js"></script>
@@ -1053,6 +1059,8 @@ body.v2 .portrait figcaption span{font-size:0.5rem}
 <script src="data/details_recent_144.js"></script>
 <script src="data/details_recent_145.js"></script>
 <script src="data/details_recent_146.js"></script>
+<script src="data/details_recent_147.js"></script>
+<script src="data/details_recent_148.js"></script>
 <script src="data/tours.js"></script>
 <script src="data/tours_more.js"></script>
 <script src="data/tours_extra.js"></script>
@@ -1380,6 +1388,9 @@ function drawCoast(){
 
 function inWin(e){ return Math.abs(e.y - state.year) <= state.win && state.cats.has(e.cat) && (state.wd || e.src !== "wikidata"); }
 function isCur(e){ return e.y === state.year && (state.month === 0 || !e.m || e.m === state.month); }
+// 지금 보는 때보다 나중에 일어나는 사건 — 속이 빈 점으로 그린다
+const isLater = e => e.y > state.year || (e.y === state.year && state.month > 0 && e.m > state.month);
+const laterTxt = e => { const n = e.y - state.year - (state.year < 0 && e.y > 0 ? 1 : 0); return !isLater(e) ? "" : n ? `${n}년 뒤의 일` : `${e.m - state.month}달 뒤의 일`; };
 const nowT = () => state.year + (state.month ? (state.month-1)/12 : 0.5);
 
 function renderPeopleMap(){
@@ -1423,16 +1434,16 @@ function renderEvents(){
       .on("click", (ev,d) => { ev.stopPropagation(); selectEvent(d.id, false); });
     gg.append("circle").attr("class","pulse");
     gg.append("circle").attr("class","ev")
-      .on("mousemove", (ev,d) => showTip(ev, `<b>${esc(d.title)}</b><br><small>${fdate(d)}${d.place ? ", "+esc(d.place) : ""}</small>${DET[d.id] ? "<br><small>상세 이야기 있음</small>" : ""}`))
+      .on("mousemove", (ev,d) => showTip(ev, `<b>${esc(d.title)}</b><br><small>${fdate(d)}${d.place ? ", "+esc(d.place) : ""}</small>${isLater(d) ? `<br><small>${laterTxt(d)}</small>` : ""}${DET[d.id] ? "<br><small>상세 이야기 있음</small>" : ""}`))
       .on("mouseleave", hideTip)
       .on("click", (ev,d) => { ev.stopPropagation(); selectEvent(d.id, false); });
     return gg;
   });
   grp.attr("transform", d => `translate(${xy(d)})`)
      .style("opacity", d => (sel && (d.id === sel.id || extra.includes(d))) || isCur(d) ? 1 : sel ? .22 : Math.max(.4, 1 - Math.abs(d.t - nowT())/(state.win+1)*.65));
-  grp.select("circle.ev").attr("fill", d => catColor(d.cat)).classed("wd", d => d.src === "wikidata")
-     .style("stroke", d => d.src === "wikidata" ? catColor(d.cat) : null)
-     .style("stroke-width", d => d.src === "wikidata" ? "2.2px" : (sel && d.id === sel.id ? "3px" : "1.5px"));
+  grp.select("circle.ev").attr("fill", d => catColor(d.cat)).classed("wd", d => d.src === "wikidata").classed("later", isLater)
+     .style("stroke", d => d.src === "wikidata" || isLater(d) ? catColor(d.cat) : null)
+     .style("stroke-width", d => isLater(d) ? (sel && d.id === sel.id ? "4px" : "3px") : d.src === "wikidata" ? "2.2px" : (sel && d.id === sel.id ? "3px" : "1.5px"));
   grp.select("circle.pulse").style("display", d => isCur(d) || (sel && d.id === sel.id) ? null : "none");
   grp.sort((a,b) => (isCur(a) - isCur(b)) || ((sel && a.id === sel.id) - (sel && b.id === sel.id)));
   renderLinks(sel);
@@ -1542,7 +1553,7 @@ const fmtMD = e => e.m ? `${e.m}월` : "";
 function renderList(){
   const vis = EV.filter(inWin);
   const box = d3.select("#p-list").html("");
-  box.append("div").attr("class","range").html(state.win === 0 ? `<b>${fy(state.year)}</b>의 사건 ${vis.length}개` : `<b>${fy(state.year-state.win)}</b>부터 <b>${fy(state.year+state.win)}</b>까지 사건 ${vis.length}개`);
+  box.append("div").attr("class","range").html(state.win === 0 ? `<b>${fy(state.year)}</b>의 사건 ${vis.length}개` : `<b>${fy(state.year-state.win)}</b>부터 <b>${fy(state.year+state.win)}</b>까지 사건 ${vis.length}개` + (vis.some(isLater) ? `<span class="key"><i></i>지난 일과 그해 일 &nbsp; <i class="later"></i>아직 일어나지 않은 일</span>` : ""));
   const alivePeople = PEOPLE.filter(p => alive(p, state.year));
   if (alivePeople.length && state.people){
     const pw = box.append("div").attr("class","ppl-wrap");
@@ -1560,7 +1571,7 @@ function renderList(){
     }
     const it = box.append("div").attr("class","item"+(isCur(e) ? " cur" : "")+(state.sel === e.id ? " sel" : "")).attr("tabindex",0)
       .on("click", () => selectEvent(e.id, false)).on("keydown", ev => { if (ev.key === "Enter") selectEvent(e.id, false); });
-    it.append("i").attr("class", e.src === "wikidata" ? "wd" : null).style("background", catColor(e.cat)).style("color", catColor(e.cat));
+    it.append("i").attr("class", isLater(e) ? "later" : e.src === "wikidata" ? "wd" : null).style("background", catColor(e.cat)).style("color", catColor(e.cat));
     const tx = it.append("div");
     tx.append("div").attr("class","t").html(esc(e.title) + (DET[e.id] ? `<span class="badge-d">상세</span>` : ""));
     tx.append("div").attr("class","s").text((e.place ? e.place+". " : "") + (e.sum || ""));

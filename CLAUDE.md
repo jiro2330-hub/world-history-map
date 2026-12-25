@@ -16,6 +16,7 @@
    - 검증 묶음: researcher → fact-checker → neutrality-reviewer → map-reviewer → red-team
    - 지도 검토 묶음: map-reviewer → neutrality-reviewer → design-ux → red-team
    - 영어판 작업이 시작된 뒤에는 매 묶음에서 red-team 앞에 localizer를 넣는다.
+   - **모든 묶음은 검토까지 한 번에 한다**(사용자, 2026-12-25). 글을 쓴 뒤 자료와 다시 대조하고, 양쪽 견해·저작권·지도 위치·화면 재생을 확인해 고친 다음에만 넘긴다. 검토에서 고친 것은 보고에 적는다.
 3. 아래 "검사"를 모두 통과시키고, `sw.js`의 VERSION을 올린다(형식 `whm-YYYY-MM-DD-NNN`, NNN은 앞 값 +1).
 4. `docs/검증목록.md`에서 이번 묶음 8건을 `[x]`로 표시하고 "검증 기록"에 한 줄을 더한다. 새 사건이면 `docs/진행목록.md`의 "사건 추가 완료"에 한 줄을 더한다.
 5. 총괄 보고를 한국어로 짧게 쓴다.
