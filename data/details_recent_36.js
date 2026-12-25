@@ -187,6 +187,7 @@ encyclopedie: {
 },
 
 daedong: {
+  doc: {"kind": "유물", "img": "img/docs/sangpyeong_coin.jpg", "w": 550, "h": 490, "title": "상평통보", "alt": "가운데 네모난 구멍이 뚫린 청동 동전", "note": "조선 후기에 널리 쓰인 동전. 대동법은 지역에 따라 쌀 대신 베나 동전으로도 내게 했다. 이 동전을 만든 해는 알려져 있지 않다.", "credit": "국립중앙박물관 소장 · 공공누리 제1유형(출처표시)", "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=8536"},
   background:"조선의 백성은 땅에 매기는 세금 말고도 집집마다 지방 특산물을 공물로 바쳐야 했다. 그 지방에서 나지 않는 물건까지 바치라는 일이 잦았고, 중간에서 공물을 대신 바치고 몇 배·몇십 배 값을 받아 내는 '방납'의 폐단이 심했다. 임진왜란으로 농토가 황폐해지자 백성의 고통은 더 커졌다.",
   steps:[
     {y:1608,m:5,d:"1608년 5월",title:"경기 선혜법",lat:37.57,lon:126.97,zoom:7,

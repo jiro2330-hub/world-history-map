@@ -81,6 +81,7 @@ paraguay_war: {
 },
 
 daewongun: {
+  doc: {"kind": "유물", "img": "img/docs/dangbaekjeon.jpg", "w": 820, "h": 640, "title": "당백전", "alt": "네모난 구멍이 뚫린 큰 동전 스무 닢", "note": "흥선대원군이 경복궁을 다시 지을 돈을 마련하려고 1866년에 만든 동전. 이름은 상평통보의 100배였지만 실제 값은 대여섯 배뿐이어서 물가가 크게 올랐다.", "credit": "국립중앙박물관 소장 · 공공누리 제1유형(출처표시)", "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=2256"},
   background:"60여 년 동안 안동 김씨 등 몇몇 가문이 권력을 쥔 세도 정치가 이어지며 매관매직과 삼정의 문란으로 백성의 삶이 무너졌다. 왕족이지만 세도 가문의 눈을 피해 몸을 낮추고 살던 흥선군 이하응은 철종이 후사 없이 죽을 때를 대비해 왕실 어른인 조대비와 손을 잡았다.",
   steps:[
     {y:1863,m:12,d:"1863년 12월 (음력)",title:"열두 살 왕",lat:37.578,lon:126.977,zoom:8,

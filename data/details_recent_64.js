@@ -2,6 +2,7 @@
 Object.assign(window.DETAILS, {
 
 koxinga: {
+  doc: {"kind": "유물", "img": "img/docs/tainan_forts.jpg", "w": 1100, "h": 841, "title": "대만의 네덜란드 요새", "alt": "바다에 배가 떠 있고 뭍에 성과 마을이 있는 그림 지도", "note": "네덜란드가 타이난에 세운 두 요새를 사슴 가죽에 그린 지도. 정성공이 빼앗은 뒤 100년도 더 지난 19세기의 그림으로 본다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E4%BD%9A%E5%90%8D_%E5%8F%B0%E5%8D%97%E5%9C%B0%E5%8D%80%E8%8D%B7%E8%98%AD%E5%9F%8E%E5%A0%A1--Forts_Zeelandia_and_Provintia_and_the_City_of_Tainan_MET_DP351510.jpg"},
   background:"정성공은 1624년 일본 히라도에서 중국 푸젠의 해상 무역왕 정지룡과 일본인 어머니 사이에서 태어났다. 1644년 명나라가 무너지자 남쪽의 명 황족들이 차례로 황제를 세우며 청에 맞섰고, 융무제는 정성공에게 황실 성씨 '주(朱)'를 내려 '국성야(國姓爺)'라 불렸다. 유럽인들은 이를 '콕싱아'라고 불렀다. 한편 대만 남부에는 1624년부터 네덜란드 동인도회사가 젤란디아 요새를 쌓고 사슴 가죽과 설탕, 중국·일본 무역의 거점으로 삼고 있었다.",
   steps:[
     {y:1646,m:11,d:"1646년",title:"아버지와 다른 길",lat:24.9,lon:118.6,zoom:7,

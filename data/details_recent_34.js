@@ -182,6 +182,7 @@ brazil_indep: {
 },
 
 greek_indep: {
+  doc: {"kind": "유물", "img": "img/docs/navarino_map.jpg", "w": 975, "h": 740, "title": "나바리노 해전 지도", "alt": "만 안에 줄지어 선 함대를 그린 채색 지도", "note": "1827년 10월 20일 나바리노만에서 연합 함대가 오스만·이집트 함대와 맞선 해전. 그해 벨기에의 신문에 실린 지도다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Zeeslag_bij_Navarino,_1827,_RP-P-2018-611.jpg"},
   background:"그리스는 15세기부터 400년 가까이 오스만 제국의 지배를 받았다. 프랑스 혁명의 자유 사상과 고대 그리스에 대한 유럽의 동경이 퍼지면서, 1814년 오데사의 그리스 상인들이 비밀 결사 '필리키 에테리아(우애회)'를 만들어 봉기를 준비했다.",
   steps:[
     {y:1821,m:3,d:"1821년 3월",title:"봉기",lat:37.5,lon:22.4,zoom:6,

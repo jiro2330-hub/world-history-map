@@ -315,6 +315,7 @@ teotihuacan: {
 },
 
 nanbeichao: {
+  doc: {"kind": "유물", "img": "img/docs/wei_maitreya.jpg", "w": 900, "h": 1200, "title": "북위의 금동 미륵불", "alt": "두 팔을 벌리고 선 금빛 불상", "note": "북위가 다스리던 486년에 만든 높이 140센티미터의 불상. 문명태후를 기려 만들었다는 글이 새겨져 있다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E9%AD%8F%E5%A4%AA%E5%92%8C%E5%8D%81%E5%B9%B4_%E9%9D%92%E9%8A%85%E9%8E%8F%E9%87%91%E5%BD%8C%E5%8B%92%E4%BD%9B%E5%83%8F-Buddha_Maitreya_(Mile_fo)_MET_DP170102.jpg"},
   background:"311년 흉노가 서진의 수도 낙양을 함락한 뒤, 중국 북쪽은 흉노·선비·저·강·갈 등 여러 민족이 세운 나라들이 엎치락뒤치락하는 '5호 16국' 시대가 되었다. 한족 왕조는 남쪽 건강(난징)으로 옮겨 동진을 세웠다. 북방 초원에서는 선비족의 탁발부가 힘을 키웠다.",
   steps:[
     {y:311,m:7,d:"311년",title:"영가의 난",lat:34.62,lon:112.45,zoom:7,

@@ -138,6 +138,7 @@ goguryeo_fall: {
 },
 
 baekje_fall: {
+  doc: {"kind": "유물", "img": "img/docs/gyeyu_stele.jpg", "w": 799, "h": 1200, "title": "계유명 아미타불비상", "alt": "가운데 부처와 둘레의 보살들을 새긴 네모난 돌", "note": "백제가 멸망한 뒤인 673년에 만든 것으로 본다. 불상을 만드는 데 함께한 사람들의 이름과 관직이 새겨져 있다.", "credit": "국립중앙박물관 소장 · 공공누리 제1유형(출처표시)", "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=1934"},
   background:"7세기 중반 삼국은 서로 치열하게 싸웠다. 백제 의자왕은 642년 신라의 대야성 등 40여 성을 빼앗았다. 대야성에서 딸과 사위를 잃은 신라의 김춘추는 고구려에 도움을 청했다가 거절당하자 당으로 건너가 648년 동맹을 맺었다. 당은 고구려를 치기 전에 먼저 백제를 없애기로 했다.",
   steps:[
     {y:642,m:8,d:"642년",title:"대야성 함락",lat:35.57,lon:128.17,zoom:8,

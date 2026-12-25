@@ -2,6 +2,7 @@
 Object.assign(window.DETAILS, {
 
 atlantic_slave: {
+  doc: {"kind": "유물", "img": "img/docs/slave_trade_print.jpg", "w": 756, "h": 1200, "title": "노예를 사고파는 상인들", "alt": "바닷가에서 두 상인이 흥정하고, 한 여성이 눈을 가린 채 몸을 숙인 판화", "note": "한 여성이 손으로 눈을 가린 채 팔려 가는 장면. 멀리 돛배가 보인다. 1758~1829년 사이에 암스테르담에서 만든 판화로, 실제 장면을 기록한 것이 아니라 화가가 꾸며 그린 것이다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Slavenhandel,_RP-P-OB-47.528.jpg"},
   background:"16세기 포르투갈과 스페인이 아메리카에 사탕수수 농장을 세우면서, 원주민이 전염병과 강제 노동으로 크게 줄자 아프리카에서 사람을 사 와 일을 시키기 시작했다. 유럽의 총·천·술이 아프리카로, 아프리카 사람들이 아메리카로, 아메리카의 설탕·담배·면화가 유럽으로 가는 '삼각 무역'이 만들어졌다.",
   steps:[
     {y:1526,m:1,d:"16세기",title:"브라질의 사탕수수",lat:-8.05,lon:-34.9,zoom:4,
@@ -37,6 +38,7 @@ atlantic_slave: {
 },
 
 glorious: {
+  doc: {"kind": "유물", "img": "img/docs/william_landing_1688.jpg", "w": 973, "h": 826, "title": "영국에 상륙하는 오라녜 공 빌럼", "alt": "배가 가득한 바닷가에 병사들이 내리는 판화", "note": "1688년 11월 빌럼(윌리엄 3세)의 함대가 영국 토베이에 닿은 장면. 1691년 네덜란드에서 만든 20장짜리 연작 가운데 넷째 그림이다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Aankomst_van_prins_Willem_III_in_Engeland,_1688,_RP-P-OB-82.555.jpg"},
   background:"영국은 1640년대 내전에서 찰스 1세를 처형하고 공화정을 겪은 뒤 1660년 왕정으로 돌아갔다. 1685년 왕이 된 제임스 2세는 가톨릭 신자로, 의회의 반대에도 가톨릭 신자를 군대와 관직에 앉혔다. 1688년 6월 아들이 태어나 가톨릭 왕조가 이어질 처지가 되자, 의회 지도자들이 움직였다.",
   steps:[
     {y:1688,m:6,d:"1688년 6월",title:"7인의 초청장",lat:51.5,lon:-0.13,zoom:6,

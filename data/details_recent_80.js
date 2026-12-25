@@ -240,6 +240,7 @@ naseon1654: {
 },
 
 kangxi1669: {
+  doc: {"kind": "유물", "img": "img/docs/kangxi_tour.jpg", "w": 1100, "h": 503, "title": "강희제의 남쪽 순행", "alt": "험한 산 아래로 행렬이 지나는 청록빛 그림", "note": "1689년 강희제가 남쪽을 돌아볼 때 태산에 들른 모습. 왕휘와 제자들이 1698년 무렵에 그린 열두 두루마리 가운데 셋째다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E7%8E%8B%E7%BF%AC_%E7%AD%89_%E5%BA%B7%E7%86%99%E5%8D%97%E5%B7%A1%E5%9C%96_%EF%BC%88%E5%8D%B7%E4%B8%89-_%E6%BF%9F%E5%8D%97%E8%87%B3%E6%B3%B0%E5%B1%B1%EF%BC%89_%E5%8D%B7-The_Kangxi_Emperor%27s_Southern_Inspection_Tour,_Scroll_Three-_Jinan_to_Mount_Tai_MET_DP105303_CRD.jpg"},
   background:"1644년 북경에 들어온 청은 어린 순치제를 대신해 도르곤이 섭정했다. 순치제는 친정 뒤 1661년 천연두로 젊은 나이에 죽으면서, 7살의 셋째 아들 현엽(강희제)을 후계로 삼고 만주인 대신 네 명을 섭정으로 지명했다. 네 대신은 순치제가 받아들인 한족식 제도를 되돌리고 만주 전통을 강화했다.",
   steps:[
     {y:1661,m:2,d:"1661년 2월",title:"네 섭정",lat:39.916,lon:116.397,zoom:9,

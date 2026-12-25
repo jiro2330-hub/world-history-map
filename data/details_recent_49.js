@@ -229,6 +229,7 @@ goguryeo_buddhism: {
 },
 
 constantinople: {
+  doc: {"kind": "유물", "img": "img/docs/constantine_head.jpg", "w": 900, "h": 1200, "title": "콘스탄티누스 대제의 두상", "alt": "짧은 앞머리를 한 큰 대리석 두상의 옆모습", "note": "325~370년 무렵에 만든 높이 95센티미터의 대리석 두상. 사람보다 훨씬 큰 조각상의 일부로 본다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Marble_portrait_head_of_the_Emperor_Constantine_I_MET_DP142566.jpg"},
   background:"4세기 초 로마 제국은 네 명의 황제가 나눠 다스리다 서로 싸우는 내전에 빠졌다. 브리타니아에서 군대의 추대를 받은 콘스탄티누스가 경쟁자들을 하나씩 물리쳤다. 제국의 부와 위협은 점점 동쪽에 몰렸고, 옛 수도 로마는 국경에서 너무 멀었다.",
   steps:[
     {y:306,m:7,d:"306년",title:"요크에서 황제로",lat:53.96,lon:-1.08,zoom:7,

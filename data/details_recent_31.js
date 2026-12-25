@@ -77,6 +77,7 @@ gojong_rule: {
 },
 
 sinmi: {
+  doc: {"kind": "유물", "img": "img/docs/cotton_armor.jpg", "w": 984, "h": 1200, "title": "면으로 만든 갑옷", "alt": "소매 없는 두꺼운 무명 갑옷. 아래에 둥근 도장 무늬가 있다", "note": "총탄을 막으려고 무명 30장을 겹쳐 만든 갑옷. 병인양요 뒤에 개발해 신미양요 때 조선 병사들이 이런 갑옷을 입었다.", "credit": "국립중앙박물관 소장 · 공공누리 제1유형(출처표시)", "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=4531"},
   background:"1866년 평양 대동강에서 미국 상선 제너럴셔먼호가 불타고 선원이 모두 죽었다. 미국은 그 책임을 묻고, 1854년 일본을 개항시킨 것처럼 함대의 힘으로 조선과 통상 조약을 맺으려 했다. 청에 있던 미국 공사 로와 아시아함대 사령관 로저스가 원정을 맡았다.",
   steps:[
     {y:1871,m:5,d:"1871년 5월",title:"함대 도착",lat:37.3,lon:126.4,zoom:7,

@@ -147,6 +147,7 @@ champa1471: {
 },
 
 mataram1628: {
+  doc: {"kind": "유물", "img": "img/docs/batavia_siege_1628.jpg", "w": 1043, "h": 774, "title": "마타람군이 포위한 바타비아", "alt": "성과 시가지, 둘레의 군대를 그린 지도", "note": "1628년 8월 25일부터 12월 3일까지의 포위를 그린 지도. 1629년에 네덜란드 쪽에서 그린 그림을 1857~1859년에 다시 찍었다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Belegering_van_Batavia_door_de_koning_van_Java,_1628_Affteyckening_hoe_den_Coninck_van_Java_Mayor,_onderleyt_heeft_d%27_stadt_Batavia_te_vermeesteren,_met_belegeringe_van_den_25sten_Augustus_1628_tot_3den_December_(titel_,_RP-P-OB-75.325A.jpg"},
   background:"15세기 마자파힛이 쇠퇴하자 자와 북쪽 해안의 항구 도시들이 이슬람 왕국으로 바뀌었다. 16세기 말 중부 자와 내륙의 농업 지대에서 세노파티가 이슬람 왕국 마타람을 세웠다. 같은 시기 네덜란드 상인들이 향신료를 찾아 몰려와 1602년 동인도회사(VOC)를 세웠고, 서부 자와의 반텐 술탄국과 손잡거나 다투며 거점을 찾았다.",
   steps:[
     {y:1613,m:1,d:"1613년",title:"술탄 아궁의 즉위",lat:-7.83,lon:110.4,zoom:9,

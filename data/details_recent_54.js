@@ -139,6 +139,7 @@ olympia: {
 },
 
 zhou: {
+  doc: {"kind": "유물", "img": "img/docs/zhou_inscription.jpg", "w": 900, "h": 1200, "title": "주나라 청동 술그릇의 글자", "alt": "푸른 녹이 슨 청동 바닥에 새겨진 옛 한자", "note": "기원전 10~9세기에 만든 청동 술그릇에 새긴 글자다. 주나라가 선 때보다 100년쯤 뒤의 것이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%91%A8_%E9%9D%92%E9%8A%85%E6%8F%90%E6%A2%81%E5%8D%A3-Wine_Vessel_(You)_MET_DP219280.jpg"},
   background:"황하 중류를 다스리던 상나라는 갑골로 점을 치고 화려한 청동기를 만든 강국이었다. 서쪽 위수 유역의 주나라는 상의 제후로 '서쪽의 우두머리' 칭호를 받았지만, 점점 힘을 키웠다. 상의 마지막 왕 제신(주왕)은 동쪽 원정에 힘을 쏟는 사이 서쪽을 소홀히 했다.",
   steps:[
     {y:-1056,m:1,d:"기원전 11세기 중엽",title:"문왕",lat:34.4,lon:107.9,zoom:7,
@@ -225,6 +226,7 @@ alphabet: {
 },
 
 bronze_collapse: {
+  doc: {"kind": "유물", "img": "img/docs/minoan_stirrup_jar.jpg", "w": 1100, "h": 1100, "title": "크레타의 손잡이 항아리", "alt": "띠와 빗금 무늬를 두른 작은 흙 항아리", "note": "기원전 1300~1200년, 청동기 시대가 무너지기 직전에 크레타에서 만든 항아리.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Terracotta_stirrup_jar_MET_DP112875.jpg"},
   background:"기원전 15~13세기 동지중해와 서아시아에는 이집트 신왕국, 아나톨리아의 히타이트, 그리스의 미케네, 바빌로니아, 아시리아 같은 나라들이 서로 편지와 선물, 공주를 주고받으며 얽혀 있었다. 키프로스의 구리와 아프가니스탄의 주석을 섞어 만드는 청동은 이 국제 교역망 없이는 만들 수 없었다.",
   steps:[
     {y:-1300,m:1,d:"기원전 1300년 무렵",title:"울루부룬 난파선",lat:36.13,lon:29.68,zoom:7,

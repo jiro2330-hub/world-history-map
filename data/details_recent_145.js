@@ -81,6 +81,7 @@ D.akhenaten = {
 };
 
 D.darius522 = {
+  doc: {"kind": "유물", "img": "img/docs/achaemenid_rhyton.jpg", "w": 1100, "h": 1160, "title": "사자 모양의 페르시아 금잔", "alt": "날개 달린 사자의 앞모습을 한 금빛 뿔잔", "note": "아케메네스 왕조의 금잔. 기원전 6~5세기의 것으로 본다. 높이 17센티미터.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Vessel_terminating_in_the_forepart_of_a_fantastic_leonine_creature_MET_DT900.jpg"},
  background:"키루스가 세운 페르시아는 넓었지만 느슨하게 묶여 있었다. 왕위가 흔들리자 제국 전체가 반란에 휩싸였다.",
  steps:[
   {y:-525,m:1,title:"캄비세스의 이집트 정복",lat:29.8449,lon:31.2500,zoom:6,text:"키루스의 아들 캄비세스 2세가 이집트를 정복했다."},

@@ -62,6 +62,7 @@ D.moche = {
 };
 
 D.tiwanaku = {
+  doc: {"kind": "유물", "img": "img/docs/tiwanaku_bird.jpg", "w": 949, "h": 1200, "title": "티와나쿠의 새 모양 금장식", "alt": "날개를 편 새 모양의 금속 장식. 흑백 사진", "note": "6~10세기에 금으로 만든 장식. 공개된 사진이 흑백이다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Bird_Ornament_MET_vs1974_271_54.jpg"},
  background:"해발 3,800m의 티티카카 호수는 안데스 사람들에게 세상의 중심이었다. 그 호숫가에 안데스 최초의 도시 가운데 하나가 섰다.",
  steps:[
   {y:-2000,m:1,title:"호숫가의 마을",lat:-16.2,lon:-69.2,zoom:8,text:"티티카카 호숫가에 사람들이 마을을 이루어 살기 시작했다."},

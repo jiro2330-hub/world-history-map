@@ -301,6 +301,7 @@ chola: {
 },
 
 khitan_war: {
+  doc: {"kind": "유물", "img": "img/docs/jeongdosa_pagoda.jpg", "w": 900, "h": 1200, "title": "칠곡 정도사 터 오층석탑", "alt": "꼭대기 지붕돌이 없어진 돌탑", "note": "귀주대첩 12년 뒤인 1031년의 탑. 마을 백성이 세우자고 뜻을 냈고, 탑에서 나온 기록에는 거란의 연호 “태평”이 쓰여 있다.", "credit": "국립중앙박물관 소장 · 공공누리 제1유형(출처표시)", "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=4391"},
   background:"거란(요)은 926년 발해를 무너뜨리고 송과 겨루며 동아시아의 강국이 되었다. 고려는 고구려를 이었다고 여기며 거란을 멀리하고 송과 가깝게 지냈다. 거란은 송을 치기 전에 뒤쪽의 고려부터 굴복시키려 했다.",
   steps:[
     {y:993,m:10,d:"993년",title:"1차 침입과 서희의 담판",lat:39.6,lon:125.6,zoom:7,

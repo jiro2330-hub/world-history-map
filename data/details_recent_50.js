@@ -95,6 +95,7 @@ maya: {
 },
 
 sasanian: {
+  doc: {"kind": "유물", "img": "img/docs/sasanian_plate.jpg", "w": 1100, "h": 1089, "title": "양을 사냥하는 사산조의 왕", "alt": "말을 탄 왕이 활로 양을 쏘는 은접시", "note": "5세기 중반~6세기 중반의 은접시. 왕관 모양으로 보아 페로즈 또는 카바드 1세로 짐작한다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Plate_with_king_hunting_rams_MET_DT921.jpg"},
   background:"알렉산드로스 이후 이란 땅은 그리스계 셀레우코스 왕조를 거쳐 파르티아(아르사케스 왕조)가 400년 넘게 다스렸다. 2세기 말 파르티아는 로마의 잦은 침공과 왕족 사이의 다툼으로 약해졌다. 남서부 파르스 지방에는 옛 페르시아 제국의 수도 페르세폴리스 유적이 남아 있었고, 그곳의 사산 가문이 힘을 키웠다.",
   steps:[
     {y:211,m:1,d:"211년 무렵",title:"파르스의 반란",lat:29.98,lon:52.89,zoom:7,

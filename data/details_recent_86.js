@@ -52,6 +52,7 @@ napoleon_egypt1798: {
 },
 
 trafalgar1805: {
+  doc: {"kind": "유물", "img": "img/docs/nelson_death.jpg", "w": 1100, "h": 891, "title": "트라팔가르에서 쓰러지는 넬슨", "alt": "갑판에서 장교들이 쓰러지는 제독을 부축하는 판화", "note": "영국 함대를 이끈 넬슨이 총에 맞은 장면. 해전 이듬해인 1806년 6월 런던에서 나온 판화다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Slag_bij_Trafalgar_de_dood_van_Lord_Nelson,_RP-P-OB-19.224.jpg"},
   background:"1802년 아미앵 조약으로 영국과 프랑스는 잠시 전쟁을 멈췄지만, 1803년 다시 싸우기 시작했다. 나폴레옹은 육지에서는 유럽 최강이었지만 영국은 섬나라였고 해군이 압도적이었다. 그는 '해협을 여섯 시간만 장악하면 세계의 주인이 된다'는 생각으로 대규모 침공 계획을 세웠다. 1804년 말에는 에스파냐도 프랑스 편에 서서 영국과 전쟁에 들어갔다.",
   steps:[
     {y:1803,m:8,d:"1803~1805년",title:"불로뉴의 침공 부대",lat:50.73,lon:1.61,zoom:10,

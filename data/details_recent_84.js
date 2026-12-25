@@ -48,6 +48,7 @@ tulip1637: {
 },
 
 versailles1682: {
+  doc: {"kind": "유물", "img": "img/docs/louis_xiv.jpg", "w": 695, "h": 1160, "title": "루이 14세의 초상", "alt": "긴 곱슬머리 가발을 쓴 왕의 초상 판화", "note": "베르사유로 궁정을 옮긴 루이 14세. 미힐 판 데르 휘흐트가 1670~1725년 사이에 만든 판화다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Portret_van_Lodewijk_XIV,_RP-P-1910-2304.jpg"},
   background:"루이 14세는 1643년 다섯 살에 왕위에 올랐다. 재상 마자랭이 나라를 다스리던 1648~1653년, 귀족과 파리 고등법원이 왕권에 맞선 '프롱드의 난'이 일어나 어린 왕은 한밤중에 파리를 빠져나가야 했다. 이 기억은 그에게 귀족과 파리 사람들에 대한 깊은 불신을 남겼다. 1661년 마자랭이 죽자 그는 재상을 두지 않고 직접 다스리겠다고 선언했다.",
   steps:[
     {y:1651,m:2,d:"1648~1653년",title:"프롱드의 난",lat:48.86,lon:2.34,zoom:9,
@@ -190,6 +191,7 @@ daedong_map1861: {
 },
 
 redcross1863: {
+  doc: {"kind": "유물", "img": "img/docs/solferino_medal.jpg", "w": 1100, "h": 330, "title": "솔페리노 전투 기념 메달", "alt": "고리가 달린 작고 둥근 메달의 앞면과 뒷면", "note": "적십자를 만든 앙리 뒤낭이 부상병들을 본 솔페리노 전투(1859년)의 기념 메달. 프랑스 황제 나폴레옹 3세를 기려 만들었고, 지름은 1.3센티미터다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Slag_bij_Solferino,_ter_ere_van_Napoleon_III,_keizer_der_Fransen,_NG-VG-1-4338.jpg"},
   background:"19세기 중엽 전쟁터에서 다친 병사들은 거의 돌봄을 받지 못했다. 군의관은 턱없이 모자랐고, 의료진도 적군의 공격 대상이었다. 크림 전쟁(1853~1856)에서 나이팅게일이 병원의 위생을 바꾸어 사망률을 낮춘 일이 알려지면서, 전쟁 부상자를 돌보는 일에 대한 관심이 커지고 있었다.",
   steps:[
     {y:1859,m:6,d:"1859년 6월 24일",title:"솔페리노 전투",lat:45.37,lon:10.57,zoom:9,
@@ -238,6 +240,7 @@ redcross1863: {
 },
 
 eiffel1889: {
+  doc: {"kind": "유물", "img": "img/docs/expo_1889_hall.jpg", "w": 1100, "h": 429, "title": "1889년 만국박람회의 전시장", "alt": "철골 지붕 아래 기계가 가득한 넓은 전시장 사진", "note": "박람회가 열린 1889년에 찍은 사진. 사진 회사 뇌르댕 형제가 넓은 장면을 담는 사진기로 찍었다.", "credit": "암스테르담 국립미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Wereldtentoonstelling_Parijs,_1889_Exposition_Universelle_1889_(titel_op_object),_RP-F-2012-96-16.jpg"},
   background:"1870년 보불전쟁에서 지고 파리 코뮌의 상처까지 겪은 프랑스 제3공화국은 국력이 되살아났음을 세계에 보여 주고 싶었다. 1889년은 프랑스 혁명 100주년이었다. 정부는 이를 기념해 파리 만국박람회를 열기로 하고, 상징이 될 거대한 탑을 공모했다. 에펠 회사는 이미 자유의 여신상 내부 철골과 여러 철교를 만든 철 구조물 전문 회사였다.",
   steps:[
     {y:1884,m:6,d:"1884년",title:"두 엔지니어의 스케치",lat:48.86,lon:2.3,zoom:10,

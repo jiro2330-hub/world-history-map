@@ -92,6 +92,7 @@ three_kingdoms_kr: {
 },
 
 gojoseon_fall: {
+  doc: {"kind": "유물", "img": "img/docs/nangnang_buckle.jpg", "w": 1100, "h": 916, "title": "평양 석암리 금제 띠고리", "alt": "큰 용과 작은 용들을 금 알갱이로 새긴 띠고리", "note": "한사군의 하나인 낙랑의 무덤에서 나온 허리띠고리. 큰 용 한 마리와 작은 용 여섯 마리를 새기고 푸른 터키석을 박았다.", "credit": "국립중앙박물관 소장 · 공공누리 제1유형(출처표시)", "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=487"},
   background:"위만의 손자 우거왕 때 고조선은 철제 무기를 갖춘 강한 나라였다. 남쪽의 진국 등이 한나라와 직접 교역하지 못하게 막고 중계 무역으로 이익을 얻었다. 북쪽 흉노와 싸우던 한 무제는 고조선이 흉노와 손잡을까 경계했다.",
   steps:[
     {y:-128,m:1,d:"기원전 128년",title:"창해군",lat:38.5,lon:127.5,zoom:6,
@@ -227,6 +228,7 @@ carthage_fall: {
 },
 
 wiman: {
+  doc: {"kind": "유물", "img": "img/docs/hwasun_bronzes.jpg", "w": 1100, "h": 822, "title": "화순 대곡리 청동기", "alt": "청동 칼과 거울, 여덟 갈래 방울, 도끼", "note": "전남 화순의 한 무덤에서 나온 청동기. 기원전 3세기~기원후 1세기의 것으로, 고조선이 북쪽에 있던 무렵 한반도 남쪽 사람들이 쓰던 것이다.", "credit": "국립중앙박물관 소장 · 공공누리 제1유형(출처표시)", "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=4617"},
   background:"기원전 3세기 말 중국은 진나라의 통일과 몰락, 초·한 전쟁으로 큰 혼란을 겪었다. 이 난리를 피해 동쪽 연·제·조 지방 사람들이 고조선으로 많이 건너왔다. 고조선의 준왕은 이들을 받아들여 서쪽 변경에 살게 했다.",
   steps:[
     {y:-221,m:1,d:"기원전 3세기 말",title:"부왕과 준왕",lat:39.03,lon:125.75,zoom:6,
@@ -268,6 +270,7 @@ wiman: {
 },
 
 han: {
+  doc: {"kind": "유물", "img": "img/docs/han_dancer.jpg", "w": 900, "h": 1200, "title": "한나라의 춤추는 여인", "alt": "긴 소매를 뒤로 넘기며 몸을 숙인 여인의 흙 인형", "note": "기원전 2세기에 만들어 무덤에 함께 넣은 흙 인형. 긴 소매를 어깨 너머로 던지는 순간을 담았다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E6%BC%A2_%E5%BD%A9%E7%B9%AA%E9%99%B6%E8%88%9E%E4%BF%91-Female_Dancer_MET_DP342424.jpg"},
   background:"기원전 221년 진시황이 중국을 처음 통일했지만, 가혹한 법과 끝없는 토목 공사에 백성들이 지쳤다. 기원전 210년 진시황이 죽자 이듬해 진승·오광의 난을 시작으로 곳곳에서 반란이 일어났다. 반란군 가운데 옛 초나라 명문가의 항우와 시골 하급 관리 출신 유방이 두각을 나타냈다.",
   steps:[
     {y:-209,m:7,d:"기원전 209년",title:"진승·오광의 난",lat:33.5,lon:117.0,zoom:6,

@@ -2,6 +2,7 @@
 Object.assign(window.DETAILS, {
 
 joseon_found: {
+  doc: {"kind": "유물", "img": "img/docs/hwaryeongbu_register.jpg", "w": 1100, "h": 810, "title": "이성계의 호적", "alt": "글씨를 쓴 낡은 종이를 두루마리로 이은 문서", "note": "조선을 세우기 두 해 전인 1390년, 이성계의 고향 화령에서 만든 호적. 이성계의 노비들도 적혀 있다.", "credit": "국립중앙박물관 소장 · 공공누리 제1유형(출처표시)", "url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=2088"},
   background:"고려 말에는 권문세족이 넓은 땅과 노비를 차지하고, 홍건적과 왜구가 잇달아 쳐들어와 백성의 삶이 무너졌다. 왜구를 무찔러 이름을 떨친 함경도 출신 무장 이성계는 정도전·조준 같은 신진 사대부와 손을 잡았다. 중국에서는 원이 북쪽으로 쫓겨나고 명이 들어서는 큰 변화가 일어나고 있었다.",
   steps:[
     {y:1380,m:9,d:"1380년",title:"황산 대첩",lat:35.48,lon:127.6,zoom:8,

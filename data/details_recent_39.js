@@ -79,6 +79,7 @@ magellan: {
 },
 
 aztec: {
+  doc: {"kind": "유물", "img": "img/docs/chicomecoatl.jpg", "w": 940, "h": 1200, "title": "옥수수의 여신 치코메코아틀", "alt": "네모난 큰 머리 장식을 쓴 여신의 돌 조각. 흑백 사진", "note": "1325~1521년, 정복되기 전의 아스테카에서 만든 돌 조각. 손에 옥수수 이삭을 들고 있다.", "credit": "메트로폴리탄 미술관 소장 · CC0", "url": "https://commons.wikimedia.org/wiki/File:Maize_Deity_(Chicomecoatl)_MET_226328.jpg"},
   background:"14세기 멕시코 고원의 텍스코코 호수 섬에 세워진 테노치티틀란은 인구 20만 명이 넘는 아메리카 최대의 도시였다. 아스테카(메시카)는 주변 도시 국가들을 정복해 공물을 받고 제물로 바칠 포로를 데려갔기 때문에, 틀락스칼라 같은 이웃들의 원한이 깊었다.",
   steps:[
     {y:1519,m:3,d:"1519년 봄",title:"코르테스의 상륙",lat:19.2,lon:-96.13,zoom:6,
