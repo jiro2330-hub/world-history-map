@@ -4,7 +4,7 @@ window.LINKS_EXTRA.push(
 {from:"imo", to:"gapsin", why:"임오군란 뒤 청의 내정 간섭이 심해지자 급진 개화파가 정변을 서둘렀다."},
 {from:"gapsin", to:"sino_jp", why:"갑신정변 뒤 맺은 톈진조약의 공동 파병 조항이 청일전쟁의 계기가 되었다."},
 {from:"bangok", to:"donghak", why:"곡물 유출로 쌀값이 오르자 농민의 불만이 쌓였다."},
-{from:"donghak_found", to:"donghak", why:"동학의 조직과 '사람이 곧 하늘'이라는 사상이 농민 봉기의 바탕이 되었다."},
+{from:"donghak_found", to:"donghak", why:"동학의 조직과 누구나 한울님을 모신다는 평등한 사상이 농민 봉기의 바탕이 되었다."},
 {from:"imsul", to:"donghak", why:"삼정 문란에 맞선 농민 항쟁이 30여 년 뒤 더 큰 봉기로 이어졌다."},
 {from:"sasaoip", to:"apr19", why:"장기 집권을 위한 무리한 개헌과 부정이 쌓여 혁명으로 터졌다."},
 {from:"yushin", to:"oct26", why:"유신 체제에 대한 저항과 권력 내부의 갈등이 10·26으로 이어졌다."},

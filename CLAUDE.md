@@ -1,4 +1,6 @@
-# 세계사 지도 (World History Map) — 작업 안내
+# 한때 (옛 이름: 세계사 지도, World History Map) — 작업 안내
+
+- 앱 이름은 "한때"(2026-12-25 사용자 결정). GitHub 저장소·PC 폴더 이름과 저장 키는 옛 이름 그대로 둔다. 아이콘 원본은 icons/src/.
 
 이 폴더는 정적 PWA 앱이다. 빌드 과정이 없고 GitHub Pages(저장소 world-history-map)로 배포된다. 모든 답은 한국어로 한다.
 

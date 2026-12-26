@@ -337,52 +337,6 @@ tangentopoli1992: {
   ]
 },
 
-scotland2014: {
-  background:"스코틀랜드는 중세 독립 왕국이었고, 1707년 연합법으로 잉글랜드와 합쳐 그레이트브리튼 왕국이 되었다. 법과 교회, 교육 제도는 따로 지켜 왔다.",
-  steps:[
-    {y:1707,m:5,d:"1707년 5월 1일",title:"연합법",lat:55.9533,lon:-3.1883,zoom:7,
-     text:"스코틀랜드와 잉글랜드 의회가 합쳐 그레이트브리튼 왕국이 되었다."},
-    {y:1934,m:4,d:"1934년",title:"스코틀랜드 민족당 창당",lat:55.8642,lon:-4.2518,zoom:8,
-     text:"독립을 내건 SNP가 세워졌다. 1970년대 북해 석유와 함께 지지를 넓혔다."},
-    {y:1979,m:3,d:"1979년 3월 1일",title:"첫 자치 주민 투표",lat:55.9533,lon:-3.1883,zoom:7,
-     text:"찬성이 더 많았지만 유권자 40% 찬성 조건을 채우지 못해 자치 의회가 무산되었다."},
-    {y:1997,m:9,d:"1997년 9월 11일",title:"자치 의회 주민 투표",lat:55.9533,lon:-3.1883,zoom:7,
-     text:"대처 시대 탄광·조선소 폐쇄를 겪은 스코틀랜드인 74.3%가 자치 의회에 찬성했다."},
-    {y:1999,m:7,d:"1999년 7월 1일",title:"스코틀랜드 의회 개원",lat:55.9520,lon:-3.1750,zoom:14,
-     text:"292년 만에 스코틀랜드 의회가 다시 문을 열었다."},
-    {y:2011,m:5,d:"2011년 5월 5일",title:"SNP 과반 승리",lat:55.9533,lon:-3.1883,zoom:7,
-     text:"SNP가 129석 가운데 69석을 얻었다. 2012년 샐먼드와 캐머런이 에든버러 협정으로 투표에 합의했다."},
-    {y:2014,m:9,d:"2014년 9월 18일",title:"독립 국민투표",lat:55.9533,lon:-3.1883,zoom:7,
-     text:"16세 이상이 투표한 가운데 투표율 84.6%로 반대 55.3%, 찬성 44.7%가 나왔다. 샐먼드는 사임했다."},
-    {y:2016,m:6,d:"2016년 6월 23일",title:"브렉시트와 새 균열",lat:55.9533,lon:-3.1883,zoom:6,
-     text:"스코틀랜드는 62%가 EU 잔류를 택했지만 영국 전체 결과로 EU를 떠나게 되어 2차 독립 투표 요구가 커졌다."}
-  ],
-  people:[
-    {name:"알렉스 샐먼드",role:"스코틀랜드 제1장관, 독립 찬성 운동 주도"},
-    {name:"니컬라 스터전",role:"후임 제1장관"},
-    {name:"데이비드 캐머런",role:"영국 총리, 에든버러 협정"},
-    {name:"앨리스터 달링",role:"반대 운동 '베터 투게더' 대표"}
-  ],
-  figures:[
-    {label:"반대",value:"2,001,926표(55.3%)"},
-    {label:"찬성",value:"1,617,989표(44.7%)"},
-    {label:"투표율",value:"84.6%",note:"보통 선거 도입 후 영국 최고"},
-    {label:"투표 연령",value:"16세 이상"}
-  ],
-  outcome:[
-    {who:"스코틀랜드",text:"영국에 남았고 2016년 스코틀랜드법으로 세금·복지 권한이 더 넘어왔다."},
-    {who:"영국",text:"브렉시트 뒤 스코틀랜드와 북아일랜드의 균열로 연합 왕국의 미래가 다시 논쟁거리가 되었다."},
-    {who:"법적 쟁점",text:"2022년 대법원은 영국 의회 동의 없는 독립 투표는 불가능하다고 판결했다."}
-  ],
-  perspectives:[
-    {who:"독립 찬성",text:"스코틀랜드가 원하지 않는 정부와 정책에서 벗어나 스스로 미래를 결정해야 한다고 본다."},
-    {who:"독립 반대",text:"300년 연합의 경제적·안보적 이익과 화폐·EU 가입의 불확실성을 강조한다."}
-  ],
-  links:[
-    {title:"Scottish independence referendum — GOV.UK",url:"https://www.gov.uk/government/topical-events/scottish-independence-referendum/about"},
-    {title:"Scotland referendum 2014: timeline — UK Parliament",url:"https://webtest.parliament.uk/business/publications/research/scotland-the-referendum-and-independence/timeline"},
-    {title:"2014 Scottish independence referendum — Wikipedia",url:"https://en.wikipedia.com/wiki/Indyref"}
-  ]
-}
+scotland2014: {"doc": {"kind": "사진", "img": "img/docs/referendum_date_2013.jpg", "w": 1100, "h": 734, "title": "로몬드 호숫가에 놓인 투표 날짜", "alt": "호숫가 모래 위에 '2014년 9월 18일'이라고 영어로 새긴 은빛 금속판이 놓여 있고 뒤로 호수와 산이 보인다", "note": "스코틀랜드 정부가 투표 날짜를 알리려고 만든 금속판이다.", "credit": "사진 스코틀랜드 정부, 2013년 · CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Referendum_date_at_Duck_Bay,_Loch_Lomond_(9607730484).jpg"}, "background": "스코틀랜드는 중세 독립 왕국이었고, 1707년 연합법으로 잉글랜드와 합쳐 그레이트브리튼 왕국이 되었다. 법과 교회, 교육 제도는 따로 지켜 왔다.", "steps": [{"y": 1707, "m": 5, "d": "1707년 5월 1일", "title": "연합법", "lat": 55.9533, "lon": -3.1883, "zoom": 7, "text": "스코틀랜드와 잉글랜드 의회가 합쳐 그레이트브리튼 왕국이 되었다."}, {"y": 1934, "m": 4, "d": "1934년", "title": "스코틀랜드 민족당 창당", "lat": 55.8642, "lon": -4.2518, "zoom": 8, "text": "독립을 내건 SNP가 세워졌다. 1970년대 북해 석유와 함께 지지를 넓혔다."}, {"y": 1979, "m": 3, "d": "1979년 3월 1일", "title": "첫 자치 주민 투표", "lat": 55.9533, "lon": -3.1883, "zoom": 7, "text": "찬성이 더 많았지만 유권자 40% 찬성 조건을 채우지 못해 자치 의회가 무산되었다."}, {"y": 1997, "m": 9, "d": "1997년 9월 11일", "title": "자치 의회 주민 투표", "lat": 55.9533, "lon": -3.1883, "zoom": 7, "text": "대처 시대 탄광·조선소 폐쇄를 겪은 스코틀랜드인 74.3%가 자치 의회에 찬성했다."}, {"y": 1999, "m": 7, "d": "1999년 7월 1일", "title": "스코틀랜드 의회 개원", "lat": 55.952, "lon": -3.175, "zoom": 14, "text": "292년 만에 스코틀랜드 의회가 다시 문을 열었다."}, {"y": 2011, "m": 5, "d": "2011년 5월 5일", "title": "SNP 과반 승리", "lat": 55.9533, "lon": -3.1883, "zoom": 7, "text": "SNP가 129석 가운데 69석을 얻었다. 2012년 샐먼드와 캐머런이 에든버러 협정으로 투표에 합의했다."}, {"y": 2014, "m": 9, "d": "2014년 9월 18일", "title": "독립 국민투표", "lat": 55.9533, "lon": -3.1883, "zoom": 7, "text": "16세 이상이 투표한 가운데 투표율 84.6%로 반대 55.3%, 찬성 44.7%가 나왔다. 샐먼드는 사임했다."}, {"y": 2016, "m": 6, "d": "2016년 6월 23일", "title": "브렉시트와 새 균열", "lat": 55.9533, "lon": -3.1883, "zoom": 6, "text": "스코틀랜드는 62%가 EU 잔류를 택했지만 영국 전체 결과로 EU를 떠나게 되어 2차 독립 투표 요구가 커졌다."}, {"lat": 51.5005, "lon": -0.128, "zoom": 7, "y": 2022, "m": 11, "d": "2022년 11월 23일", "title": "대법원이 막은 두 번째 투표", "text": "영국 대법원은 스코틀랜드 의회가 영국 의회의 동의 없이 독립 투표를 열 수 없다고 판결했다."}, {"lat": 55.9533, "lon": -3.1883, "zoom": 7, "y": 2026, "m": 5, "d": "2026년 5월", "title": "다시 이긴 SNP, 다시 나온 투표 요구", "text": "SNP가 129석 가운데 58석을 얻어 제1당을 지켰지만 과반에는 못 미쳤다. 존 스위니 제1장관은 두 번째 독립 투표를 열 권한을 달라고 요구했다. 영국 정부는 동의하지 않았다."}], "people": [{"name": "알렉스 샐먼드", "role": "스코틀랜드 제1장관, 독립 찬성 운동 주도"}, {"name": "니컬라 스터전", "role": "후임 제1장관"}, {"name": "데이비드 캐머런", "role": "영국 총리, 에든버러 협정"}, {"name": "앨리스터 달링", "role": "반대 운동 '베터 투게더' 대표"}, {"name": "존 스위니", "role": "2024년부터 제1장관, 두 번째 독립 투표를 요구"}], "figures": [{"label": "반대", "value": "2,001,926표(55.3%)"}, {"label": "찬성", "value": "1,617,989표(44.7%)"}, {"label": "투표율", "value": "84.6%", "note": "보통 선거 도입 후 영국 최고"}, {"label": "투표 연령", "value": "16세 이상"}, {"label": "2026년 여론", "value": "찬성 40~54%", "note": "조사 기관과 때에 따라 다름. 10~12월 발표"}], "outcome": [{"who": "스코틀랜드", "text": "영국에 남았고 2016년 스코틀랜드법으로 세금·복지 권한이 더 넘어왔다."}, {"who": "영국", "text": "브렉시트 뒤 스코틀랜드와 북아일랜드의 균열로 연합 왕국의 미래가 다시 논쟁거리가 되었다."}, {"who": "법적 쟁점", "text": "2022년 대법원은 영국 의회 동의 없는 독립 투표는 불가능하다고 판결했다. 영국 정부는 2026년에도 동의하지 않았다."}], "perspectives": [{"who": "독립 찬성", "text": "스코틀랜드가 원하지 않는 정부와 정책에서 벗어나 스스로 미래를 결정해야 한다고 본다."}, {"who": "독립 반대", "text": "300년 연합의 경제적·안보적 이익과 화폐·EU 가입의 불확실성을 강조한다."}], "links": [{"title": "Scottish independence referendum — GOV.UK", "url": "https://www.gov.uk/government/topical-events/scottish-independence-referendum/about"}, {"title": "Scotland referendum 2014: timeline — UK Parliament", "url": "https://webtest.parliament.uk/business/publications/research/scotland-the-referendum-and-independence/timeline"}, {"title": "2014 Scottish independence referendum — Wikipedia", "url": "https://en.wikipedia.com/wiki/Indyref"}, {"title": "콘스티튜션넷 — 다시 독립 투표를 약속한 스위니, 2026년(영어)", "url": "https://constitutionnet.org/news/scotlands-head-government-vows-hold-another-independence-referendum"}, {"title": "브릿폴스 — 스코틀랜드 여론과 선거 결과, 2026년(영어)", "url": "https://britpolls.co.uk/scotland/"}]}
 
 });

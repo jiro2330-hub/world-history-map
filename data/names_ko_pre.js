@@ -25,7 +25,7 @@ Object.assign(window.NAMES_KO, {
 // 동남아시아
 "Funan":"부남","Chenla":"진랍","Land Chenla":"육진랍","Water Chenla":"수진랍","Chámpa":"참파","Âu Lạc":"어우락","Trưng sisters":"쯩 자매 봉기","Early Lý Dynasty":"전 리 왕조","Ngô Dynasty":"응오 왕조","Lê Dynasty":"레 왕조","Nguyễn lords":"응우옌 씨 정권","Srivijaya":"스리위자야","Majapahit":"마자파힛","Kahuripan":"카후리판","Sunda Kingdom":"순다 왕국","Malaya":"말레이","Pyu City-States":"퓨 도시국가","Pagan Kingdom":"바간 왕조","Myinsaing Kingdom":"민사잉 왕국","Kingdom of Pinya":"핀야 왕국","Sagaing Kingdom":"사가잉 왕국","Ava Kingdom":"아와 왕국","First Toungoo Empire":"따웅우 왕조","Shan States":"샨 국가들","Lavo Kingdom":"라보 왕국","Haripuñjaya":"하리푼자야","Sukhothai Kingdom":"수코타이 왕국","Ayutthaya Kingdom":"아유타야 왕국","Lan Xang":"란상 왕국",
 // 아메리카
-"Zapotec Civilization":"사포텍 문명","Mayan City-States":"마야 도시국가","Later Mayan City-States":"후기 마야 도시국가","Aztec Triple Alliance":"아스테카(삼각동맹)","Inca Empire":"잉카 제국","Chimu Empire":"치무 왕국","Jesuit Reducciones":"예수회 선교구"
+"Zapotec Civilization":"사포텍 문명","Teotihuacan":"테오티우아칸","Mayan City-States":"마야 도시국가","Later Mayan City-States":"후기 마야 도시국가","Aztec Triple Alliance":"아스테카(삼각동맹)","Inca Empire":"잉카 제국","Chimu Empire":"치무 왕국","Jesuit Reducciones":"예수회 선교구"
 });
 Object.assign(window.FAMILY, {
 "Macedonian Empire":"마케도니아","Phoenician Empire":"페니키아","Carolingian Empire":"카롤링거","Merovingian Empire":"메로빙거","Kingdom of the Franks":"프랑크","Kingdom of England":"잉글랜드","Kingdom of Poland":"폴란드","Polish-Lithuania Kingdom":"폴란드","Kingdom of Bohemia":"보헤미아","Kingdom of Denmark":"덴마크","Kalmar Union":"덴마크","Delhi Sultanate":"델리 술탄국"

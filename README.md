@@ -1,5 +1,5 @@
 # World History Map — Same Time, Different Places
-# 세계사 지도 — 같은 시간, 다른 장소
+# 한때 — 같은 시간, 다른 장소 (옛 이름: 세계사 지도)
 
 An interactive map of world history: see what happened around the world at the same time, how borders changed, and how events caused one another.
 
