@@ -45,7 +45,7 @@ baqt652: {
 },
 
 ibnsina1025: {
-  doc: {"kind": "유물", "img": "img/docs/canon_isfahan_1632.jpg", "w": 780, "h": 900, "title": "1632년 이스파한에서 베낀 『의학전범』", "alt": "푸른색과 금색 장식 아래 아랍 글자가 빽빽한 책장", "note": "뇌의 병을 다루는 제3권의 첫 장. 이븐 시나가 죽고 600년 가까이 지나서도 새로 베껴 읽었다.", "credit": "웰컴 컬렉션(Wellcome Collection) · CC BY 4.0 · 크기를 줄이고 가장자리를 잘라 냄", "url": "https://commons.wikimedia.org/wiki/File:Avicenna%2C_Canon%2C_Isfahan%2C_1632_Wellcome_L0022400.jpg"},
+  doc: {"kind": "유물", "img": "img/docs/canon_isfahan_1632.jpg", "w": 780, "h": 900, "title": "1632년 이스파한에서 베낀 『의학전범』", "alt": "푸른색과 금색 장식 아래 아랍 글자가 빽빽한 책장", "note": "뇌의 병을 다루는 제3권의 첫 장. 이븐 시나가 죽고 600년 가까이 지나서도 새로 베껴 읽었다.", "credit": "웰컴 컬렉션(Wellcome Collection) · CC BY 4.0 · 잘라 씀", "url": "https://commons.wikimedia.org/wiki/File:Avicenna%2C_Canon%2C_Isfahan%2C_1632_Wellcome_L0022400.jpg"},
  background:"8~9세기 바그다드에서 그리스의 의학책이 아랍어로 옮겨졌다. 이 지식은 이슬람 세계 곳곳의 궁정으로 퍼졌고, 의사들은 여기에 자기 관찰을 보탰다.",
  steps:[
   {y:980,m:1,title:"부하라 근처에서 태어나다",lat:39.7747,lon:64.4286,zoom:7,text:"사만 왕조의 수도 부하라 가까운 아프샤나 마을에서 태어났다."},

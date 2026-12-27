@@ -12,7 +12,7 @@ strike1157bc: {
   "title": "장인들이 살던 마을",
   "alt": "흙빛 산 사이 골짜기에 낮은 돌벽만 남은 집터가 촘촘히 이어져 있다",
   "note": "왕들의 계곡 가까이에 있는 데이르엘메디나 유적이다. 무덤 장인과 가족들이 담으로 둘러싸인 이 마을에 살았다. 집터 사이로 길이 지나간다.",
-  "credit": "사진 Olaf Tausch, 2011년 · CC BY 3.0",
+  "credit": "사진 Olaf Tausch, 2011년 · CC BY 3.0 · 크기를 줄임",
   "url": "https://commons.wikimedia.org/wiki/File:Deir_el-Medina_01.JPG"
  },
  "background": "신왕국의 파라오들은 '왕들의 계곡'에 바위 무덤을 만들었다. 이 일을 맡은 장인들은 나라가 지은 마을에 살며 곡식과 생선, 채소, 물까지 배급받았다. 람세스 3세 때 전쟁과 큰 공사로 살림이 어려워졌다.",
@@ -178,7 +178,7 @@ antikythera60bc: {
   "title": "가장 큰 조각 A",
   "alt": "푸른 녹이 슨 청동 덩어리 안에 십자 모양 살이 달린 큰 톱니바퀴가 보인다",
   "note": "2천 년 동안 바닷속에 있던 청동이 녹아 굳었다. 가운데 큰 바퀴는 지름이 13센티미터쯤이고 해의 움직임을 나타냈다. 아테네 국립 고고학 박물관에 있다.",
-  "credit": "사진 Logg Tandy, 2025년 · CC BY 4.0",
+  "credit": "사진 Logg Tandy, 2025년 · CC BY 4.0 · 크기를 줄임",
   "url": "https://commons.wikimedia.org/wiki/File:Antikythera_Fragment_A_(Front).webp"
  },
  "background": "헬레니즘 시대의 그리스 학자들은 바빌로니아의 관측 기록과 기하학을 합쳐 해와 달의 주기를 셈했다. 로마의 키케로는 아르키메데스가 해와 달, 행성의 움직임을 보여 주는 기계를 만들었다고 적었다.",

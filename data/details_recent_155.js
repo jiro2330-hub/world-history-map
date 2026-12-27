@@ -12,7 +12,7 @@ dujiangyan256bc: {
   "title": "오늘의 두장옌",
   "alt": "강물 위로 줄다리가 걸려 있고 건너편에 붉은 벽의 건물과 우거진 나무가 보인다",
   "note": "지금도 물을 나누어 들로 보내는 두장옌의 물길이다. 2000년 유네스코 세계유산이 되었다.",
-  "credit": "사진 xiquinhosilva, 2018년 · CC BY 2.0",
+  "credit": "사진 xiquinhosilva, 2018년 · CC BY 2.0 · 잘라 씀",
   "url": "https://commons.wikimedia.org/wiki/File:36648-Dujiangyan_(45307624462).jpg"
  },
  "background": "진나라는 기원전 316년 촉을 차지했다. 촉의 청두 들판은 넓고 기름졌지만 한쪽은 물에 잠기고 다른 쪽은 메말랐다. 산에서 쏟아져 내려온 민장강이 들에 이르러 느려지며 넘쳤기 때문이다.",

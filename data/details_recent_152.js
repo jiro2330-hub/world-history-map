@@ -166,7 +166,7 @@ hittite_treaty1259bc: {
   "title": "하투샤에서 나온 조약 점토판",
   "alt": "쐐기 글자가 빼곡한 황토색 점토판. 군데군데 깨져 있다",
   "note": "히타이트 쪽에 남은 아카드어 사본이다. 이스탄불 고고학 박물관의 고대 동방관에 있다. 사진의 윗부분만 잘라 실었다.",
-  "credit": "사진 Iocanus, 2009년 · CC BY 3.0",
+  "credit": "사진 Iocanus, 2009년 · CC BY 3.0 · 잘라 씀",
   "url": "https://commons.wikimedia.org/wiki/File:Table_of_Treaty_of_Kadesh_from_Boğazköy.jpg"
  },
  "background": "이집트와 히타이트는 지금의 시리아 땅을 두고 오래 다투었다. 기원전 1274년 카데시에서 크게 맞붙었지만 승부가 나지 않았다. 그사이 동쪽에서 아시리아가 자라 히타이트를 위협했다.",
@@ -506,7 +506,7 @@ nalanda427: {
   "title": "날란다의 벽돌 유적",
   "alt": "풀밭 위에 붉은 벽돌로 쌓은 낮은 벽과 탑 자리가 이어져 있다",
   "note": "승려들이 살던 방과 탑이 있던 자리다. 20세기에 발굴되어 모습을 드러냈다.",
-  "credit": "사진 Kinshuk Sunil, 2011년 · CC BY 2.0",
+  "credit": "사진 Kinshuk Sunil, 2011년 · CC BY 2.0 · 크기를 줄임",
   "url": "https://commons.wikimedia.org/wiki/File:A_view_of_Nalanda.jpg"
  },
  "background": "인도의 큰 절은 승려가 살며 가르치고 배우는 곳이기도 했다. 굽타 시대에는 왕들이 불교와 힌두교를 함께 도왔다. 날란다는 석가모니가 자주 머문 라자그리하 가까이에 있었다.",
@@ -1154,7 +1154,7 @@ moai1300: {
   "title": "쓰러져 부서진 모아이",
   "alt": "바닷가 풀밭에 이끼 낀 돌상의 조각이 비스듬히 놓이고 둘레에 붉은 돌이 흩어져 있다",
   "note": "바닷가 제단에 세웠던 모아이는 19세기까지 모두 쓰러졌다. 지금 서 있는 것은 뒤에 다시 세운 것이다.",
-  "credit": "사진 Phil Whitehouse, 2004년 · CC BY 2.0",
+  "credit": "사진 Phil Whitehouse, 2004년 · CC BY 2.0 · 크기를 줄임",
   "url": "https://commons.wikimedia.org/wiki/File:Head_(2052719880).jpg"
  },
  "background": "라파누이는 사람이 사는 섬 가운데 가장 외딴곳의 하나다. 폴리네시아 사람들은 두 몸통을 이은 큰 배로 태평양의 섬들에 퍼져 나갔고, 그 동쪽 끝이 이곳이었다. 다른 폴리네시아 섬에도 조상을 모시는 돌 제단이 있다.",

@@ -295,54 +295,7 @@ miners1984: {
   ]
 },
 
-palme1986: {
-  background:"올로프 팔메는 사회민주당을 이끌며 복지 국가를 넓히고, 베트남 전쟁·아파르트헤이트·소련의 체코 침공을 비판한 적극적인 중립 외교로 국내외에 지지자와 적을 함께 만들었다. 그는 경호원 없이 다니는 일이 많았다.",
-  steps:[
-    {y:1969,m:10,d:"1969년 10월",title:"마흔둘의 총리",lat:59.3293,lon:18.0686,zoom:7,
-     text:"팔메가 사회민주당 대표이자 총리가 되었다. 노동자 경영 참여, 남녀평등 정책 등 개혁을 추진했다."},
-    {y:1972,m:12,d:"1972년 12월",title:"하노이 폭격 비판",lat:59.3293,lon:18.0686,zoom:7,
-     text:"미국의 하노이 크리스마스 폭격을 나치 범죄에 빗대자 미국과의 외교 관계가 얼어붙었다."},
-    {y:1986,m:2,d:"1986년 2월 28일 밤",title:"영화관에서 돌아오던 길",lat:59.3360,lon:18.0610,zoom:15,
-     text:"팔메는 경호원을 보내고 아내와 그랜드 극장에서 영화를 보았다. 밤 11시 21분 스베아베겐 툰넬가탄 모퉁이에서 등에 총을 맞았다."},
-    {y:1986,m:3,d:"1986년 3월",title:"혼란스러운 초동 수사",lat:59.3366,lon:18.0628,zoom:15,
-     text:"현장이 제대로 보존되지 않았고 수사 책임자는 쿠르드 노동자당 배후설에 매달렸다. 범인은 계단을 올라 사라진 뒤였다."},
-    {y:1989,m:7,d:"1989년 7월",title:"페테르손 유죄, 그리고 무죄",lat:59.3293,lon:18.0686,zoom:9,
-     text:"리스베트 팔메가 지목한 전과자 크리스테르 페테르손이 1심에서 유죄를 받았지만 항소심에서 증거 부족으로 풀려났다."},
-    {y:2000,m:6,d:"2000년",title:"'스칸디아 맨'의 죽음",lat:59.3293,lon:18.0686,zoom:9,
-     text:"사건 직후 목격자로 나섰던 그래픽 디자이너 스티그 엥스트룀이 자살했다. 그는 당시 잠시 용의선상에 올랐을 뿐이었다."},
-    {y:2017,m:6,d:"2017년",title:"새 수사팀",lat:59.3293,lon:18.0686,zoom:9,
-     text:"수석 검사 크리스테르 페테르손이 수사를 맡았다. 34년 동안 1만 명 넘게 조사받았고 134명이 자신이 범인이라 자백했다."},
-    {y:2020,m:6,d:"2020년 6월 10일",title:"엥스트룀 지목과 수사 종결",lat:59.3293,lon:18.0686,zoom:9,
-     text:"검찰은 엥스트룀을 단독범으로 지목했지만 이미 죽어 기소할 수 없다며 수사를 끝냈다. 무기와 직접 증거는 끝내 나오지 않았다."}
-  ],
-  people:[
-    {name:"올로프 팔메",role:"스웨덴 총리(1969~76, 1982~86)"},
-    {name:"리스베트 팔메",role:"팔메의 아내, 사건 당시 부상"},
-    {name:"크리스테르 페테르손",role:"1989년 1심 유죄, 항소심 무죄"},
-    {name:"스티그 엥스트룀",role:"'스칸디아 맨', 2020년 검찰이 지목한 용의자"},
-    {name:"크리스테르 페테르손(검사)",role:"수석 검사, 2020년 수사 종결"}
-  ],
-  figures:[
-    {label:"사건 시각",value:"1986년 2월 28일 23시 21분"},
-    {label:"수사 기간",value:"34년"},
-    {label:"조사 인원",value:"1만 명 넘음"},
-    {label:"허위 자백",value:"134명"}
-  ],
-  outcome:[
-    {who:"스웨덴",text:"평화롭고 개방된 사회라는 자기 인식이 크게 흔들렸고, 요인 경호가 강화되었다."},
-    {who:"사회민주당",text:"잉바르 칼손이 뒤를 이어 총리가 되었다."},
-    {who:"수사",text:"34년 만에 종결되었지만 결론에 대한 의문과 음모론은 지금도 이어진다."}
-  ],
-  perspectives:[
-    {who:"검찰",text:"목격자 진술과 엥스트룀의 행적이 잘 맞아 그가 가장 유력한 단독범이라고 본다."},
-    {who:"유족과 비판자",text:"아들 모르텐 팔메 등은 총기와 범인을 잇는 직접 증거 없이 내린 결론이 이상하다며 의문을 제기했다."}
-  ],
-  links:[
-    {title:"Decision in the investigation into the murder of Olof Palme — Swedish Prosecution Authority",url:"https://www.aklagare.se/en/for-the-media/press-releases/2020/june/decision-in-the-investigation-into-the-murder-of-former-swedish-prime-minister-olof-palme/"},
-    {title:"Prosecutors in Sweden finally close case on 1986 assassination — NPR",url:"https://www.npr.org/2020/06/10/873629885/prosecutors-in-sweden-finally-close-case-on-1986-assassination-of-olaf-palme"},
-    {title:"Who killed Sweden's prime minister? — The Conversation",url:"https://theconversation.com/who-killed-swedens-prime-minister-1986-assassination-of-olof-palme-is-finally-solved-maybe-140542"}
-  ]
-},
+palme1986: {"doc": {"kind": "사진", "img": "img/docs/sveavagen1974.jpg", "w": 788, "h": 494, "title": "1974년의 스베아베겐 거리", "alt": "높은 건물 사이로 곧게 뻗은 큰길과 다리 위를 지나는 옛 자동차 두 대", "note": "스톡홀름 시내를 가로지르는 큰길이다. 12년 뒤 팔메가 이 길을 걸어 집으로 가다가 총에 맞았다.", "credit": "사진 Szilas, 1974년", "url": "https://commons.wikimedia.org/wiki/File:Sveavägen_1974.jpg"}, "background": "올로프 팔메는 사회민주당을 이끌며 복지 국가를 넓히고, 베트남 전쟁·아파르트헤이트·소련의 체코 침공을 비판한 적극적인 중립 외교로 국내외에 지지자와 적을 함께 만들었다. 그는 경호원 없이 다니는 일이 많았다.", "steps": [{"y": 1969, "m": 10, "d": "1969년 10월", "title": "마흔둘의 총리", "lat": 59.3293, "lon": 18.0686, "zoom": 7, "text": "팔메가 사회민주당 대표이자 총리가 되었다. 노동자 경영 참여, 남녀평등 정책 등 개혁을 추진했다."}, {"y": 1972, "m": 12, "d": "1972년 12월", "title": "하노이 폭격 비판", "lat": 59.3293, "lon": 18.0686, "zoom": 7, "text": "미국의 하노이 크리스마스 폭격을 나치 범죄에 빗대자 미국과의 외교 관계가 얼어붙었다."}, {"y": 1986, "m": 2, "d": "1986년 2월 28일 밤", "title": "영화관에서 돌아오던 길", "lat": 59.336, "lon": 18.061, "zoom": 15, "text": "팔메는 경호원을 보내고 아내와 그랜드 극장에서 영화를 보았다. 밤 11시 21분 스베아베겐 툰넬가탄 모퉁이에서 등에 총을 맞았다."}, {"y": 1986, "m": 3, "d": "1986년 3월", "title": "혼란스러운 초동 수사", "lat": 59.3366, "lon": 18.0628, "zoom": 15, "text": "현장이 제대로 보존되지 않았고 수사 책임자는 쿠르드 노동자당 배후설에 매달렸다. 범인은 계단을 올라 사라진 뒤였다."}, {"y": 1989, "m": 7, "d": "1989년 7월", "title": "페테르손 유죄, 그리고 무죄", "lat": 59.3293, "lon": 18.0686, "zoom": 9, "text": "리스베트 팔메가 지목한 전과자 크리스테르 페테르손이 1심에서 유죄를 받았지만 항소심에서 증거 부족으로 풀려났다."}, {"y": 2000, "m": 6, "d": "2000년", "title": "'스칸디아 맨'의 죽음", "lat": 59.3293, "lon": 18.0686, "zoom": 9, "text": "사건 직후 목격자로 나섰던 그래픽 디자이너 스티그 엥스트룀이 자살했다. 그는 당시 잠시 용의선상에 올랐을 뿐이었다."}, {"y": 2017, "m": 6, "d": "2017년", "title": "새 수사팀", "lat": 59.3293, "lon": 18.0686, "zoom": 9, "text": "수석 검사 크리스테르 페테르손이 수사를 맡았다. 34년 동안 1만 명 넘게 조사받았고 134명이 자신이 범인이라 자백했다."}, {"y": 2020, "m": 6, "d": "2020년 6월 10일", "title": "엥스트룀 지목과 수사 종결", "lat": 59.3293, "lon": 18.0686, "zoom": 9, "text": "검찰은 엥스트룀을 단독범으로 지목했지만 이미 죽어 기소할 수 없다며 수사를 끝냈다. 무기와 직접 증거는 끝내 나오지 않았다."}, {"lat": 59.3293, "lon": 18.0686, "zoom": 9, "y": 2025, "m": 12, "d": "2025년 12월 18일", "title": "다시 '모르는 범인'으로", "text": "다른 검사 렌나르트 구네가 2020년 결정을 다시 살펴, 엥스트룀을 범인으로 지목하기에는 증거가 부족하다고 밝혔다. 팔메의 외투에서 DNA를 새로 찾자는 요청은 받아들이지 않았다. 수사는 끝난 채로 두고 까닭만 바꾸었다."}], "people": [{"name": "올로프 팔메", "role": "스웨덴 총리(1969~76, 1982~86)"}, {"name": "리스베트 팔메", "role": "팔메의 아내, 사건 당시 부상"}, {"name": "크리스테르 페테르손", "role": "1989년 1심 유죄, 항소심 무죄"}, {"name": "스티그 엥스트룀", "role": "'스칸디아 맨'. 2020년 검찰이 범인으로 지목했으나 2025년 증거 부족으로 뒤집힘"}, {"name": "크리스테르 페테르손(검사)", "role": "수석 검사, 2020년 수사 종결"}], "figures": [{"label": "사건 시각", "value": "1986년 2월 28일 23시 21분"}, {"label": "수사 기간", "value": "34년"}, {"label": "조사 인원", "value": "1만 명 넘음"}, {"label": "허위 자백", "value": "134명"}], "outcome": [{"who": "스웨덴", "text": "평화롭고 개방된 사회라는 자기 인식이 크게 흔들렸고, 요인 경호가 강화되었다."}, {"who": "사회민주당", "text": "잉바르 칼손이 뒤를 이어 총리가 되었다."}, {"who": "수사", "text": "34년 만에 끝났지만 2025년 검찰 스스로 결론을 거두어들였다. 누가 쏘았는지는 지금도 모른다."}], "perspectives": [{"who": "검찰", "text": "2020년에는 엥스트룀의 행적이 목격자 진술과 맞는다며 그를 범인으로 보았다. 2025년에는 증거가 모자라 그를 범인으로 지목할 수 없다고 판단을 바꾸었다."}, {"who": "유족과 비판자", "text": "아들 모르텐 팔메 등은 총기와 범인을 잇는 직접 증거 없이 내린 결론이 이상하다며 의문을 제기했다."}], "links": [{"title": "Decision in the investigation into the murder of Olof Palme — Swedish Prosecution Authority", "url": "https://www.aklagare.se/en/for-the-media/press-releases/2020/june/decision-in-the-investigation-into-the-murder-of-former-swedish-prime-minister-olof-palme/"}, {"title": "Prosecutors in Sweden finally close case on 1986 assassination — NPR", "url": "https://www.npr.org/2020/06/10/873629885/prosecutors-in-sweden-finally-close-case-on-1986-assassination-of-olaf-palme"}, {"title": "Who killed Sweden's prime minister? — The Conversation", "url": "https://theconversation.com/who-killed-swedens-prime-minister-1986-assassination-of-olof-palme-is-finally-solved-maybe-140542"}, {"title": "스웨덴 검찰청 — 수사 종결 재검토 결정, 2025년(영어)", "url": "https://www.aklagare.se/en/for-the-media/press-releases/2025/december/press-invitation-decision-on-a-review-in-the-palme-investigation/"}]},
 
 iceland2008: {
   background:"인구 30만 명 남짓의 어업 국가 아이슬란드는 1994년 유럽경제지역에 가입했고, 2000년대 초 은행을 민영화했다. 세 은행은 국제 시장의 싼 돈으로 몸집을 불려 자산이 국내 총생산의 약 열 배에 이르렀다.",

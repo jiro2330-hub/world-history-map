@@ -4,7 +4,7 @@ const D = window.DETAILS = window.DETAILS || {};
 Object.assign(D, {
 
 caral2600bc: {
- doc: {"kind":"사진","img":"img/docs/caral_2008.jpg","w":1200,"h":900,"title":"카랄 유적","alt":"메마른 벌판에 돌을 줄지어 놓은 길이 뻗어 있고 멀리 산 앞에 흙빛 피라미드가 보이는 사진","note":"수페 계곡의 카랄 유적. 돌로 표시한 길 끝에 낮은 산처럼 보이는 것이 피라미드다.","credit":"glenngould, 2008년 (CC BY 2.0)","url":"https://commons.wikimedia.org/wiki/File:5000_year-old_ruins,_Caral_(2399575332_819f998cd5_o).jpg"},
+ doc: {"kind":"사진","img":"img/docs/caral_2008.jpg","w":1200,"h":900,"title":"카랄 유적","alt":"메마른 벌판에 돌을 줄지어 놓은 길이 뻗어 있고 멀리 산 앞에 흙빛 피라미드가 보이는 사진","note":"수페 계곡의 카랄 유적. 돌로 표시한 길 끝에 낮은 산처럼 보이는 것이 피라미드다.","credit":"glenngould, 2008년 · CC BY 2.0 · 크기를 줄임","url":"https://commons.wikimedia.org/wiki/File:5000_year-old_ruins,_Caral_(2399575332_819f998cd5_o).jpg"},
  background:"페루의 해안은 비가 거의 오지 않는 사막이지만, 안데스산맥에서 내려온 강이 좁은 골짜기마다 물을 댄다. 앞바다는 물고기가 많기로 이름났다. 기원전 3000년 무렵부터 수페 계곡과 이웃 골짜기에 큰 건물을 세우는 마을이 늘어났다.",
  dateNote:"연대는 방사성 탄소로 잰 값이다. 도시가 버려진 때는 기원전 2000년에서 1600년 사이로 자료마다 다르다.",
  steps:[
@@ -45,7 +45,7 @@ pyeongyang371: {
 },
 
 usanguk512: {
- doc: {"kind":"사진","img":"img/docs/ulleungdo_port.jpg","w":1200,"h":900,"title":"울릉도의 항구","alt":"고깃배가 떠 있는 작은 항구 뒤로 뾰족한 바위산이 솟은 풍경","note":"화산이 만든 섬이라 바닷가에 뾰족한 바위산이 솟아 있다. 육지에서 이 섬까지 가려면 동해를 100킬로미터 넘게 건너야 한다.","credit":"eekim, 2010년 (CC BY 2.0)","url":"https://commons.wikimedia.org/wiki/File:Ulleungdo_View.jpg"},
+ doc: {"kind":"사진","img":"img/docs/ulleungdo_port.jpg","w":1200,"h":900,"title":"울릉도의 항구","alt":"고깃배가 떠 있는 작은 항구 뒤로 뾰족한 바위산이 솟은 풍경","note":"화산이 만든 섬이라 바닷가에 뾰족한 바위산이 솟아 있다. 육지에서 이 섬까지 가려면 동해를 100킬로미터 넘게 건너야 한다.","credit":"eekim, 2010년 · CC BY 2.0 · 크기를 줄임","url":"https://commons.wikimedia.org/wiki/File:Ulleungdo_View.jpg"},
  background:"6세기 초 신라는 지증왕 아래 나라 이름을 '신라'로 정하고 왕이라는 칭호를 쓰며 제도를 갖추어 갔다. 동해안에는 고구려의 힘이 내려와 있었다. 바다 건너 울릉도에는 우산국이라는 작은 나라가 있었다.",
  dateNote:"달은 『삼국사기』에 적힌 음력이다.",
  steps:[

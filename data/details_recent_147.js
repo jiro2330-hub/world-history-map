@@ -64,7 +64,7 @@ todaiji752: {
 },
 
 vinland1021: {
-  doc: {"kind": "사진", "img": "img/docs/lanse_aux_meadows.jpg", "w": 1100, "h": 733, "title": "랑스오메도스의 바닷가", "alt": "풀밭 너머로 돌이 드문드문 솟은 얕은 만과 낮은 언덕이 보이는 풍경", "note": "북유럽인이 머물렀던 뉴펀들랜드 북쪽 끝 랑스오메도스의 오늘날 풍경.", "credit": "Michel Rathwell · CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Anse_aux_Meadows%2C_Newfoundland._%2826493076757%29.jpg"},
+  doc: {"kind": "사진", "img": "img/docs/lanse_aux_meadows.jpg", "w": 1100, "h": 733, "title": "랑스오메도스의 바닷가", "alt": "풀밭 너머로 돌이 드문드문 솟은 얕은 만과 낮은 언덕이 보이는 풍경", "note": "북유럽인이 머물렀던 뉴펀들랜드 북쪽 끝 랑스오메도스의 오늘날 풍경.", "credit": "Michel Rathwell · CC BY 2.0 · 크기를 줄임", "url": "https://commons.wikimedia.org/wiki/File:Anse_aux_Meadows%2C_Newfoundland._%2826493076757%29.jpg"},
  background:"바이킹 시대에 북유럽인은 9세기에 아이슬란드, 10세기 말에 그린란드로 건너가 마을을 이루었다. 그린란드에는 집과 배를 지을 큰 나무가 드물었다.",
  dateNote:"1021년은 나무를 벤 해다. 언제 처음 왔고 언제 떠났는지는 알 수 없다.",
  steps:[

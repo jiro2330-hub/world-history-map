@@ -360,7 +360,7 @@ choebu1488: {
   "title": "쑤저우의 대운하",
   "alt": "넓은 물길 위로 짐배들이 지나가고 강가에 높은 아파트가 서 있다",
   "note": "최부 일행이 항주에서 북경으로 올라간 물길이다. 지금도 짐배가 다닌다.",
-  "credit": "사진 4084470 0.smil, 2025년 · CC BY 4.0",
+  "credit": "사진 4084470 0.smil, 2025년 · CC BY 4.0 · 잘라 씀",
   "url": "https://commons.wikimedia.org/wiki/File:Grand_Canal_of_China_in_Wujiang_District,_Suzhou,_Jiangsu_20250101_01.jpg"
  },
  "background": "조선 사람은 사신이 아니면 중국에 가기 어려웠고, 사신도 북경까지만 오갔다. 남쪽의 항주와 쑤저우는 책으로만 아는 곳이었다. 명나라 바닷가 사람들은 왜구의 약탈에 시달려 낯선 배를 두려워했다.",
@@ -533,7 +533,7 @@ vesalius1543: {
   "title": "『사람 몸의 구조』의 여덟째 근육 그림",
   "alt": "근육을 거의 걷어 내 뼈가 드러난 사람이 벽에 기대어 고개를 숙이고 있다",
   "note": "근육을 한 겹씩 벗겨 가며 보여 주는 그림 가운데 하나다. 뒤에 풍경이 그려져 있다.",
-  "credit": "웰컴 컬렉션 · CC BY 4.0",
+  "credit": "웰컴 컬렉션 · CC BY 4.0 · 잘라 씀",
   "url": "https://commons.wikimedia.org/wiki/File:Vesalius,_%22De_humani...%22,_plate_of_muscles_Wellcome_L0029564.jpg"
  },
  "background": "2세기 로마에서 활동한 갈레노스는 사람의 해부가 금지되어 원숭이와 돼지, 소를 갈라 몸을 배웠다. 그의 책은 1,300년 동안 의학의 바탕이었다. 책과 실제 몸이 다르면 사람들은 몸이 잘못되었다고 여겼다.",
@@ -706,7 +706,7 @@ manduk1795: {
   "title": "제주의 돌",
   "alt": "고사리 우거진 숲에 구멍 뚫린 화산 돌이 탑처럼 쌓여 있다",
   "note": "제주는 화산이 만든 돌투성이 땅이라 물이 쉽게 빠져 벼농사가 어려웠다. 흉년이 들면 육지의 곡식에 기댔다.",
-  "credit": "사진 Sharon Hahn Darlin · CC BY 2.0",
+  "credit": "사진 Sharon Hahn Darlin · CC BY 2.0 · 잘라 씀",
   "url": "https://commons.wikimedia.org/wiki/File:Jeju,_South_Korea_(7163286693).jpg"
  },
  "background": "제주는 바람과 가뭄이 잦아 자주 굶주렸다. 조선은 제주 사람이 줄어드는 것을 막으려고 1629년부터 섬 밖으로 나가지 못하게 했고, 여자는 더욱 엄하게 막았다. 1790년대 초부터 흉년이 이어졌다.",
@@ -879,7 +879,7 @@ machupicchu1911: {
   "title": "마추픽추의 태양의 신전",
   "alt": "다듬은 돌을 빈틈없이 쌓은 둥근 벽과 계단이 가파른 산비탈에 서 있다",
   "note": "둥근 벽이 태양의 신전이다. 진흙이나 석회를 쓰지 않고 돌을 깎아 맞추었다.",
-  "credit": "사진 pululante, 2013년 · CC BY 2.0",
+  "credit": "사진 pululante, 2013년 · CC BY 2.0 · 잘라 씀",
   "url": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Peru-21Sept2013.jpg"
  },
  "background": "잉카는 1532년 스페인에 무너졌지만 남은 왕족은 산속 빌카밤바에서 1572년까지 버텼다. 그 마지막 수도가 어디인지는 수수께끼였다. 마추픽추 둘레의 농부들은 옛 돌계단 밭에 농사를 지으며 살고 있었다.",

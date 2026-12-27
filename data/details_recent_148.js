@@ -103,7 +103,7 @@ muryeong525: {
 },
 
 plague541: {
- doc: {"kind": "그림", "img": "img/docs/justinian_mosaic.jpg", "w": 1100, "h": 678, "title": "유스티니아누스와 신하들", "alt": "보랏빛 옷을 입고 금빛 후광을 두른 황제와 신하, 주교, 병사가 늘어선 모자이크", "note": "이탈리아 라벤나 산비탈레 성당의 모자이크. 역병이 휩쓸고 간 지 얼마 지나지 않은 547년 무렵 완성되었다.", "credit": "Sharon Mollerus, CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Mosaic_of_Emperor_Justinian%2C_Basilica_of_San_Vitale%2C_Ravenna_%286098678686%29.jpg"},
+ doc: {"kind": "그림", "img": "img/docs/justinian_mosaic.jpg", "w": 1100, "h": 678, "title": "유스티니아누스와 신하들", "alt": "보랏빛 옷을 입고 금빛 후광을 두른 황제와 신하, 주교, 병사가 늘어선 모자이크", "note": "이탈리아 라벤나 산비탈레 성당의 모자이크. 역병이 휩쓸고 간 지 얼마 지나지 않은 547년 무렵 완성되었다.", "credit": "Sharon Mollerus, CC BY 2.0 · 잘라 씀", "url": "https://commons.wikimedia.org/wiki/File:Mosaic_of_Emperor_Justinian%2C_Basilica_of_San_Vitale%2C_Ravenna_%286098678686%29.jpg"},
  background:"유스티니아누스 황제는 북아프리카와 이탈리아를 되찾는 전쟁을 벌이고 큰 성당을 지었다. 수도 콘스탄티노폴리스는 이집트에서 배로 실어 오는 곡식으로 먹고사는 큰 도시였다.",
  dateNote:"처음 시작된 곳은 확실하지 않다. 당시 기록은 아프리카를 가리키고, 유전자 연구는 중앙아시아 쪽을 가리킨다.",
  steps:[

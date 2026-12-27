@@ -12,7 +12,7 @@ parthenon438bc: {
   "title": "아크로폴리스의 파르테논",
   "alt": "흰 돌기둥이 줄지어 선 신전이 바위 언덕 위 파란 하늘 아래 서 있는 사진",
   "note": "2,400년 넘게 서 있는 신전. 가운데 부분은 1687년 폭발로 무너졌다. 앞에 흩어진 돌도 신전과 둘레 건물의 조각이다.",
-  "credit": "Steve Swayne, 1978년 (CC BY 2.0)",
+  "credit": "Steve Swayne, 1978년 · CC BY 2.0",
   "url": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg"
  },
  "background": "아테네는 마라톤 전투 뒤 아크로폴리스에 새 신전을 짓고 있었다. 기원전 480년 페르시아군이 도시를 차지하고 언덕 위의 신전을 무너뜨렸다. 전쟁이 끝나자 아테네는 델로스 동맹의 우두머리가 되었고, 기원전 454년에는 여러 도시가 함께 모은 돈을 아테네로 옮겨 왔다.",

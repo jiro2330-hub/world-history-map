@@ -734,7 +734,7 @@ khmer802: {
   "title": "프놈쿨렌의 강바닥",
   "alt": "숲 사이로 흐르는 얕고 맑은 물 아래, 바닥에 둥근 돌기가 줄지어 새겨져 있다",
   "note": "강바닥에 시바 신을 나타내는 링가를 줄줄이 새겼다. 물이 이 위를 지나며 거룩해진다고 믿었다. 802년보다 뒤에 새긴 것이지만 이 산이 얼마나 신성했는지 보여 준다.",
-  "credit": "사진 Jean-Pierre Dalbéra, 2011년 · CC BY 2.0",
+  "credit": "사진 Jean-Pierre Dalbéra, 2011년 · CC BY 2.0 · 크기를 줄임",
   "url": "https://commons.wikimedia.org/wiki/File:Les_linga_dans_le_lit_de_la_rivi%C3%A8re_sacr%C3%A9e_(Phnom_Kulen)_(6824988525).jpg"
  },
  "background": "중국 책이 '진랍'이라 부른 나라는 8세기에 여러 작은 나라로 갈라졌다. 이들은 힌두교를 믿고 산스크리트어로 비문을 새겼다. 바다에서는 자와와 수마트라의 강국이 힘을 떨쳤다.",
