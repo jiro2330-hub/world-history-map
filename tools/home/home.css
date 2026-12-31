@@ -1,0 +1,91 @@
+
+/* ── 홈 시험판: 아래 탭과 쪽 화면 ── */
+#page{position:fixed;inset:0;z-index:20;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:var(--paper-solid);color:var(--ink);outline:0;
+  padding:calc(18px + env(safe-area-inset-top)) 18px calc(86px + env(safe-area-inset-bottom))}
+body.at-map #page{display:none}
+#page .in{max-width:620px;margin:0 auto}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:21;display:flex;justify-content:center;background:var(--ocean);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+#tabbar button{flex:1 1 0;max-width:120px;height:50px;border:0;background:none;color:#9FB2BE;font-size:0.5rem;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:0}
+#tabbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tabbar button.on{color:#fff}
+#tabbar button.on svg{color:#FF7A6B}
+body.story #tabbar,body.edit #tabbar{display:none}
+#page button{cursor:pointer}
+#page h2{font-size:0.8rem;font-weight:750;letter-spacing:-.02em;margin:34px 0 12px;line-height:1.35}
+#page h2 small{display:block;font-size:0.54rem;font-weight:500;color:var(--ink-2);letter-spacing:0;margin-top:3px}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.hd b{display:block;font-size:1.15rem;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.hd span{font-size:0.56rem;color:var(--ink-2)}
+.dday{display:flex;align-items:center;gap:2px;font-size:0.6rem;font-weight:650;white-space:nowrap}
+.dday button{width:40px;height:40px;border:0;background:none;font-size:0.8rem;color:var(--ink-2);border-radius:20px}
+/* 같은 때, 다른 곳: 앱 아이콘처럼 빨간 줄 하나 위의 두 점 */
+.pair{margin:16px -18px 0;background:var(--ocean);color:#F3F1EA;padding:20px 18px 20px}
+.pair .py{font-weight:800;font-size:2.5rem;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.pair .py i{font-style:normal;font-size:0.7rem;font-weight:600;letter-spacing:0;margin-left:5px;color:#C9D5DC}
+.pair .pt{margin:0 0 6px;font-size:0.58rem;font-weight:600;color:#C9D5DC}
+.pair .two{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pair .two>button{display:block;align-self:start;border:0;background:none;color:inherit;padding:0;text-align:left;min-width:0}
+.pair .ph{display:block;height:min(46vw,280px);border-radius:14px;overflow:hidden;background:#1C3647}
+.pair .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pair .ln{position:relative;display:block;height:26px}
+.pair .ln::before{content:"";position:absolute;top:12px;height:2px;background:var(--now);left:0;right:0}
+.pair .two>button:first-child .ln::before{left:50%;right:-5px}
+.pair .two>button:last-child .ln::before{right:50%;left:-5px}
+.pair .ln::after{content:"";position:absolute;left:50%;top:7px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--now);box-shadow:0 0 0 3px var(--ocean)}
+.pair .pl{display:block;text-align:center;font-size:0.52rem;color:#C9D5DC;line-height:1.4}
+.pair .nm{display:block;text-align:center;font-size:0.62rem;font-weight:700;line-height:1.4;margin-top:2px;word-break:keep-all}
+.pair .say{font-size:0.66rem;line-height:1.65;margin:18px 0 0;word-break:keep-all}
+.pair .see{margin-top:16px;width:100%;height:46px;border-radius:12px;border:0;background:#F3F1EA;color:#0D2233;font-size:0.6rem;font-weight:700}
+/* 이날 */
+.day1{display:block;width:100%;border:0;background:none;padding:0;text-align:left}
+.day1 img{width:100%;height:min(52vw,320px);object-fit:cover;border-radius:16px;display:block;margin-bottom:12px;background:var(--rule)}
+.day1 .yy,.row .yy{font-weight:800;color:var(--now);font-variant-numeric:tabular-nums}
+.day1 .yy{font-size:0.62rem}
+.day1 .tt{display:block;font-size:0.86rem;font-weight:750;letter-spacing:-.02em;line-height:1.35;margin:2px 0 6px;word-break:keep-all}
+.day1 p{margin:0;font-size:0.6rem;line-height:1.7;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rows{margin-top:12px;border-top:1px solid var(--rule)}
+.row{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;padding:9px 0;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left}
+.row .yy{flex:none;width:52px;font-size:0.58rem}
+.row .rt{flex:1;min-width:0;font-size:0.6rem;font-weight:650;line-height:1.45;word-break:keep-all}
+.row .rt small{display:block;font-weight:450;font-size:0.52rem;color:var(--ink-2);margin-top:1px}
+.row img{flex:none;width:52px;height:52px;border-radius:10px;object-fit:cover}
+.more{width:100%;height:46px;border:1px solid var(--rule);background:none;border-radius:12px;margin-top:12px;font-size:0.58rem;font-weight:650}
+.ask{width:100%;border:1px solid var(--ink);background:none;border-radius:16px;padding:18px;text-align:left;display:block}
+.ask .qq{display:block;font-size:0.86rem;font-weight:750;letter-spacing:-.02em;line-height:1.4;word-break:keep-all}
+.ask small{display:block;font-size:0.54rem;color:var(--ink-2);margin-top:4px}
+.ask p{margin:12px 0 0;font-size:0.6rem;line-height:1.75;display:none}
+.ask.on p{display:block}
+.ask em{display:block;font-style:normal;margin-top:12px;font-size:0.56rem;font-weight:700;color:var(--now)}
+.goon{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px;border:0;border-radius:14px;background:#E8ECEE;text-align:left}
+.goon span{flex:1;min-width:0;font-size:0.6rem;font-weight:700}
+.goon small{display:block;font-weight:500;font-size:0.52rem;color:var(--ink-2)}
+.goon b{font-size:0.56rem;color:var(--now)}
+.trip{width:100%;border:0;border-radius:16px;background:#E3EAE6;padding:18px;text-align:left}
+.trip b{display:block;font-size:0.8rem;letter-spacing:-.02em}
+.trip span{display:block;font-size:0.58rem;color:var(--ink-2);line-height:1.6;margin-top:4px}
+.foot{margin:36px 0 6px;font-size:0.54rem;line-height:1.8;color:var(--ink-2)}
+#page .big{font-size:1.1rem;font-weight:800;letter-spacing:-.04em;margin:0 0 4px}
+#page .lead{font-size:0.58rem;line-height:1.7;color:var(--ink-2);margin:0 0 14px}
+#fq{width:100%;height:50px;border:1.5px solid var(--ink);border-radius:14px;background:#fff;font:inherit;font-size:0.66rem;padding:0 14px;color:var(--ink)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.pick button{height:42px;padding:0 14px;border-radius:21px;border:1px solid #C3CCD1;background:none;font-size:0.56rem;font-weight:650}
+.pick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.none{font-size:0.58rem;line-height:1.7;color:var(--ink-2);padding:14px 0}
+@media (max-width: 860px) and (orientation: portrait){
+  body.v2 #map{bottom:calc(58px + env(safe-area-inset-bottom))}
+  body.v2 #dial{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:10px}
+  body.v2 #sheet{bottom:calc(58px + env(safe-area-inset-bottom))}
+  body.v2 #graph{bottom:calc(70px + env(safe-area-inset-bottom))}
+  body.v2.sheet-min #sheet{bottom:0}
+}
+/* 넓은 화면·가로 화면: 탭을 왼쪽 위 작은 줄로 */
+@media (min-width: 861px), (orientation: landscape){
+  #tabbar{left:50%;right:auto;bottom:18px;transform:translateX(-50%);border-radius:18px;padding:5px 8px;box-shadow:0 12px 40px rgba(0,0,0,.35);z-index:21}
+  #tabbar button{width:84px;flex:none}
+  #page{padding-bottom:110px}
+  .pair{margin-left:0;margin-right:0;border-radius:20px;padding:26px 28px}
+  body.at-map:not(.story) #moreTag{top:calc(var(--topH, 70px) + 62px)}
+  body.at-map #tabbar{top:78px;bottom:auto;padding:3px 6px;z-index:4}
+  body.at-map #tabbar button{height:38px;width:74px;flex-direction:row;gap:5px}
+  body.at-map #tabbar svg{width:17px;height:17px}
+}
